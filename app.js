@@ -2,7 +2,7 @@
  * Change CONFIG.whatsappNumber to your business WhatsApp number (country code, no +) to turn on one-tap booking.
  */
 const CONFIG = {
-  whatsappNumber: "",
+  whatsappNumber: "919398281200",
 };
 
 const PLANS = {
