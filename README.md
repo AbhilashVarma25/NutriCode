@@ -34,11 +34,11 @@ NutriCode/
 
 | Plan | 2-day trial | 15 days | 28 days |
 | --- | --- | --- | --- |
-| Standard | ₹199 | ₹189 | ₹179 |
-| Organic | ₹279 | ₹265 | ₹255 |
-| Premium | ₹349 | ₹329 | ₹319 |
+| Standard | 199 | 189 | 179 |
+| Organic | 279 | 265 | 255 |
+| Premium | 349 | 329 | 319 |
 
-- Non-veg adds ₹40 per meal.
+- Non-veg adds 40 per meal.
 - Extra meals per day multiply the meal price.
 - Daily extras are added for every day of the plan.
 - Health goal and carb base do not change the price.

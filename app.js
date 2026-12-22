@@ -101,7 +101,7 @@ const state = {
 };
 
 const inr = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 });
-const money = (n) => "\u20B9" + inr.format(Math.round(n));
+const money = (n) => inr.format(Math.round(n));
 
 function calc() {
   const plan = PLANS[state.segment];
