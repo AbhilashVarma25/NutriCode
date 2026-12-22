@@ -89,8 +89,6 @@ const state = {
   goal: "healthy",
   base: "chef",
   addons: new Set(),
-  allergies: "",
-  exclusions: "",
 };
 
 const inr = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 });
@@ -225,12 +223,6 @@ function summaryRows(c) {
     ["Carb base", base.name, base.desc],
     ["Meals", `${money(c.perMeal - (state.pref === "nonveg" ? NONVEG_EXTRA : 0))} × ${c.slot.meals} ${c.slot.meals === 1 ? "meal" : "meals"} × ${c.days} days`, state.pref === "nonveg" ? `Includes non-veg add-on of ${money(NONVEG_EXTRA)} per meal` : ""],
   ];
-  if (state.allergies.trim()) {
-    rows.push(["Allergies", esc(state.allergies.trim()), "Kitchen check before we confirm", "warn"]);
-  }
-  if (state.exclusions.trim()) {
-    rows.push(["Ingredients to avoid", esc(state.exclusions.trim()), ""]);
-  }
   if (c.selectedAddons.length) {
     rows.push([
       "Daily extras",
@@ -295,8 +287,6 @@ function planText() {
     `• Health goal: ${GOALS[state.goal].name}`,
     `• Carb base: ${BASES[state.base].name}`,
   ];
-  if (state.allergies.trim()) lines.push(`• Allergies: ${state.allergies.trim()}`);
-  if (state.exclusions.trim()) lines.push(`• Ingredients to avoid: ${state.exclusions.trim()}`);
   if (c.selectedAddons.length) {
     lines.push(`• Daily extras: ${c.selectedAddons.map((a) => `${a.name} (${money(a.price)}/day)`).join(", ")}`);
   }
@@ -422,14 +412,6 @@ function bindEvents() {
       else state.addons.delete(t.value);
     } else return;
     refresh();
-  });
-
-  controls.addEventListener("input", (e) => {
-    const t = e.target;
-    if (t.id === "allergyNotes") state.allergies = t.value;
-    else if (t.id === "exclusionNotes") state.exclusions = t.value;
-    else return;
-    renderSummary();
   });
 
   document.getElementById("segmentCards").addEventListener("click", (e) => {
