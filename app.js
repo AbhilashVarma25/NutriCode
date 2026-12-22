@@ -51,15 +51,8 @@ const DURATIONS = {
 
 const NONVEG_EXTRA = 40;
 
-const SLOTS = {
-  breakfast: { label: "Breakfast only", meals: 1, short: "Breakfast" },
-  lunch: { label: "Lunch only", meals: 1, short: "Lunch" },
-  dinner: { label: "Dinner only", meals: 1, short: "Dinner" },
-  breakfast_lunch: { label: "Breakfast + lunch", meals: 2, short: "Breakfast + lunch" },
-  breakfast_dinner: { label: "Breakfast + dinner", meals: 2, short: "Breakfast + dinner" },
-  both: { label: "Lunch + dinner", meals: 2, short: "Lunch + dinner" },
-  all: { label: "Breakfast + lunch + dinner", meals: 3, short: "Breakfast + lunch + dinner" },
-};
+const SLOT_ORDER = ["breakfast", "lunch", "dinner"];
+const SLOT_NAMES = { breakfast: "Breakfast", lunch: "Lunch", dinner: "Dinner" };
 
 const GOALS = {
   healthy: { name: "Healthy eating", desc: "Balanced everyday meals" },
@@ -91,7 +84,7 @@ const ADDONS = [
 const state = {
   segment: "standard",
   duration: "d28",
-  slot: "lunch",
+  slots: new Set(["lunch"]),
   pref: "veg",
   goal: "healthy",
   base: "chef",
@@ -103,10 +96,20 @@ const state = {
 const inr = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 });
 const money = (n) => inr.format(Math.round(n));
 
+function slotInfo() {
+  const ids = SLOT_ORDER.filter((id) => state.slots.has(id));
+  const names = ids.map((id) => SLOT_NAMES[id]);
+  return {
+    meals: ids.length,
+    short: names.join(" + "),
+    label: names.length === 1 ? `${names[0]} only` : names.join(" + "),
+  };
+}
+
 function calc() {
   const plan = PLANS[state.segment];
   const dur = DURATIONS[state.duration];
-  const slot = SLOTS[state.slot];
+  const slot = slotInfo();
   const nonVeg = state.pref === "nonveg" ? NONVEG_EXTRA : 0;
   const perMeal = plan.prices[state.duration] + nonVeg;
   const trialPerMeal = plan.prices.trial + nonVeg;
@@ -400,7 +403,14 @@ function bindEvents() {
     const t = e.target;
     if (t.name === "segment") state.segment = t.value;
     else if (t.name === "duration") state.duration = t.value;
-    else if (t.name === "slot") state.slot = t.value;
+    else if (t.name === "slot") {
+      if (t.checked) state.slots.add(t.value);
+      else state.slots.delete(t.value);
+      if (!state.slots.size) {
+        state.slots.add(t.value);
+        t.checked = true;
+      }
+    }
     else if (t.name === "pref") {
       state.pref = t.value;
       if (state.pref === "veg") state.addons.delete("egg");
