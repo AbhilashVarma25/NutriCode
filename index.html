@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NutriCode — Healthy meal subscriptions</title>
+  <meta name="description" content="NutriCode delivers fresh, balanced meals on a 2-day trial, 15-day or 28-day plan. Choose Standard, Organic or Premium." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="NutriCode home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14Z"/><path d="M5 19c3-5 7-8 11-9.5"/></svg>
+        </span>
+        <span class="brand-name">Nutri<em>Code</em></span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#segments">Plans</a>
+        <a href="#build">Build your plan</a>
+        <a href="#how">How it works</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="#build">Build my plan</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot"></span>Healthy meal subscription</p>
+          <h1>Good food, <span class="hl">coded</span> for your routine.</h1>
+          <p class="lead">Fresh, balanced meals cooked every morning and delivered to your door. Pick Standard, Organic or Premium. Start with a 2-day trial, or save more on 15-day and 28-day plans.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#build">Build my plan</a>
+            <a class="btn btn-ghost" href="#segments">Compare segments</a>
+          </div>
+          <ul class="trust-row">
+            <li>Free delivery on every plan</li>
+            <li>2-day trial from ₹398</li>
+            <li>Pause anytime</li>
+          </ul>
+        </div>
+        <div class="hero-media">
+          <img src="assets/hero.jpg" alt="A fresh healthy meal bowl with grains, paneer, vegetables, salad and a glass of juice" width="880" height="1184" />
+          <div class="float-card float-price">
+            <span class="float-label">2-day trial</span>
+            <strong>from ₹398</strong>
+            <span class="float-sub">Two meals · Veg · Standard</span>
+          </div>
+          <div class="float-card float-note">
+            <span class="tick" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>
+            </span>
+            <span>Cooked fresh daily.<br />No preservatives.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Segments -->
+    <section class="section" id="segments">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow"><span class="dot"></span>Three segments</p>
+          <h2>Pick how you want to eat.</h2>
+          <p>Same fresh kitchen, three levels of care. Every segment includes free delivery and veg or non-veg options.</p>
+        </div>
+        <div class="seg-cards" id="segmentCards"></div>
+        <p class="fine">Prices shown are per meal, veg, for a 28-day plan with one meal a day. Non-veg adds ₹40 per meal.</p>
+      </div>
+    </section>
+
+    <!-- Builder -->
+    <section class="section section-alt" id="build">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow"><span class="dot"></span>Price calculator</p>
+          <h2>Build your plan.</h2>
+          <p>Choose a segment, a duration, your meal time, goal, carb base and extras. The price updates as you choose.</p>
+        </div>
+
+        <div class="builder-grid">
+          <div class="controls">
+            <fieldset class="group">
+              <legend><span class="step">1</span>Choose your segment</legend>
+              <div class="opt-grid opt-grid-3" id="segmentOptions"></div>
+            </fieldset>
+
+            <fieldset class="group">
+              <legend><span class="step">2</span>Choose your duration</legend>
+              <div class="opt-grid opt-grid-3" id="durationOptions"></div>
+              <p class="hint" id="durationHint"></p>
+            </fieldset>
+
+            <fieldset class="group">
+              <legend><span class="step">3</span>Meal time</legend>
+              <div class="pill-row pill-row-3" id="slotOptions">
+                <label class="pill">
+                  <input type="radio" name="slot" value="lunch" checked />
+                  <span><strong>Lunch</strong><small>One meal a day</small></span>
+                </label>
+                <label class="pill">
+                  <input type="radio" name="slot" value="dinner" />
+                  <span><strong>Dinner</strong><small>One meal a day</small></span>
+                </label>
+                <label class="pill">
+                  <input type="radio" name="slot" value="both" />
+                  <span><strong>Lunch + dinner</strong><small>Two meals a day</small></span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="group-row">
+              <fieldset class="group">
+                <legend><span class="step">4</span>Food preference</legend>
+                <div class="pill-row" id="prefOptions">
+                  <label class="pill">
+                    <input type="radio" name="pref" value="veg" checked />
+                    <span><strong>Veg</strong><small>Pure vegetarian</small></span>
+                  </label>
+                  <label class="pill">
+                    <input type="radio" name="pref" value="nonveg" />
+                    <span><strong>Non-veg</strong><small>+₹40 per meal</small></span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <fieldset class="group">
+                <legend><span class="step">5</span>Carb base</legend>
+                <div class="pill-row" id="baseOptions">
+                  <label class="pill">
+                    <input type="radio" name="base" value="chef" checked />
+                    <span><strong>Chef's choice</strong><small>Rotates daily</small></span>
+                  </label>
+                  <label class="pill">
+                    <input type="radio" name="base" value="rice" />
+                    <span><strong>Rice</strong><small>Steamed rice or pulao</small></span>
+                  </label>
+                  <label class="pill">
+                    <input type="radio" name="base" value="roti" />
+                    <span><strong>Roti</strong><small>Multigrain roti</small></span>
+                  </label>
+                  <label class="pill">
+                    <input type="radio" name="base" value="millets" />
+                    <span><strong>Millets</strong><small>Low GI millets</small></span>
+                  </label>
+                </div>
+              </fieldset>
+            </div>
+
+            <fieldset class="group">
+              <legend><span class="step">6</span>Health goal</legend>
+              <div class="opt-grid opt-grid-2" id="goalOptions">
+                <label class="opt">
+                  <input type="radio" name="goal" value="healthy" checked />
+                  <span class="opt-body">
+                    <span class="opt-name">Healthy eating</span>
+                    <span class="opt-sub">Balanced everyday meals</span>
+                  </span>
+                </label>
+                <label class="opt">
+                  <input type="radio" name="goal" value="weight" />
+                  <span class="opt-body">
+                    <span class="opt-name">Weight loss</span>
+                    <span class="opt-sub">Portion and calorie controlled</span>
+                  </span>
+                </label>
+                <label class="opt">
+                  <input type="radio" name="goal" value="muscle" />
+                  <span class="opt-body">
+                    <span class="opt-name">Muscle gain</span>
+                    <span class="opt-sub">Extra protein in every meal</span>
+                  </span>
+                </label>
+                <label class="opt">
+                  <input type="radio" name="goal" value="diabetes" />
+                  <span class="opt-body">
+                    <span class="opt-name">Diabetes-friendly</span>
+                    <span class="opt-sub">Low GI, no added sugar</span>
+                  </span>
+                </label>
+                <label class="opt">
+                  <input type="radio" name="goal" value="pcos" />
+                  <span class="opt-body">
+                    <span class="opt-name">PCOS-friendly</span>
+                    <span class="opt-sub">Hormone-friendly balance</span>
+                  </span>
+                </label>
+                <label class="opt">
+                  <input type="radio" name="goal" value="senior" />
+                  <span class="opt-body">
+                    <span class="opt-name">Senior care</span>
+                    <span class="opt-sub">Soft, easy-to-digest meals</span>
+                  </span>
+                </label>
+              </div>
+              <p class="hint">Your goal and carb base do not change the price. They help our kitchen plan your meals.</p>
+            </fieldset>
+
+            <fieldset class="group">
+              <legend><span class="step">7</span>Add daily extras <em>Optional</em></legend>
+              <div class="addon-list" id="addonOptions"></div>
+              <p class="hint">Extras are added to every day of your plan. On the 2-day trial, they apply for 2 days only.</p>
+            </fieldset>
+          </div>
+
+          <aside class="summary" id="summary" aria-live="polite"></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section" id="how">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow"><span class="dot"></span>How it works</p>
+          <h2>From plan to plate in four steps.</h2>
+        </div>
+        <ol class="steps">
+          <li>
+            <span class="step-no">01</span>
+            <h3>Build your plan</h3>
+            <p>Pick a segment, duration, meals per day and any extras. See the full price before you book.</p>
+          </li>
+          <li>
+            <span class="step-no">02</span>
+            <h3>Confirm your start date</h3>
+            <p>Send us your plan, address and pincode. We confirm delivery in your area and a start date that suits you.</p>
+          </li>
+          <li>
+            <span class="step-no">03</span>
+            <h3>Pay securely</h3>
+            <p>We send a secure Razorpay payment link on WhatsApp. Your plan starts on the date you choose.</p>
+          </li>
+          <li>
+            <span class="step-no">04</span>
+            <h3>Eat well every day</h3>
+            <p>Fresh meals arrive at your door daily. Pause anytime with one day's notice. Unused days move forward.</p>
+          </li>
+        </ol>
+
+        <div class="feature-row">
+          <div class="feature">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <h3>Ready when you are</h3>
+            <p>Choose lunch, dinner or both. Free delivery on every plan, every day.</p>
+          </div>
+          <div class="feature">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="m7 15 4-5 3 3 4-6"/></svg></span>
+            <h3>Counted nutrition</h3>
+            <p>Every meal is portioned with measured oil, lean protein and fibre-rich grains.</p>
+          </div>
+          <div class="feature">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c5-2 7-6 7-11V5l-7-2-7 2v5c0 5 2 9 7 11Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <h3>Clean ingredients</h3>
+            <p>No palm oil, no added sugar, no artificial preservatives. Organic on the Organic segment.</p>
+          </div>
+          <div class="feature">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14M16 5v14M5 8h14M5 16h14"/></svg></span>
+            <h3>Flexible plans</h3>
+            <p>Pause, resume or switch segments. Tell us by 6 pm the day before.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-alt" id="faq">
+      <div class="wrap faq-wrap">
+        <div class="section-head section-head-left">
+          <p class="eyebrow"><span class="dot"></span>Questions</p>
+          <h2>Before you start.</h2>
+          <p>Still unsure? Message us on WhatsApp. We reply every day, 9 am to 8 pm.</p>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary>How does the 2-day trial work?</summary>
+            <p>Pick any segment and get two days of meals at the trial rate. One trial per customer. If you continue with a 15-day or 28-day plan, the trial price is not adjusted in the new plan.</p>
+          </details>
+          <details>
+            <summary>How much does a plan cost?</summary>
+            <p>Standard starts at ₹179 per meal on the 28-day plan. Organic starts at ₹255 per meal. Premium starts at ₹319 per meal. All prices are for veg, one meal a day. Non-veg adds ₹40 per meal. Avoid paying more: the 15-day plan costs about 5% less than the trial rate, and the 28-day plan about 9–10% less. Health goal and carb base do not change the price. Use the plan builder above for the exact total.</p>
+          </details>
+          <details>
+            <summary>What is the difference between Standard, Organic and Premium?</summary>
+            <p><strong>Standard</strong> gives you a clean, balanced daily meal with a fixed weekly menu. <strong>Organic</strong> uses certified organic vegetables, grains and oils. <strong>Premium</strong> adds chef-crafted high-protein dishes, a dietitian-reviewed plan and priority delivery.</p>
+          </details>
+          <details>
+            <summary>Can I pause my plan?</summary>
+            <p>Yes. Tell us by 6 pm the day before. That day's meal is held, and your remaining days move to the end of the plan.</p>
+          </details>
+          <details>
+            <summary>Do you deliver to my area?</summary>
+            <p>We deliver in our service areas. Send your pincode and address when you book. We confirm delivery before you pay. Delivery is free on every plan.</p>
+          </details>
+          <details>
+            <summary>How do I pay?</summary>
+            <p>After we confirm your plan, address and start date, we send a secure Razorpay payment link on WhatsApp. You can pay by UPI, card, netbanking or wallet.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing CTA -->
+    <section class="cta-band">
+      <div class="wrap cta-inner">
+        <div>
+          <h2>Start with two days. Stay for the habit.</h2>
+          <p>Build your plan in under a minute. Free delivery. Pause anytime.</p>
+        </div>
+        <a class="btn btn-light" href="#build">Build my plan</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <a class="brand brand-light" href="#top" aria-label="NutriCode home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14Z"/><path d="M5 19c3-5 7-8 11-9.5"/></svg>
+          </span>
+          <span class="brand-name">Nutri<em>Code</em></span>
+        </a>
+        <p>Fresh, balanced meals for people who want to eat well without planning every day.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="#segments">Segments</a>
+        <a href="#build">Build your plan</a>
+        <a href="#how">How it works</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h4>Plans</h4>
+        <a href="#build">2-day trial</a>
+        <a href="#build">15-day plan</a>
+        <a href="#build">28-day plan</a>
+      </div>
+    </div>
+    <div class="wrap footer-base">
+      <span>© 2026 NutriCode. All rights reserved.</span>
+      <span>All prices include taxes.</span>
+    </div>
+  </footer>
+
+  <!-- Booking dialog -->
+  <dialog class="booking" id="bookingDialog" aria-labelledby="bookingTitle">
+    <div class="booking-inner">
+      <button class="booking-close" id="bookingClose" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <p class="eyebrow"><span class="dot"></span>Review your plan</p>
+      <h3 id="bookingTitle">Your NutriCode plan</h3>
+      <div id="bookingSummary" class="booking-summary"></div>
+      <p class="booking-note">No payment now. We confirm your address and start date first, then send a secure Razorpay link.</p>
+      <div class="booking-actions">
+        <a class="btn btn-primary" id="bookingSend" href="#" target="_blank" rel="noopener">Send plan on WhatsApp</a>
+        <button class="btn btn-ghost" id="bookingCopy" type="button">Copy plan summary</button>
+      </div>
+      <p class="booking-hint" id="bookingHint" hidden></p>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
