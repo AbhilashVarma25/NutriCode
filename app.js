@@ -53,9 +53,13 @@ const DURATIONS = {
 const NONVEG_EXTRA = 40;
 
 const SLOTS = {
+  breakfast: { label: "Breakfast only", meals: 1, short: "Breakfast" },
   lunch: { label: "Lunch only", meals: 1, short: "Lunch" },
   dinner: { label: "Dinner only", meals: 1, short: "Dinner" },
+  breakfast_lunch: { label: "Breakfast + lunch", meals: 2, short: "Breakfast + lunch" },
+  breakfast_dinner: { label: "Breakfast + dinner", meals: 2, short: "Breakfast + dinner" },
   both: { label: "Lunch + dinner", meals: 2, short: "Lunch + dinner" },
+  all: { label: "Breakfast + lunch + dinner", meals: 3, short: "Breakfast + lunch + dinner" },
 };
 
 const GOALS = {
@@ -329,6 +333,43 @@ function closeBooking() {
   document.getElementById("bookingDialog").close();
 }
 
+/* ---------- Nutritionist call ---------- */
+const CALL_TEXT = "Hi NutriCode, I want to book a free 15-min nutritionist call. Please share a time that suits me.";
+
+function openCall() {
+  const dialog = document.getElementById("callDialog");
+  const send = document.getElementById("callSend");
+  const copy = document.getElementById("callCopy");
+  const hint = document.getElementById("callHint");
+  hint.hidden = true;
+  hint.classList.remove("ok");
+
+  if (CONFIG.whatsappNumber) {
+    send.hidden = false;
+    send.href = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(CALL_TEXT)}`;
+  } else {
+    send.hidden = true;
+  }
+
+  copy.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(CALL_TEXT);
+      hint.textContent = "Message copied. Paste it in a WhatsApp message to NutriCode.";
+      hint.classList.add("ok");
+    } catch {
+      hint.textContent = "Could not copy. Select the message text and copy it.";
+      hint.classList.remove("ok");
+    }
+    hint.hidden = false;
+  };
+
+  dialog.showModal();
+}
+
+function closeCall() {
+  document.getElementById("callDialog").close();
+}
+
 /* ---------- Events ---------- */
 function refresh() {
   renderSegmentOptions();
@@ -367,6 +408,12 @@ function bindEvents() {
   document.getElementById("bookingClose").addEventListener("click", closeBooking);
   document.getElementById("bookingDialog").addEventListener("click", (e) => {
     if (e.target.id === "bookingDialog") closeBooking();
+  });
+
+  document.getElementById("callBtn").addEventListener("click", openCall);
+  document.getElementById("callClose").addEventListener("click", closeCall);
+  document.getElementById("callDialog").addEventListener("click", (e) => {
+    if (e.target.id === "callDialog") closeCall();
   });
 }
 

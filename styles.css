@@ -230,6 +230,11 @@ p { margin: 0; }
 .addon-text small { font-size: 12.5px; color: var(--muted); }
 .addon-price { margin-left: auto; font-size: 13.5px; font-weight: 600; white-space: nowrap; color: var(--green); padding-top: 1px; }
 
+.call-row { margin-top: 30px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 14px 18px; }
+.call-row p { color: var(--muted); font-size: 16px; }
+.btn-call { background: #fff; color: var(--green-dark); border: 1.5px solid var(--green); padding: 16px 28px; }
+.btn-call:hover { background: #f3f9f5; }
+
 /* Summary */
 .summary {
   position: sticky; top: 96px; background: var(--green-dark); color: #eaf3ec;
@@ -365,5 +370,6 @@ p { margin: 0; }
   .float-price { bottom: 16px; padding: 11px 16px; }
   .float-price strong { font-size: 21px; }
   .booking-actions { flex-direction: column; }
+  .call-row { flex-direction: column; text-align: center; }
   .trust-row { gap: 8px 16px; }
 }
