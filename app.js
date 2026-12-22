@@ -23,12 +23,11 @@ const PLANS = {
     prices: { trial: 279, d15: 265, d28: 255 },
     points: [
       "Certified organic vegetables, grains and oils",
-      "No pesticides, no palm oil, no refined sugar",
+      "We list which ingredients are certified organic",
+      "No palm oil, no added sugar, no refined sugar",
       "Rotating seasonal menu every week",
       "Free delivery and pause anytime",
     ],
-    featured: true,
-    badge: "Most popular",
   },
   premium: {
     name: "Premium",
@@ -67,7 +66,7 @@ const GOALS = {
   weight: { name: "Weight loss", desc: "Portion and calorie controlled" },
   muscle: { name: "Muscle gain", desc: "Extra protein in every meal" },
   diabetes: { name: "Diabetes-friendly", desc: "Low GI, no added sugar" },
-  pcos: { name: "PCOS-friendly", desc: "Hormone-friendly balance" },
+  pcos: { name: "PCOS-friendly", desc: "Balanced, low-GI meals" },
   senior: { name: "Senior care", desc: "Soft, easy-to-digest meals" },
 };
 
@@ -84,8 +83,8 @@ const ADDONS = [
   { id: "salad", name: "Garden salad", desc: "Greens, sprouts and seeds", price: 79 },
   { id: "shake", name: "Protein shake", desc: "Whey or plant protein, 25 g", price: 129 },
   { id: "buttermilk", name: "Buttermilk", desc: "200 ml spiced chaas", price: 19 },
-  { id: "egg", name: "Boiled egg", desc: "One egg, whole", price: 25 },
-  { id: "detox", name: "Detox water", desc: "Infused water, 300 ml", price: 70 },
+  { id: "egg", name: "Boiled egg", desc: "One egg, whole", price: 25, nonVegOnly: true },
+  { id: "infused", name: "Infused water", desc: "Fruit or herb infused water, 300 ml", price: 70 },
   { id: "snack", name: "Evening snack", desc: "Roasted chana or sprouts, 5 pm", price: 49 },
 ];
 
@@ -97,6 +96,8 @@ const state = {
   goal: "healthy",
   base: "chef",
   addons: new Set(),
+  allergies: "",
+  exclusions: "",
 };
 
 const inr = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 });
@@ -120,24 +121,22 @@ function calc() {
   return { plan, dur, slot, perMeal, mealsDaily, selectedAddons, addonsDaily, days, total, savings, savePct };
 }
 
-/* ---------- Segments section ---------- */
+/* ---------- Plan cards ---------- */
 function renderSegmentCards() {
   const host = document.getElementById("segmentCards");
   host.innerHTML = Object.entries(PLANS)
     .map(([id, plan]) => {
       const from = plan.prices.d28;
-      const badge = plan.badge
-        ? `<span class="seg-badge${plan.featured ? "" : " gold"}">${plan.badge}</span>`
-        : "";
+      const badge = plan.badge ? `<span class="seg-badge gold">${plan.badge}</span>` : "";
       return `
-        <article class="seg-card${plan.featured ? " featured" : ""}">
+        <article class="seg-card">
           ${badge}
           <h3>${plan.name}</h3>
           <p class="seg-desc">${plan.blurb}</p>
           <div class="seg-price"><strong>${money(from)}</strong><span>/ meal</span></div>
           <p class="seg-price-note">Veg · 28-day plan · 1 meal a day</p>
           <ul class="seg-list">${plan.points.map((p) => `<li>${p}</li>`).join("")}</ul>
-          <button class="btn ${plan.featured ? "btn-primary" : "btn-ghost"}" type="button" data-choose-segment="${id}">Choose ${plan.name}</button>
+          <button class="btn btn-primary" type="button" data-choose-segment="${id}">Choose ${plan.name}</button>
         </article>`;
     })
     .join("");
@@ -153,7 +152,7 @@ function renderSegmentOptions() {
         <label class="opt">
           <input type="radio" name="segment" value="${id}" ${state.segment === id ? "checked" : ""} />
           <span class="opt-body">
-            <span class="opt-name">${plan.name}${plan.featured ? '<span class="opt-tag">Popular</span>' : ""}</span>
+            <span class="opt-name">${plan.name}</span>
             <span class="opt-price">${money(from)} <small>/ meal</small></span>
             <span class="opt-sub">28-day price</span>
           </span>
@@ -192,19 +191,24 @@ function renderDurationOptions() {
       : "Savings are compared with paying the 2-day trial rate for the same number of days.";
 }
 
+function addonBlocked(a) {
+  return a.nonVegOnly && state.pref === "veg";
+}
+
 function renderAddonOptions() {
   const host = document.getElementById("addonOptions");
-  host.innerHTML = ADDONS.map(
-    (a) => `
-      <label class="addon">
-        <input type="checkbox" name="addon" value="${a.id}" ${state.addons.has(a.id) ? "checked" : ""} />
+  host.innerHTML = ADDONS.map((a) => {
+    const off = addonBlocked(a);
+    return `
+      <label class="addon${off ? " is-off" : ""}">
+        <input type="checkbox" name="addon" value="${a.id}" ${state.addons.has(a.id) && !off ? "checked" : ""} ${off ? "disabled" : ""} />
         <span class="addon-body">
           <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span>
-          <span class="addon-text"><strong>${a.name}</strong><small>${a.desc}</small></span>
-          <span class="addon-price">+${money(a.price)}/day</span>
+          <span class="addon-text"><strong>${a.name}</strong><small>${off ? "Not available on veg" : a.desc}</small></span>
+          <span class="addon-price">${off ? "—" : `+${money(a.price)}/day`}</span>
         </span>
-      </label>`
-  ).join("");
+      </label>`;
+  }).join("");
 }
 
 /* ---------- Summary ---------- */
@@ -218,6 +222,12 @@ function summaryRows(c) {
     ["Carb base", base.name, base.desc],
     ["Meals", `${money(c.perMeal - (state.pref === "nonveg" ? NONVEG_EXTRA : 0))} × ${c.slot.meals} ${c.slot.meals === 1 ? "meal" : "meals"} × ${c.days} days`, state.pref === "nonveg" ? `Includes non-veg add-on of ${money(NONVEG_EXTRA)} per meal` : ""],
   ];
+  if (state.allergies.trim()) {
+    rows.push(["Allergies", esc(state.allergies.trim()), "Kitchen check before we confirm", "warn"]);
+  }
+  if (state.exclusions.trim()) {
+    rows.push(["Ingredients to avoid", esc(state.exclusions.trim()), ""]);
+  }
   if (c.selectedAddons.length) {
     rows.push([
       "Daily extras",
@@ -230,6 +240,10 @@ function summaryRows(c) {
   }
   rows.push(["Delivery", "Free", "Every day of your plan"]);
   return rows;
+}
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
 }
 
 function renderSummary() {
@@ -271,13 +285,15 @@ function planText() {
   const prefLabel = state.pref === "veg" ? "Veg" : "Non-veg";
   const lines = [
     "Hi NutriCode, I want to start this plan:",
-    `• Segment: ${c.plan.name}`,
+    `• Plan: ${c.plan.name}`,
     `• Duration: ${c.dur.label}`,
     `• Meal time: ${c.slot.label}`,
     `• Preference: ${prefLabel}`,
     `• Health goal: ${GOALS[state.goal].name}`,
     `• Carb base: ${BASES[state.base].name}`,
   ];
+  if (state.allergies.trim()) lines.push(`• Allergies: ${state.allergies.trim()}`);
+  if (state.exclusions.trim()) lines.push(`• Ingredients to avoid: ${state.exclusions.trim()}`);
   if (c.selectedAddons.length) {
     lines.push(`• Daily extras: ${c.selectedAddons.map((a) => `${a.name} (${money(a.price)}/day)`).join(", ")}`);
   }
@@ -333,8 +349,8 @@ function closeBooking() {
   document.getElementById("bookingDialog").close();
 }
 
-/* ---------- Nutritionist call ---------- */
-const CALL_TEXT = "Hi NutriCode, I want to book a free 15-min nutritionist call. Please share a time that suits me.";
+/* ---------- Consultation call ---------- */
+const CALL_TEXT = "Hi NutriCode, I want to book a free 15-min dietitian consultation. Please share a time that suits me.";
 
 function openCall() {
   const dialog = document.getElementById("callDialog");
@@ -378,19 +394,32 @@ function refresh() {
 }
 
 function bindEvents() {
-  document.querySelector(".controls").addEventListener("change", (e) => {
+  const controls = document.querySelector(".controls");
+
+  controls.addEventListener("change", (e) => {
     const t = e.target;
     if (t.name === "segment") state.segment = t.value;
     else if (t.name === "duration") state.duration = t.value;
     else if (t.name === "slot") state.slot = t.value;
-    else if (t.name === "pref") state.pref = t.value;
-    else if (t.name === "goal") state.goal = t.value;
+    else if (t.name === "pref") {
+      state.pref = t.value;
+      if (state.pref === "veg") state.addons.delete("egg");
+      renderAddonOptions();
+    } else if (t.name === "goal") state.goal = t.value;
     else if (t.name === "base") state.base = t.value;
     else if (t.name === "addon") {
       if (t.checked) state.addons.add(t.value);
       else state.addons.delete(t.value);
     } else return;
     refresh();
+  });
+
+  controls.addEventListener("input", (e) => {
+    const t = e.target;
+    if (t.id === "allergyNotes") state.allergies = t.value;
+    else if (t.id === "exclusionNotes") state.exclusions = t.value;
+    else return;
+    renderSummary();
   });
 
   document.getElementById("segmentCards").addEventListener("click", (e) => {
@@ -414,6 +443,11 @@ function bindEvents() {
   document.getElementById("callClose").addEventListener("click", closeCall);
   document.getElementById("callDialog").addEventListener("click", (e) => {
     if (e.target.id === "callDialog") closeCall();
+  });
+
+  ["headerCall", "heroCall", "bandCall"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener("click", openCall);
   });
 }
 

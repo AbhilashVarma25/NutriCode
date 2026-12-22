@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NutriCode — Healthy meal subscriptions</title>
-  <meta name="description" content="NutriCode delivers fresh, balanced meals on a 2-day trial, 15-day or 28-day plan. Choose Standard, Organic or Premium." />
+  <title>NutriCode — Personalised nutrition and lifestyle | Decode Your Food</title>
+  <meta name="description" content="NutriCode brings nutrition science, expert guidance and personalised meals together. Book a free dietitian consultation, explore the 90-day program, or build your own meal plan." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -20,12 +21,14 @@
         <span class="brand-name">Nutri<em>Code</em></span>
       </a>
       <nav class="nav" aria-label="Main">
+        <a href="#science">Our science</a>
+        <a href="#programs">Programs</a>
+        <a href="#ninety">NutriCode 90</a>
         <a href="#segments">Plans</a>
-        <a href="#build">Build your plan</a>
-        <a href="#how">How it works</a>
+        <a href="#build">Build a plan</a>
         <a href="#faq">FAQ</a>
       </nav>
-      <a class="btn btn-primary btn-sm" href="#build">Build my plan</a>
+      <button class="btn btn-primary btn-sm" type="button" id="headerCall">Book free consultation</button>
     </div>
   </header>
 
@@ -34,13 +37,14 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="dot"></span>Healthy meal subscription</p>
-          <h1>Good food, <span class="hl">coded</span> for your routine.</h1>
-          <p class="lead">Fresh, balanced meals cooked every morning and delivered to your door. Pick Standard, Organic or Premium. Start with a 2-day trial, or save more on 15-day and 28-day plans.</p>
+          <p class="eyebrow"><span class="dot"></span>Personalised nutrition &amp; lifestyle</p>
+          <h1>Your body has its own code. <span class="hl">Let's nourish it accordingly.</span></h1>
+          <p class="lead">From understanding your nutritional needs to the food on your plate, we bring nutrition science, expert guidance and personalised meals together.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#build">Build my plan</a>
-            <a class="btn btn-ghost" href="#segments">Compare segments</a>
+            <button class="btn btn-primary" type="button" id="heroCall">Book a free dietitian consultation</button>
+            <a class="btn btn-ghost" href="#ninety">Explore the 90-day program</a>
           </div>
+          <p class="hero-alt">Only want everyday meals? <a href="#build">Build your own meal plan</a></p>
           <ul class="trust-row">
             <li>Free delivery on every plan</li>
             <li>2-day trial from ₹398</li>
@@ -64,32 +68,340 @@
       </div>
     </section>
 
-    <!-- Segments -->
-    <section class="section" id="segments">
+    <!-- Pillars -->
+    <section class="pillar-band" aria-label="What you get">
+      <div class="wrap">
+        <p class="pillar-title">Designed around you. <span>Your lifestyle · Nutrition · Preferences</span></p>
+        <ul class="pillars">
+          <li>Expert guidance</li>
+          <li>Optional diagnostics</li>
+          <li>Customised meals</li>
+          <li>Progress reviews</li>
+          <li>One connected journey</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Our science / manifesto -->
+    <section class="section" id="science">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow"><span class="dot"></span>Three segments</p>
+          <p class="eyebrow"><span class="dot"></span>Our science</p>
+          <h2>Decode your food. Nourish your life.</h2>
+          <p>NutriCode is a personalised nutrition and lifestyle company. We connect what your body needs with the food you eat every day.</p>
+        </div>
+
+        <div class="manifesto">
+          <article class="m-card">
+            <span class="m-tag">Vision</span>
+            <h3>Personalised nutrition as part of everyday life.</h3>
+          </article>
+          <article class="m-card">
+            <span class="m-tag">Mission</span>
+            <h3>Close the gap between knowing what you need and eating it.</h3>
+          </article>
+          <article class="m-card">
+            <span class="m-tag">Belief</span>
+            <h3>Good nutrition is a necessity, not a luxury.</h3>
+          </article>
+        </div>
+
+        <div class="gap-box">
+          <div>
+            <h3>Why we started</h3>
+            <p>Today, you get a diet chart from one place. You go to a lab for tests. You buy ingredients elsewhere. Then you cook the meal yourself. NutriCode brings these steps together in one place.</p>
+          </div>
+          <ul class="gap-list">
+            <li>Nutrition assessment and dietitian guidance</li>
+            <li>Optional diagnostic tests through a qualified partner</li>
+            <li>Personalised meals, cooked to standard recipes</li>
+            <li>Ongoing check-ins and progress reviews</li>
+          </ul>
+        </div>
+
+        <p class="fine">Our meals follow dietitian-approved recipes. We do not promise weight loss, normal lab results or a cure. Outcomes depend on many factors. Health claims on this site are general information, not medical advice.</p>
+      </div>
+    </section>
+
+    <!-- Journey -->
+    <section class="section section-alt" id="journey">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow"><span class="dot"></span>How it works</p>
+          <h2>Your NutriCode journey.</h2>
+          <p>Nine clear steps, from the first call to your 90-day review. You always know what comes next.</p>
+        </div>
+        <ol class="journey">
+          <li>
+            <span class="step-no">Step 01</span>
+            <h3>Free dietitian consultation</h3>
+            <p>We learn about your lifestyle, food preferences and requirements.</p>
+          </li>
+          <li>
+            <span class="step-no">Step 02</span>
+            <h3>Nutrition assessment</h3>
+            <p>We review your eating habits and relevant health history.</p>
+          </li>
+          <li>
+            <span class="step-no">Step 03</span>
+            <h3>Optional diagnostic tests</h3>
+            <p>If needed, we arrange tests through a qualified diagnostic partner.</p>
+          </li>
+          <li>
+            <span class="step-no">Step 04</span>
+            <h3>Report review</h3>
+            <p>A qualified professional reads the results and advises if you need a clinical referral.</p>
+          </li>
+          <li>
+            <span class="step-no">Step 05</span>
+            <h3>Personalised nutrition plan</h3>
+            <p>We set your nutrition needs, meal combinations and ingredient choices.</p>
+          </li>
+          <li>
+            <span class="step-no">Step 06</span>
+            <h3>Meal customisation and pricing</h3>
+            <p>We confirm recipes, portions, exclusions, sourcing and your subscription cost.</p>
+          </li>
+          <li>
+            <span class="step-no">Step 07</span>
+            <h3>Kitchen and daily delivery</h3>
+            <p>Our kitchen cooks each meal to the approved recipe. We deliver it to your door.</p>
+          </li>
+          <li>
+            <span class="step-no">Step 08</span>
+            <h3>Lifestyle check-ins</h3>
+            <p>Share progress if you wish. Your dietitian follows up and adjusts your plan.</p>
+          </li>
+          <li>
+            <span class="step-no">Step 09</span>
+            <h3>90-day progress review</h3>
+            <p>We review your progress and experience, and plan your next steps.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- NutriCode 90 -->
+    <section class="section" id="ninety">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow"><span class="dot"></span>The flagship experience</p>
+          <h2>NutriCode 90.</h2>
+          <p>90 days of personalised nutrition and guided progress. Three months of expert support, meals designed around your requirements, and adjustments as your needs change.</p>
+        </div>
+
+        <div class="phase-grid">
+          <article class="phase">
+            <span class="phase-days">Day 1–30</span>
+            <h3>Understand</h3>
+            <p>Assessment, nutrition targets and a routine that fits your day.</p>
+          </article>
+          <article class="phase">
+            <span class="phase-days">Day 31–60</span>
+            <h3>Adapt</h3>
+            <p>We review your feedback and refine your meal preferences.</p>
+          </article>
+          <article class="phase">
+            <span class="phase-days">Day 61–90</span>
+            <h3>Sustain</h3>
+            <p>We review your progress and plan habits for the long term.</p>
+          </article>
+        </div>
+        <p class="ninety-quote">We don't just deliver meals. We stay with you throughout your journey.</p>
+
+        <div class="table-wrap">
+          <table class="prog-table">
+            <caption>Program structure</caption>
+            <thead>
+              <tr><th scope="col">Service</th><th scope="col">Month 1</th><th scope="col">Month 2</th><th scope="col">Month 3</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Initial nutrition assessment</th><td>Yes</td><td>Review</td><td>Review</td></tr>
+              <tr><th scope="row">Diagnostic testing</th><td>If indicated</td><td>If indicated</td><td>If clinically appropriate</td></tr>
+              <tr><th scope="row">Personalised nutrition plan</th><td>Create</td><td>Refine</td><td>Refine</td></tr>
+              <tr><th scope="row">Customised meals</th><td>Daily on subscribed days</td><td>Daily</td><td>Daily</td></tr>
+              <tr><th scope="row">Dietitian follow-up</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+              <tr><th scope="row">Lifestyle check-ins</th><td>Weekly</td><td>Weekly</td><td>Weekly</td></tr>
+              <tr><th scope="row">Meal satisfaction</th><td>Track</td><td>Improve</td><td>Improve</td></tr>
+              <tr><th scope="row">Progress review</th><td>Day 30</td><td>Day 60</td><td>Day 90</td></tr>
+              <tr><th scope="row">Long-term recommendations</th><td>—</td><td>—</td><td>Yes</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fine">Diagnostics are not compulsory. Your dietitian decides which tests are useful. We do not repeat blood tests without a clinical reason.</p>
+
+        <div class="commit">
+          <div class="commit-copy">
+            <p class="eyebrow"><span class="dot"></span>Our promise</p>
+            <h3>The NutriCode 90 Commitment</h3>
+            <p>Our commitment continues beyond 90 days. If we do not meet the agreed service commitments during your program, we will review your experience. Eligible customers get <strong>50% off the next month's meal subscription</strong>.</p>
+            <p class="fine left">Subject to the published terms, price limits and conditions.</p>
+            <a class="text-link" href="terms.html">Read the full terms</a>
+          </div>
+          <div class="commit-elig">
+            <h4>Who is eligible</h4>
+            <ul>
+              <li>You complete the program, including allowed pauses.</li>
+              <li>We deliver the agreed meals and services.</li>
+              <li>You complete the day-90 review, or we offer another way to do it.</li>
+              <li>We review your concerns openly.</li>
+              <li>Eligibility is based on service shortcomings, not on weight, lab results or how strictly you followed a diet.</li>
+              <li>Illness, disability and unavoidable changes are handled fairly.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="rewards">
+          <div class="section-head section-head-left">
+            <p class="eyebrow"><span class="dot"></span>NutriCode Rewards</p>
+            <h2>Rewards for showing up.</h2>
+            <p>We reward participation, feedback and engagement. Not weight loss, not perfect labs. Food is never something you must earn.</p>
+          </div>
+          <div class="reward-grid">
+            <article class="reward-card">
+              <span class="reward-tag">Occasional member benefit</span>
+              <h3>Yogurt parfait</h3>
+              <p>A light, high-protein treat on the house.</p>
+            </article>
+            <article class="reward-card">
+              <span class="reward-tag">Monthly surprise</span>
+              <h3>Chocolate oat bites</h3>
+              <p>A small surprise with your plan.</p>
+            </article>
+            <article class="reward-card">
+              <span class="reward-tag">Loyalty reward</span>
+              <h3>Chia pudding</h3>
+              <p>For members who stay consistent.</p>
+            </article>
+          </div>
+          <div class="points">
+            <h4>Illustrative reward points</h4>
+            <ul class="points-list">
+              <li><span>Complete onboarding</span><strong>100</strong></li>
+              <li><span>Complete a scheduled consultation</span><strong>50</strong></li>
+              <li><span>Submit meal feedback</span><strong>20</strong></li>
+              <li><span>Attend a nutrition education session</span><strong>50</strong></li>
+              <li><span>Complete a monthly review</span><strong>100</strong></li>
+              <li><span>Renew your subscription</span><strong>150</strong></li>
+              <li><span>Refer a customer</span><strong>200</strong></li>
+            </ul>
+            <p class="fine left">Lifestyle check-ins are voluntary. We do not use wearable data or missed exercise to refuse a reward. Reward rules are in the <a class="text-link" href="terms.html">terms</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Meal DNA -->
+    <section class="section section-alt" id="dna">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow"><span class="dot"></span>NutriCode Meal DNA</p>
+          <h2>Every meal has its own nutrition profile.</h2>
+          <p>We keep a full record for each recipe: ingredients, quantities, macros, allergens and sourcing. One day, you can scan the packet and see it all.</p>
+        </div>
+        <div class="dna-card">
+          <div class="dna-head">
+            <div>
+              <span class="dna-tag">Vegetarian</span>
+              <h3>Paneer &amp; Chickpea Power Bowl</h3>
+            </div>
+            <span class="dna-note">Illustrative meal specification</span>
+          </div>
+          <ul class="dna-stats">
+            <li><strong>520</strong><span>kcal energy</span></li>
+            <li><strong>30</strong><span>g protein</span></li>
+            <li><strong>55</strong><span>g carbs</span></li>
+            <li><strong>20</strong><span>g fat</span></li>
+            <li><strong>10</strong><span>g fibre</span></li>
+            <li><strong>5.8</strong><span>g protein / 100 kcal</span></li>
+          </ul>
+          <div class="dna-cols">
+            <div>
+              <h4>Micronutrient profile</h4>
+              <ul class="dna-micro">
+                <li><span>Iron</span><em>Recipe analysis required</em></li>
+                <li><span>Calcium</span><em>Recipe analysis required</em></li>
+                <li><span>Vitamin B12</span><em>Recipe analysis required</em></li>
+                <li><span>Potassium</span><em>Recipe analysis required</em></li>
+              </ul>
+            </div>
+            <div>
+              <h4>Ingredients</h4>
+              <p class="dna-text">Paneer, chickpeas, brown rice, spinach, carrots, cooking oil, herbs and spices.</p>
+              <h4>Allergen information</h4>
+              <p class="dna-text">Contains milk. Cross-contact assessment pending.</p>
+            </div>
+          </div>
+        </div>
+        <p class="fine">All numbers in this card are examples. They are not real nutrition data. Our recipes need tested ingredient quantities and lab-checked calculations before we publish them.</p>
+      </div>
+    </section>
+
+    <!-- Programs -->
+    <section class="section" id="programs">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow"><span class="dot"></span>Programs</p>
+          <h2>Five programs. One kitchen standard.</h2>
+          <p>The program sets your nutrition needs. Standard, Organic or Premium sets sourcing and recipes. We never cut nutrition or food safety for a lower price.</p>
+        </div>
+        <div class="program-grid">
+          <article class="program-card">
+            <span class="program-tag">Professional</span>
+            <h3>NutriCode Professional</h3>
+            <p>For working professionals and IT teams. Meals that fit long desk days and busy schedules.</p>
+          </article>
+          <article class="program-card">
+            <span class="program-tag">Junior</span>
+            <h3>NutriCode Junior</h3>
+            <p>Age-appropriate meals for growing children, arranged through parents and schools.</p>
+          </article>
+          <article class="program-card">
+            <span class="program-tag">Campus</span>
+            <h3>NutriCode Campus</h3>
+            <p>Simple, affordable student nutrition for hostel and college life.</p>
+          </article>
+          <article class="program-card">
+            <span class="program-tag">Active</span>
+            <h3>NutriCode Active</h3>
+            <p>Protein-focused meals for adult fitness and activity needs.</p>
+          </article>
+          <article class="program-card">
+            <span class="program-tag">Care</span>
+            <h3>NutriCode Care</h3>
+            <p>Meal support for specific dietary needs, planned with qualified healthcare professionals.</p>
+          </article>
+        </div>
+        <p class="fine">We are starting in Hyderabad with limited delivery zones. Ask us if we deliver to your pincode.</p>
+      </div>
+    </section>
+
+    <!-- Segments -->
+    <section class="section section-alt" id="segments">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow"><span class="dot"></span>Plans</p>
           <h2>Pick how you want to eat.</h2>
-          <p>Same fresh kitchen, three levels of care. Every segment includes free delivery and veg or non-veg options.</p>
+          <p>Same fresh kitchen, three levels of sourcing. Every plan includes free delivery and veg or non-veg options.</p>
         </div>
         <div class="seg-cards" id="segmentCards"></div>
-        <p class="fine">Prices shown are per meal, veg, for a 28-day plan with one meal a day. Non-veg adds ₹40 per meal.</p>
+        <p class="fine">Prices shown are per meal, veg, for a 28-day plan with one meal a day. Non-veg adds ₹40 per meal. Organic meals use certified organic vegetables, grains and oils. We list which ingredients are certified organic on each menu.</p>
       </div>
     </section>
 
     <!-- Builder -->
-    <section class="section section-alt" id="build">
+    <section class="section" id="build">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow"><span class="dot"></span>Price calculator</p>
+          <p class="eyebrow"><span class="dot"></span>Plan builder</p>
           <h2>Build your plan.</h2>
-          <p>Choose a segment, a duration, your meal time, goal, carb base and extras. The price updates as you choose.</p>
+          <p>Choose a plan, a duration, your meal time, goal, carb base and extras. The price updates as you choose. Your dietitian confirms the final plan.</p>
         </div>
 
         <div class="builder-grid">
           <div class="controls">
             <fieldset class="group">
-              <legend><span class="step">1</span>Choose your segment</legend>
+              <legend><span class="step">1</span>Choose your plan</legend>
               <div class="opt-grid opt-grid-3" id="segmentOptions"></div>
             </fieldset>
 
@@ -206,7 +518,7 @@
                   <input type="radio" name="goal" value="pcos" />
                   <span class="opt-body">
                     <span class="opt-name">PCOS-friendly</span>
-                    <span class="opt-sub">Hormone-friendly balance</span>
+                    <span class="opt-sub">Balanced, low-GI meals</span>
                   </span>
                 </label>
                 <label class="opt">
@@ -217,11 +529,26 @@
                   </span>
                 </label>
               </div>
-              <p class="hint">Your goal and carb base do not change the price. They help our kitchen plan your meals.</p>
+              <p class="hint">Your goal guides our kitchen and does not change the price. A dietitian confirms your plan before you start.</p>
             </fieldset>
 
             <fieldset class="group">
-              <legend><span class="step">7</span>Add daily extras <em>Optional</em></legend>
+              <legend><span class="step">7</span>Allergies and exclusions <em>Optional</em></legend>
+              <div class="field-row">
+                <div class="field">
+                  <label class="field-label" for="allergyNotes">Allergies</label>
+                  <textarea id="allergyNotes" name="allergyNotes" rows="2" placeholder="For example: peanuts, milk, gluten"></textarea>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="exclusionNotes">Ingredients you do not eat</label>
+                  <textarea id="exclusionNotes" name="exclusionNotes" rows="2" placeholder="For example: mushroom, onion"></textarea>
+                </div>
+              </div>
+              <p class="hint">Allergies are a safety rule, not a taste choice. We check each request with our kitchen before we confirm. We never promise allergen-free meals.</p>
+            </fieldset>
+
+            <fieldset class="group">
+              <legend><span class="step">8</span>Add daily extras <em>Optional</em></legend>
               <div class="addon-list" id="addonOptions"></div>
               <p class="hint">Extras are added to every day of your plan. On the 2-day trial, they apply for 2 days only.</p>
             </fieldset>
@@ -237,33 +564,33 @@
       </div>
     </section>
 
-    <!-- How it works -->
-    <section class="section" id="how">
+    <!-- Delivery steps -->
+    <section class="section section-alt" id="how">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow"><span class="dot"></span>How it works</p>
+          <p class="eyebrow"><span class="dot"></span>After you choose</p>
           <h2>From plan to plate in four steps.</h2>
         </div>
         <ol class="steps">
           <li>
             <span class="step-no">01</span>
-            <h3>Build your plan</h3>
-            <p>Pick a segment, duration, meals per day and any extras. See the full price before you book.</p>
-          </li>
-          <li>
-            <span class="step-no">02</span>
-            <h3>Confirm your start date</h3>
+            <h3>Confirm your plan</h3>
             <p>Send us your plan, address and pincode. We confirm delivery in your area and a start date that suits you.</p>
           </li>
           <li>
-            <span class="step-no">03</span>
+            <span class="step-no">02</span>
             <h3>Pay securely</h3>
             <p>We send a secure Razorpay payment link on WhatsApp. Your plan starts on the date you choose.</p>
           </li>
           <li>
-            <span class="step-no">04</span>
+            <span class="step-no">03</span>
             <h3>Eat well every day</h3>
-            <p>Fresh meals arrive at your door daily. Pause anytime with one day's notice. Unused days move forward.</p>
+            <p>Fresh meals arrive at your door daily. Tell us by 6 pm the day before to pause. Unused days move forward.</p>
+          </li>
+          <li>
+            <span class="step-no">04</span>
+            <h3>Share feedback</h3>
+            <p>Rate your meals and tell us what to change. Our kitchen and dietitian adjust your plan around you.</p>
           </li>
         </ol>
 
@@ -271,47 +598,59 @@
           <div class="feature">
             <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
             <h3>Ready when you are</h3>
-            <p>Choose breakfast, lunch, dinner or a mix. Free delivery on every plan, every day.</p>
+            <p>Choose breakfast, lunch, dinner or a mix. Free delivery on every plan.</p>
           </div>
           <div class="feature">
             <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="m7 15 4-5 3 3 4-6"/></svg></span>
-            <h3>Counted nutrition</h3>
+            <h3>Counted portions</h3>
             <p>Every meal is portioned with measured oil, lean protein and fibre-rich grains.</p>
           </div>
           <div class="feature">
             <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c5-2 7-6 7-11V5l-7-2-7 2v5c0 5 2 9 7 11Z"/><path d="m9 12 2 2 4-4"/></svg></span>
             <h3>Clean ingredients</h3>
-            <p>No palm oil, no added sugar, no artificial preservatives. Organic on the Organic segment.</p>
+            <p>No palm oil, no added sugar, no artificial preservatives. Organic ingredients are used on the Organic plan.</p>
           </div>
           <div class="feature">
             <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14M16 5v14M5 8h14M5 16h14"/></svg></span>
             <h3>Flexible plans</h3>
-            <p>Pause, resume or switch segments. Tell us by 6 pm the day before.</p>
+            <p>Pause, resume or change plans. Tell us by 6 pm the day before.</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- FAQ -->
-    <section class="section section-alt" id="faq">
+    <section class="section" id="faq">
       <div class="wrap faq-wrap">
         <div class="section-head section-head-left">
           <p class="eyebrow"><span class="dot"></span>Questions</p>
           <h2>Before you start.</h2>
-          <p>Still unsure? Message us on WhatsApp. We reply every day, 9 am to 8 pm.</p>
+          <p>Still unsure? Book a free consultation. We reply every day, 9 am to 8 pm.</p>
         </div>
         <div class="faq-list">
           <details open>
             <summary>How does the 2-day trial work?</summary>
-            <p>Pick any segment and get two days of meals at the trial rate. One trial per customer. If you continue with a 15-day or 28-day plan, the trial price is not adjusted in the new plan.</p>
+            <p>Pick any plan and get two days of meals at the trial rate. One trial per customer. If you continue with a 15-day or 28-day plan, the trial price is not adjusted in the new plan.</p>
           </details>
           <details>
             <summary>How much does a plan cost?</summary>
-            <p>Standard starts at ₹179 per meal on the 28-day plan. Organic starts at ₹255 per meal. Premium starts at ₹319 per meal. All prices are for veg, one meal a day. Non-veg adds ₹40 per meal. Avoid paying more: the 15-day plan costs about 5% less than the trial rate, and the 28-day plan about 9–10% less. Health goal and carb base do not change the price. Use the plan builder above for the exact total.</p>
+            <p>Standard starts at ₹179 per meal on the 28-day plan. Organic starts at ₹255 per meal. Premium starts at ₹319 per meal. All prices are for veg, one meal a day. Non-veg adds ₹40 per meal. The 15-day plan costs less than the trial rate, and the 28-day plan costs less again. Your goal and carb base do not change the price. Use the plan builder above for the exact total.</p>
           </details>
           <details>
             <summary>What is the difference between Standard, Organic and Premium?</summary>
-            <p><strong>Standard</strong> gives you a clean, balanced daily meal with a fixed weekly menu. <strong>Organic</strong> uses certified organic vegetables, grains and oils. <strong>Premium</strong> adds chef-crafted high-protein dishes, a dietitian-reviewed plan and priority delivery.</p>
+            <p><strong>Standard</strong> gives you a clean, balanced daily meal with a fixed weekly menu. <strong>Organic</strong> uses certified organic vegetables, grains and oils. We list which ingredients are certified organic on each menu. <strong>Premium</strong> adds chef-crafted high-protein dishes, a dietitian-reviewed plan and priority delivery.</p>
+          </details>
+          <details>
+            <summary>Do you guarantee weight loss or health results?</summary>
+            <p>No. We provide nutrition support, meals and reviews. Results depend on many factors, and we cannot promise weight change, lab results or a cure.</p>
+          </details>
+          <details>
+            <summary>Is every ingredient organic?</summary>
+            <p>No. Only the Organic plan uses certified organic ingredients, and only for the items we list as certified organic. Standard and Premium use regular ingredients.</p>
+          </details>
+          <details>
+            <summary>Can I send my allergies and medical reports?</summary>
+            <p>Yes, tell us about allergies through the plan builder or the free consultation. Do not send medical reports on this website or by WhatsApp. The dietitian will explain the safe way to share reports. This site does not store health records. See our <a class="text-link" href="privacy.html">privacy notice</a>.</p>
           </details>
           <details>
             <summary>Can I pause my plan?</summary>
@@ -319,7 +658,7 @@
           </details>
           <details>
             <summary>Do you deliver to my area?</summary>
-            <p>We deliver in our service areas. Send your pincode and address when you book. We confirm delivery before you pay. Delivery is free on every plan.</p>
+            <p>We deliver in our service areas in Hyderabad. Send your pincode and address when you book. We confirm delivery before you pay. Delivery is free on every plan.</p>
           </details>
           <details>
             <summary>How do I pay?</summary>
@@ -333,10 +672,13 @@
     <section class="cta-band">
       <div class="wrap cta-inner">
         <div>
-          <h2>Start with two days. Stay for the habit.</h2>
-          <p>Build your plan in under a minute. Free delivery. Pause anytime.</p>
+          <h2>Start with a free consultation.</h2>
+          <p>Tell us your goal and your meal time. A dietitian will guide your first step.</p>
         </div>
-        <a class="btn btn-light" href="#build">Build my plan</a>
+        <div class="cta-actions">
+          <button class="btn btn-light" type="button" id="bandCall">Book my free consultation</button>
+          <a class="btn btn-outline-light" href="#build">Build a meal plan</a>
+        </div>
       </div>
     </section>
   </main>
@@ -350,20 +692,26 @@
           </span>
           <span class="brand-name">Nutri<em>Code</em></span>
         </a>
-        <p>Fresh, balanced meals for people who want to eat well without planning every day.</p>
+        <p>Personalised nutrition and lifestyle. Decode Your Food.</p>
       </div>
       <div class="footer-col">
         <h4>Explore</h4>
-        <a href="#segments">Segments</a>
-        <a href="#build">Build your plan</a>
-        <a href="#how">How it works</a>
-        <a href="#faq">FAQ</a>
+        <a href="#science">Our science</a>
+        <a href="#journey">Your journey</a>
+        <a href="#programs">Programs</a>
+        <a href="#ninety">NutriCode 90</a>
       </div>
       <div class="footer-col">
         <h4>Plans</h4>
-        <a href="#build">2-day trial</a>
-        <a href="#build">15-day plan</a>
-        <a href="#build">28-day plan</a>
+        <a href="#segments">Standard, Organic, Premium</a>
+        <a href="#build">Build your plan</a>
+        <a href="#dna">Meal DNA</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="privacy.html">Privacy notice</a>
+        <a href="terms.html">Terms and commitment</a>
       </div>
     </div>
     <div class="wrap footer-base">
@@ -381,7 +729,7 @@
       <p class="eyebrow"><span class="dot"></span>Review your plan</p>
       <h3 id="bookingTitle">Your NutriCode plan</h3>
       <div id="bookingSummary" class="booking-summary"></div>
-      <p class="booking-note">No payment now. We confirm your address and start date first, then send a secure Razorpay link.</p>
+      <p class="booking-note">No payment now. We confirm your address, allergies and start date first, then send a secure Razorpay link.</p>
       <div class="booking-actions">
         <a class="btn btn-primary" id="bookingSend" href="#" target="_blank" rel="noopener">Send plan on WhatsApp</a>
         <button class="btn btn-ghost" id="bookingCopy" type="button">Copy plan summary</button>
@@ -390,15 +738,15 @@
     </div>
   </dialog>
 
-  <!-- Nutritionist call dialog -->
+  <!-- Consultation dialog -->
   <dialog class="booking" id="callDialog" aria-labelledby="callTitle">
     <div class="booking-inner">
       <button class="booking-close" id="callClose" type="button" aria-label="Close">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
-      <p class="eyebrow"><span class="dot"></span>Free nutritionist call</p>
+      <p class="eyebrow"><span class="dot"></span>Free dietitian consultation</p>
       <h3 id="callTitle">Book a free 15-min call</h3>
-      <p class="booking-note">Tell us your goal and your meal time. A nutritionist will call you and help you pick the right plan. No payment now.</p>
+      <p class="booking-note">Tell us your goal and your meal time. A dietitian will call you and help you pick the right plan. No payment now.</p>
       <div class="booking-actions">
         <a class="btn btn-primary" id="callSend" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
         <button class="btn btn-ghost" id="callCopy" type="button">Copy message</button>
