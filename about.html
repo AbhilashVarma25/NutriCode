@@ -42,16 +42,6 @@
       </div>
     </section>
 
-    <!-- About page section links -->
-    <nav class="about-tabs" aria-label="About us sections">
-      <div class="wrap">
-        <a href="#story" class="is-active">Our story</a>
-        <a href="#matters">Why it matters</a>
-        <a href="#vision">Our vision</a>
-        <a href="#philosophy">Philosophy</a>
-      </div>
-    </nav>
-
     <!-- Our story -->
     <section class="section story-band" id="story">
       <div class="wrap about-copy">
@@ -286,28 +276,5 @@
       <span>All prices include taxes.</span>
     </div>
   </footer>
-
-  <script>
-    (function () {
-      var tabs = document.querySelectorAll(".about-tabs a");
-      var map = {};
-      tabs.forEach(function (a) {
-        var id = a.getAttribute("href").slice(1);
-        var el = document.getElementById(id);
-        if (el) map[id] = a;
-      });
-      function setActive(id) {
-        tabs.forEach(function (a) { a.classList.toggle("is-active", a === map[id]); });
-      }
-      if ("IntersectionObserver" in window) {
-        var io = new IntersectionObserver(function (entries) {
-          entries.forEach(function (e) {
-            if (e.isIntersecting) setActive(e.target.id);
-          });
-        }, { rootMargin: "-45% 0px -50% 0px" });
-        Object.keys(map).forEach(function (id) { io.observe(document.getElementById(id)); });
-      }
-    })();
-  </script>
 </body>
 </html>
