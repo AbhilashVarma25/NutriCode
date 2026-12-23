@@ -542,8 +542,14 @@ p { margin: 0; }
 .story-band { position: relative; background: linear-gradient(rgba(248, 246, 240, .86), rgba(248, 246, 240, .86)), url("assets/about-story-bg.png") center / cover no-repeat; border-bottom: 1px solid var(--line); }
 .about-copy { max-width: 900px; margin: 0 auto; }
 .about-copy > p { color: #35473c; font-size: 16px; line-height: 1.7; margin-bottom: 16px; text-align: center; }
-.story-band .about-copy > p { font-size: clamp(18px, 1.7vw, 21px); line-height: 1.65; color: #16241c; margin-bottom: 18px; }
-.story-band .about-copy > p.about-pull { font-size: clamp(22px, 2.5vw, 28px); line-height: 1.35; margin-top: 34px; color: #092517; }
+.about-tabs { position: sticky; top: 74px; z-index: 40; background: rgba(248, 246, 240, .92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.about-tabs .wrap { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; padding: 14px 0; }
+.about-tabs a { padding: 8px 18px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-size: 14px; font-weight: 500; color: #35473c; transition: background .15s ease, color .15s ease, border-color .15s ease; }
+.about-tabs a:hover { border-color: var(--green); color: var(--green); }
+.about-tabs a.is-active { background: var(--green); border-color: var(--green); color: #fff; font-weight: 600; box-shadow: 0 8px 18px -10px rgba(28, 107, 70, .8); }
+.about-page section[id] { scroll-margin-top: 140px; }
+.story-band .about-copy > p { font-size: clamp(16.5px, 1.45vw, 19px); line-height: 1.65; color: #16241c; margin-bottom: 18px; }
+.story-band .about-copy > p.about-pull { font-size: clamp(20px, 2.2vw, 25px); line-height: 1.35; margin-top: 34px; color: #092517; }
 .about-pull { font-family: var(--font-display); font-size: clamp(19px, 2.2vw, 24px); line-height: 1.35; color: var(--green-dark); text-align: center; margin: 30px auto 0; max-width: 720px; }
 .about-banner { margin: 28px auto 44px; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
 .about-banner img { width: 100%; aspect-ratio: 21 / 8; object-fit: cover; }
@@ -578,6 +584,9 @@ p { margin: 0; }
   .about-hero-inner { padding-top: 70px; padding-bottom: 36px; }
   .banner-gap { margin: 40px auto; }
   .about-copy > p { font-size: 15.5px; text-align: left; }
-  .story-band .about-copy > p { font-size: 17px; }
-  .story-band .about-copy > p.about-pull { font-size: 21px; }
+  .story-band .about-copy > p { font-size: 16px; }
+  .story-band .about-copy > p.about-pull { font-size: 20px; }
+  .about-tabs { top: 74px; }
+  .about-tabs .wrap { gap: 8px; padding: 10px 0; }
+  .about-tabs a { padding: 7px 14px; font-size: 13px; }
 }
