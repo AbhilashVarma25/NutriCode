@@ -538,6 +538,7 @@ p { margin: 0; }
 .about-hero .eyebrow .dot { background: #8fd0a8; }
 .about-hero h1 { font-size: clamp(32px, 5vw, 52px); margin-bottom: 14px; color: #fff; }
 .about-hero p:not(.eyebrow) { color: #dbeadf; font-family: var(--font-display); font-style: italic; font-size: 18px; }
+.story-band { position: relative; background: linear-gradient(rgba(248, 246, 240, .86), rgba(248, 246, 240, .86)), url("assets/about-story-bg.png") center / cover no-repeat; border-bottom: 1px solid var(--line); }
 .about-copy { max-width: 900px; margin: 0 auto; }
 .about-copy > p { color: #35473c; font-size: 16px; line-height: 1.7; margin-bottom: 16px; text-align: center; }
 .about-pull { font-family: var(--font-display); font-size: clamp(19px, 2.2vw, 24px); line-height: 1.35; color: var(--green-dark); text-align: center; margin: 30px auto 0; max-width: 720px; }
