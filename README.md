@@ -34,27 +34,27 @@ NutriCode/
 
 ## Plans and pricing (per meal, veg)
 
-Prices are base rates (2-day trial). The 15-day plan takes 5% off every meal. The 28-day plan takes 10% off every meal. Each meal price is rounded to the nearest number that ends in 9 (for example 134 becomes 129 and 155 becomes 159). If a price is equally near to two such numbers, it rounds down.
+Prices are base rates per meal (2-day trial). The 15-day plan takes 5% off the meal total. The 28-day plan takes 10% off the meal total. The discount is rounded to the nearest rupee. Example: Premium veg lunch, 28 days: 379 × 28 = 10,612. 10% off is 1,061. Total = 9,551.
 
-| Meal | Plan | Base (2 days) | 15 days (−5%) | 28 days (−10%) |
-| --- | --- | --- | --- | --- |
-| Breakfast | Standard | 99 | 89 | 89 |
-| Lunch | Standard | 199 | 189 | 179 |
-| Dinner | Standard | 199 | 189 | 179 |
-| Breakfast | Premium | 149 | 139 | 129 |
-| Lunch | Premium | 379 | 359 | 339 |
-| Dinner | Premium | 369 | 349 | 329 |
-| Breakfast | Organic Select | 169 | 159 | 149 |
-| Lunch | Organic Select | 429 | 409 | 389 |
-| Dinner | Organic Select | 419 | 399 | 379 |
+| Meal | Plan | Base per meal |
+| --- | --- | --- |
+| Breakfast | Standard | 99 |
+| Lunch | Standard | 199 |
+| Dinner | Standard | 199 |
+| Breakfast | Premium | 149 |
+| Lunch | Premium | 379 |
+| Dinner | Premium | 369 |
+| Breakfast | Organic Select | 169 |
+| Lunch | Organic Select | 429 |
+| Dinner | Organic Select | 419 |
 
-- Non-veg adds 40 per lunch or dinner (no discount on the 40).
+- Non-veg adds 40 per lunch or dinner. The plan discount applies to the full meal total.
+- Daily extras are not discounted. They are added for every day of the plan.
 - Delivery is free, subject to delivery-zone eligibility.
-- Extra meals per day multiply the meal price.
-- Daily extras are added for every day of the plan.
+- Extra meals per day multiply the meal total.
 - Health goal guides the plan. Additional portions and customisations may affect pricing.
 - Advanced nutrition goals are available only for Premium and Organic Select.
-- Cards show the 28-day breakfast price: Standard from 89, Premium from 129, Organic Select from 149.
+- Cards show the 28-day breakfast rate: Standard from 89, Premium from 134, Organic Select from 152.
 
 ## Setup
 

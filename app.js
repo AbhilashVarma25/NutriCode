@@ -17,7 +17,7 @@ const PLANS = {
   premium: {
     name: "Premium",
     tagline: "Precision nutrition",
-    from: 129,
+    from: 134,
     fee: 0,
     perks: ["Personalised meals", "Individual nutrition targets", "Dietitian guidance", "Progress monitoring"],
     veg: { breakfast: 149, lunch: 379, dinner: 369 },
@@ -25,7 +25,7 @@ const PLANS = {
   organic: {
     name: "Organic Select",
     tagline: "Precision nutrition with organic sourcing",
-    from: 149,
+    from: 152,
     fee: 0,
     perks: ["All Premium benefits", "Selected organic ingredients", "Ingredient traceability"],
     veg: { breakfast: 169, lunch: 429, dinner: 419 },
@@ -97,22 +97,13 @@ function slotInfo() {
   };
 }
 
-// Round a price to the nearest number that ends in 9 (99, 109, 119 ...).
-// If two endings are equally near, round down: 134 becomes 129.
-function toNine(n) {
-  const down = Math.floor((n + 1) / 10) * 10 - 1;
-  const up = down + 10;
-  return n - down <= up - n ? down : up;
-}
-
-// Price per meal for one slot, one plan, one duration and one preference.
-// The 2-day trial uses the base rate. 15 days take 5% off. 28 days take 10% off.
-// Each meal price is rounded to the nearest number that ends in 9.
-function mealPrice(planId, slot, duration, pref) {
+// Price per meal for one slot, one plan and one preference. Base rate.
+// The 2-day trial uses the base rate. 15 days take 5% off the meal total.
+// 28 days take 10% off the meal total.
+function mealPrice(planId, slot, pref) {
   const base = PLANS[planId].veg[slot];
-  let price = toNine(Math.round(base * (1 - DURATIONS[duration].off)));
-  if (pref === "nonveg" && NONVEG_SLOTS.has(slot)) price += NONVEG_EXTRA;
-  return price;
+  if (pref === "nonveg" && NONVEG_SLOTS.has(slot)) return base + NONVEG_EXTRA;
+  return base;
 }
 
 function calc(durationId = state.duration) {
@@ -121,25 +112,26 @@ function calc(durationId = state.duration) {
   const slot = slotInfo();
   const days = dur.days;
   const lines = slot.ids.map((id) => {
-    const price = mealPrice(state.segment, id, durationId, state.pref);
+    const price = mealPrice(state.segment, id, state.pref);
     return { id, name: SLOT_NAMES[id], price, subtotal: price * days, nonVeg: state.pref === "nonveg" && NONVEG_SLOTS.has(id) };
   });
-  const mealTotal = lines.reduce((sum, l) => sum + l.subtotal, 0);
-  const trialPerDay = slot.ids.reduce((sum, id) => sum + mealPrice(state.segment, id, "trial", state.pref), 0);
-  const trialMealTotal = trialPerDay * days;
+  const mealSubtotal = lines.reduce((sum, l) => sum + l.subtotal, 0);
+  // Discount comes off the meal subtotal, rounded to the nearest rupee.
+  const discount = Math.round(mealSubtotal * dur.off);
+  const mealTotal = mealSubtotal - discount;
+  const trialMealTotal = mealSubtotal;
   const selectedAddons = ADDONS.filter((a) => state.addons.has(a.id));
   const addonsDaily = selectedAddons.reduce((sum, a) => sum + a.price, 0);
   const addonsTotal = addonsDaily * days;
   const fee = 0;
-  // Delivery is free. Total = meals + extras + delivery.
+  // Delivery is free. Total = meals after discount + extras + delivery.
   const total = mealTotal + addonsTotal + fee;
-  const savings = durationId === "trial" ? 0 : Math.max(0, trialMealTotal - mealTotal);
-  const savePct = savings && trialMealTotal ? Math.round((savings / trialMealTotal) * 100) : 0;
+  const savings = discount;
   // Per-day figure covers meals and extras.
   const perDay = days ? (mealTotal + addonsTotal) / days : 0;
   return {
-    plan, dur, days, slot, lines, meals: slot.ids.length, mealTotal, selectedAddons, addonsDaily, addonsTotal,
-    fee, total, savings, savePct, perDay, trialMealTotal,
+    plan, dur, days, slot, lines, meals: slot.ids.length, mealSubtotal, mealTotal, selectedAddons, addonsDaily, addonsTotal,
+    fee, total, savings, perDay, trialMealTotal,
   };
 }
 
@@ -187,7 +179,7 @@ function renderSegmentOptions() {
 function renderSlotOptions() {
   const host = document.getElementById("slotOptions");
   host.innerHTML = SLOT_ORDER.map((id) => {
-    const price = mealPrice(state.segment, id, state.duration, state.pref);
+    const price = mealPrice(state.segment, id, state.pref);
     const nonVeg = state.pref === "nonveg" && NONVEG_SLOTS.has(id);
     return `
         <label class="pill">
@@ -255,7 +247,7 @@ function summaryRows(c) {
   }
   rows.push(["Delivery", "Included in eligible areas*", ""]);
   if (c.savings) {
-    rows.push(["You save", `− ${money(c.savings)}`, `2-day rate ${money(c.trialMealTotal / c.days)} → ${money(c.mealTotal / c.days)} per day`, "save"]);
+    rows.push(["You save", `− ${money(c.savings)}`, `${Math.round(c.dur.off * 100)}% off meals · ${money(c.mealSubtotal / c.days)} → ${money(c.mealTotal / c.days)} per day`, "save"]);
   }
   return rows;
 }
@@ -309,7 +301,7 @@ function planText() {
   const lines = [
     "Hi NutriCode, I want to start this plan:",
     `• Plan: ${c.plan.name}`,
-    `• Duration: ${c.dur.label}${c.dur.off ? ` (${Math.round(c.dur.off * 100)}% off every meal)` : ""}`,
+    `• Duration: ${c.dur.label}${c.dur.off ? ` (${Math.round(c.dur.off * 100)}% off the meal total)` : ""}`,
     `• Meals: ${c.lines.map((l) => `${l.name} (${money(l.price)} per meal)`).join(", ")}`,
     `• Preference: ${prefLabel}`,
     `• Health goal: ${GOALS[state.goal].name}`,
