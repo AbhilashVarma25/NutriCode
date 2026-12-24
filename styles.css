@@ -304,49 +304,9 @@ p { margin: 0; }
 .journey .step-no { margin-bottom: 14px; }
 .journey h3 { font-size: 18px; margin-bottom: 6px; }
 .journey p { color: var(--muted); font-size: 14.5px; }
-
-/* NutriCode 90 */
-.phase-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.phase { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 26px; }
-.phase-days { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--green); margin-bottom: 12px; }
-.phase h3 { font-size: 22px; margin-bottom: 8px; }
-.phase p { color: var(--muted); font-size: 15px; }
-.ninety-quote { text-align: center; font-family: var(--font-display); font-size: clamp(18px, 2vw, 23px); color: var(--green-dark); margin: 28px auto 34px; max-width: 680px; line-height: 1.3; }
-.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
-.prog-table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 620px; }
-.prog-table caption { text-align: left; padding: 20px 24px 10px; font-family: var(--font-display); font-size: 20px; font-weight: 600; }
-.prog-table th, .prog-table td { text-align: left; padding: 13px 24px; border-top: 1px solid var(--line); vertical-align: top; }
-.prog-table thead th { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; background: #f6f8f4; }
-.prog-table tbody th { font-weight: 600; color: var(--ink); }
-.prog-table tbody td { color: var(--muted); }
-
-/* Commitment */
-.commit { display: grid; grid-template-columns: 1.05fr .95fr; gap: 30px; margin-top: 52px; border: 1.5px solid var(--green); border-radius: 24px; padding: 34px 36px; background: #f3f9f5; }
-.commit-copy h3 { font-size: 25px; margin-bottom: 12px; }
-.commit-copy p:not(.eyebrow) { color: #35473c; font-size: 15.5px; margin-bottom: 10px; }
 .fine.left { text-align: left; margin-top: 8px; }
 .text-link { color: var(--green); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-.commit-elig { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 24px 24px 22px; }
-.commit-elig h4, .points h4, .dna-cols h4 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--green); margin: 0 0 12px; font-weight: 600; }
-.commit-elig ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 9px; font-size: 14px; color: #35473c; }
-.commit-elig li { display: flex; gap: 10px; align-items: flex-start; }
-.commit-elig li::before { content: ""; width: 17px; height: 17px; flex: none; margin-top: 3px; border-radius: 50%; background: var(--green-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231c6b46' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center / 10px no-repeat; }
-
-/* Rewards */
-.rewards { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; margin-top: 54px; align-items: start; }
-.rewards .section-head { margin-bottom: 22px; }
-.rewards .section-head h2 { font-size: clamp(24px, 2.8vw, 30px); }
-.reward-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-.reward-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 18px 16px; }
-.reward-tag { display: block; font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--gold); margin-bottom: 10px; line-height: 1.35; }
-.reward-card h3 { font-size: 16.5px; margin-bottom: 5px; }
-.reward-card p { font-size: 13.5px; color: var(--muted); }
-.points { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 26px; }
-.points-list { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 8px; font-size: 14.5px; }
-.points-list li { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
-.points-list li:last-child { border-bottom: none; padding-bottom: 0; }
-.points-list span { color: #35473c; }
-.points-list strong { color: var(--green); }
+.dna-cols h4 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--green); margin: 0 0 12px; font-weight: 600; }
 
 /* Meal DNA */
 .dna-card { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 32px 34px; box-shadow: var(--shadow); }
@@ -364,13 +324,6 @@ p { margin: 0; }
 .dna-micro li:last-child { border-bottom: none; }
 .dna-micro em { font-style: normal; color: var(--muted); font-size: 13px; }
 .dna-text { font-size: 14.5px; color: #35473c; margin-bottom: 18px; }
-
-/* Programs */
-.program-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-.program-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 24px; }
-.program-tag { display: inline-block; font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--green); background: var(--green-soft); padding: 4px 11px; border-radius: 999px; margin-bottom: 14px; }
-.program-card h3 { font-size: 19px; margin-bottom: 7px; }
-.program-card p { color: var(--muted); font-size: 14.5px; }
 
 /* Builder fields */
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
@@ -482,10 +435,7 @@ p { margin: 0; }
   .nav { gap: 16px; font-size: 13.5px; }
   .manifesto { grid-template-columns: 1fr; }
   .journey { grid-template-columns: repeat(2, 1fr); }
-  .program-grid { grid-template-columns: repeat(2, 1fr); }
   .dna-stats { grid-template-columns: repeat(3, 1fr); }
-  .rewards { grid-template-columns: 1fr; }
-  .commit { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 880px) {
@@ -493,8 +443,6 @@ p { margin: 0; }
   .gap-box { grid-template-columns: 1fr; gap: 22px; padding: 28px 26px; }
   .dna-cols { grid-template-columns: 1fr; gap: 22px; }
   .dna-card { padding: 26px 22px; }
-  .phase-grid { grid-template-columns: 1fr; }
-  .reward-grid { grid-template-columns: repeat(3, 1fr); }
   .header-inner .btn { display: none; }
   .hero { padding: 40px 0 64px; }
   .hero-grid { grid-template-columns: 1fr; gap: 48px; }
@@ -523,10 +471,9 @@ p { margin: 0; }
   .booking-actions { flex-direction: column; }
   .call-row { flex-direction: column; text-align: center; }
   .trust-row { gap: 8px 16px; }
-  .journey, .program-grid, .reward-grid { grid-template-columns: 1fr; }
+  .journey { grid-template-columns: 1fr; }
   .dna-stats { grid-template-columns: repeat(2, 1fr); }
   .field-row { grid-template-columns: 1fr; }
-  .commit { padding: 26px 20px; }
   .cta-actions { width: 100%; }
 }
 

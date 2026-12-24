@@ -10,12 +10,11 @@ NutriCode connects nutrition science, expert guidance and everyday meals in one 
 NutriCode/
 ├── index.html        Homepage and plan builder
 ├── science.html      Our science page
-├── programme.html    NutriCode 90 programme, commitment and rewards
 ├── about.html        About us page
 ├── styles.css        All styles (green and cream brand, responsive)
 ├── app.js            Plan builder logic, pricing, dialogs
 ├── privacy.html      Privacy notice
-├── terms.html        Subscription terms, NutriCode 90 Commitment, rewards
+├── terms.html        Subscription terms
 ├── assets/
 │   ├── hero.jpg      Hero image
 │   └── favicon.svg   Site icon
@@ -27,7 +26,6 @@ NutriCode/
 - Shows three nutrition plans: Standard, Premium and Organic Select.
 - Shows our meals and nutrition, including an example Meal DNA card.
 - Shows how it works: a simple Standard journey and a Premium and Organic Select journey.
-- Presents the NutriCode 90 flagship program on a separate programme page, with its structure, the NutriCode 90 Commitment and NutriCode Rewards.
 - Explains the NutriCode vision, mission and approach on a separate science page.
 - Lets a customer build a meal plan with a live price: plan, duration, meal time, food preference, carb base, health goal, allergies and exclusions, extras.
 - Books a free 15-min dietitian consultation and a meal plan through a dialog with "Copy message" (and WhatsApp send when a number is set).
