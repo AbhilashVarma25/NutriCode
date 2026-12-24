@@ -130,7 +130,7 @@ function calc(durationId = state.duration) {
   const perDay = days ? (mealTotal + addonsTotal) / days : 0;
   return {
     plan, dur, days, slot, lines, meals: slot.ids.length, mealTotal, selectedAddons, addonsDaily, addonsTotal,
-    fee, total, savings, savePct, perDay,
+    fee, total, savings, savePct, perDay, trialMealTotal,
   };
 }
 
@@ -246,7 +246,7 @@ function summaryRows(c) {
   }
   rows.push(["Delivery", "Included in eligible areas*", ""]);
   if (c.savings) {
-    rows.push(["You save", `− ${money(c.savings)}`, `${c.savePct}% off the 2-day meal rate`, "save"]);
+    rows.push(["You save", `− ${money(c.savings)}`, `${money(c.trialMealTotal / c.days)} → ${money(c.mealTotal / c.days)} per day · ${c.savePct}% off the 2-day rate`, "save"]);
   }
   return rows;
 }
