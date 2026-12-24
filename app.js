@@ -17,7 +17,7 @@ const PLANS = {
   premium: {
     name: "Premium",
     tagline: "Precision nutrition",
-    from: 134,
+    from: 129,
     fee: 0,
     perks: ["Personalised meals", "Individual nutrition targets", "Dietitian guidance", "Progress monitoring"],
     veg: { breakfast: 149, lunch: 379, dinner: 369 },
@@ -25,7 +25,7 @@ const PLANS = {
   organic: {
     name: "Organic Select",
     tagline: "Precision nutrition with organic sourcing",
-    from: 152,
+    from: 149,
     fee: 0,
     perks: ["All Premium benefits", "Selected organic ingredients", "Ingredient traceability"],
     veg: { breakfast: 169, lunch: 429, dinner: 419 },
@@ -68,8 +68,8 @@ const ADDONS = [
   { id: "salad", name: "Garden salad", desc: "Greens, sprouts and seeds", price: 79 },
   { id: "shake", name: "Protein shake", desc: "Whey or plant protein, 25 g", price: 129 },
   { id: "buttermilk", name: "Buttermilk", desc: "200 ml spiced chaas", price: 19 },
-  { id: "egg", name: "Boiled egg", desc: "One egg, whole", price: 25, nonVegOnly: true },
-  { id: "infused", name: "Infused water", desc: "Fruit or herb infused water, 300 ml", price: 70 },
+  { id: "egg", name: "Boiled egg", desc: "One egg, whole", price: 29, nonVegOnly: true },
+  { id: "infused", name: "Infused water", desc: "Fruit or herb infused water, 300 ml", price: 69 },
   { id: "snack", name: "Evening snack", desc: "Roasted chana or sprouts, 5 pm", price: 49 },
 ];
 
@@ -97,11 +97,20 @@ function slotInfo() {
   };
 }
 
+// Round a price to the nearest number that ends in 9 (99, 109, 119 ...).
+// If two endings are equally near, round down: 134 becomes 129.
+function toNine(n) {
+  const down = Math.floor((n + 1) / 10) * 10 - 1;
+  const up = down + 10;
+  return n - down <= up - n ? down : up;
+}
+
 // Price per meal for one slot, one plan, one duration and one preference.
 // The 2-day trial uses the base rate. 15 days take 5% off. 28 days take 10% off.
+// Each meal price is rounded to the nearest number that ends in 9.
 function mealPrice(planId, slot, duration, pref) {
   const base = PLANS[planId].veg[slot];
-  let price = Math.round(base * (1 - DURATIONS[duration].off));
+  let price = toNine(Math.round(base * (1 - DURATIONS[duration].off)));
   if (pref === "nonveg" && NONVEG_SLOTS.has(slot)) price += NONVEG_EXTRA;
   return price;
 }
@@ -246,7 +255,7 @@ function summaryRows(c) {
   }
   rows.push(["Delivery", "Included in eligible areas*", ""]);
   if (c.savings) {
-    rows.push(["You save", `− ${money(c.savings)}`, `${money(c.trialMealTotal / c.days)} → ${money(c.mealTotal / c.days)} per day · ${c.savePct}% off the 2-day rate`, "save"]);
+    rows.push(["You save", `− ${money(c.savings)}`, `2-day rate ${money(c.trialMealTotal / c.days)} → ${money(c.mealTotal / c.days)} per day`, "save"]);
   }
   return rows;
 }
