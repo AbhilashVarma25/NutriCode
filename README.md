@@ -38,6 +38,7 @@ NutriCode/
 | Organic | 279 | 265 | 255 |
 | Premium | 349 | 329 | 319 |
 
+- Breakfast has its own price for every duration: Standard 99, Premium 149, Organic 169 per meal.
 - Non-veg adds 40 per meal.
 - Extra meals per day multiply the meal price.
 - Daily extras are added for every day of the plan.

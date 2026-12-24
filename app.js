@@ -10,6 +10,7 @@ const PLANS = {
     name: "Standard",
     blurb: "Clean, balanced everyday meals with a fixed weekly menu.",
     prices: { trial: 199, d15: 189, d28: 179 },
+    breakfast: 99,
     points: [
       "1 fresh meal a day, cooked every morning",
       "Fixed weekly menu with counted calories",
@@ -21,6 +22,7 @@ const PLANS = {
     name: "Organic",
     blurb: "The same balanced meals, made with certified organic produce.",
     prices: { trial: 279, d15: 265, d28: 255 },
+    breakfast: 169,
     points: [
       "Certified organic vegetables, grains and oils",
       "We list which ingredients are certified organic",
@@ -33,6 +35,7 @@ const PLANS = {
     name: "Premium",
     blurb: "Chef-crafted, high-protein meals with a dietitian-reviewed plan.",
     prices: { trial: 349, d15: 329, d28: 319 },
+    breakfast: 149,
     points: [
       "High-protein chef-crafted dishes every day",
       "Dietitian-reviewed plan for your goal",
@@ -109,17 +112,27 @@ function calc() {
   const dur = DURATIONS[state.duration];
   const slot = slotInfo();
   const nonVeg = state.pref === "nonveg" ? NONVEG_EXTRA : 0;
-  const perMeal = plan.prices[state.duration] + nonVeg;
-  const trialPerMeal = plan.prices.trial + nonVeg;
-  const mealsDaily = perMeal * slot.meals;
-  const trialDaily = trialPerMeal * slot.meals;
+  // Breakfast has its own price for every plan and duration.
+  const hasBreakfast = state.slots.has("breakfast");
+  const regularIds = SLOT_ORDER.filter((id) => id !== "breakfast" && state.slots.has(id));
+  const regularCount = regularIds.length;
+  const breakfastPrice = (plan.breakfast || 0) + nonVeg;
+  const regularPrice = plan.prices[state.duration] + nonVeg;
+  const regularTrial = plan.prices.trial + nonVeg;
+  const regularNames = regularIds.map((id) => SLOT_NAMES[id]).join(" + ");
+  const mealsDaily = (hasBreakfast ? breakfastPrice : 0) + regularPrice * regularCount;
+  const trialDaily = (hasBreakfast ? breakfastPrice : 0) + regularTrial * regularCount;
+  const perMeal = slot.meals ? mealsDaily / slot.meals : 0;
   const selectedAddons = ADDONS.filter((a) => state.addons.has(a.id));
   const addonsDaily = selectedAddons.reduce((sum, a) => sum + a.price, 0);
   const days = dur.days;
   const total = (mealsDaily + addonsDaily) * days;
   const savings = state.duration === "trial" ? 0 : (trialDaily - mealsDaily) * days;
-  const savePct = savings ? Math.round((savings / (trialDaily * days)) * 100) : 0;
-  return { plan, dur, slot, perMeal, mealsDaily, selectedAddons, addonsDaily, days, total, savings, savePct };
+  const savePct = savings && trialDaily ? Math.round((savings / (trialDaily * days)) * 100) : 0;
+  return {
+    plan, dur, slot, perMeal, mealsDaily, selectedAddons, addonsDaily, days, total, savings, savePct,
+    hasBreakfast, regularCount, breakfastPrice, regularPrice, regularNames,
+  };
 }
 
 /* ---------- Plan cards ---------- */
@@ -221,8 +234,26 @@ function summaryRows(c) {
     ["Plan", `${c.plan.name} · ${c.dur.label}`, `${c.days} days · ${c.slot.label} · ${prefLabel}`],
     ["Health goal", goal.name, goal.desc],
     ["Carb base", base.name, base.desc],
-    ["Meals", `${money(c.perMeal - (state.pref === "nonveg" ? NONVEG_EXTRA : 0))} × ${c.slot.meals} ${c.slot.meals === 1 ? "meal" : "meals"} × ${c.days} days`, state.pref === "nonveg" ? `Includes non-veg add-on of ${money(NONVEG_EXTRA)} per meal` : ""],
   ];
+  if (c.hasBreakfast && c.regularCount) {
+    rows.push([
+      "Meals",
+      `Breakfast ${money(c.breakfastPrice)} + ${c.regularNames} ${money(c.regularPrice)} per day × ${c.days} days`,
+      state.pref === "nonveg" ? `Includes non-veg add-on of ${money(NONVEG_EXTRA)} per meal` : "",
+    ]);
+  } else if (c.hasBreakfast) {
+    rows.push([
+      "Meals",
+      `Breakfast ${money(c.breakfastPrice)} × ${c.days} days`,
+      state.pref === "nonveg" ? `Includes non-veg add-on of ${money(NONVEG_EXTRA)} per meal` : `Same price for every duration`,
+    ]);
+  } else {
+    rows.push([
+      "Meals",
+      `${money(c.regularPrice - (state.pref === "nonveg" ? NONVEG_EXTRA : 0))} × ${c.slot.meals} ${c.slot.meals === 1 ? "meal" : "meals"} × ${c.days} days`,
+      state.pref === "nonveg" ? `Includes non-veg add-on of ${money(NONVEG_EXTRA)} per meal` : "",
+    ]);
+  }
   if (c.selectedAddons.length) {
     rows.push([
       "Daily extras",
