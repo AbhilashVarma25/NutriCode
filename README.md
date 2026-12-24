@@ -54,7 +54,7 @@ Prices are base rates per meal (2-day trial). The 15-day plan takes 5% off the m
 - Extra meals per day multiply the meal total.
 - Health goal guides the plan. Additional portions and customisations may affect pricing.
 - Advanced nutrition goals are available only for Premium and Organic Select.
-- Cards show the 28-day breakfast rate: Standard from 89, Premium from 134, Organic Select from 152.
+- Cards show the 28-day breakfast rate, rounded down to a price that ends in 9: Standard from 89, Premium from 129, Organic Select from 149.
 
 ## Setup
 

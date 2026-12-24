@@ -17,7 +17,7 @@ const PLANS = {
   premium: {
     name: "Premium",
     tagline: "Precision nutrition",
-    from: 134,
+    from: 129,
     fee: 0,
     perks: ["Personalised meals", "Individual nutrition targets", "Dietitian guidance", "Progress monitoring"],
     veg: { breakfast: 149, lunch: 379, dinner: 369 },
@@ -25,7 +25,7 @@ const PLANS = {
   organic: {
     name: "Organic Select",
     tagline: "Precision nutrition with organic sourcing",
-    from: 152,
+    from: 149,
     fee: 0,
     perks: ["All Premium benefits", "Selected organic ingredients", "Ingredient traceability"],
     veg: { breakfast: 169, lunch: 429, dinner: 419 },
