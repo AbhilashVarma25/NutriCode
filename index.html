@@ -46,7 +46,7 @@
           <p class="hero-alt">Only want everyday meals? <a href="#build">Build my plan</a></p>
           <ul class="trust-row">
             <li>Free delivery on every plan</li>
-            <li>2-day trial from 398</li>
+            <li>2-day trial from 198</li>
             <li>Pause anytime</li>
           </ul>
         </div>
@@ -54,7 +54,7 @@
           <img src="assets/hero.jpg" alt="A fresh healthy meal bowl with grains, paneer, vegetables, salad and a glass of juice" width="880" height="1184" />
           <div class="float-card float-price">
             <span class="float-label">2-day trial</span>
-            <strong>from 398</strong>
+            <strong>from 198</strong>
             <span class="float-sub">Two meals · Veg · Standard</span>
           </div>
           <div class="float-card float-note">
@@ -345,7 +345,7 @@
           <p>Same fresh kitchen, three levels of sourcing. Every plan includes free delivery and veg or non-veg options.</p>
         </div>
         <div class="seg-cards" id="segmentCards"></div>
-        <p class="fine">Prices shown are per meal, veg, for a 28-day plan with one meal a day. Non-veg adds 40 per meal. Organic meals use certified organic vegetables, grains and oils. We list which ingredients are certified organic on each menu.</p>
+        <p class="fine">Prices shown are per meal, veg. Breakfast costs the same for every duration. Non-veg adds 40 per lunch or dinner. Premium and Organic Select include a nutrition programme fee of 2,240 per cycle. Organic Select meals use selected certified organic ingredients. We list which ingredients are certified organic on each menu.</p>
       </div>
     </section>
 
@@ -355,7 +355,7 @@
         <div class="section-head">
           <p class="eyebrow"><span class="dot"></span>Plan builder</p>
           <h2>Build my plan.</h2>
-          <p>Choose a plan, a duration, your meal time, goal, carb base and extras. The price updates as you choose. Your dietitian confirms the final plan.</p>
+          <p>Choose a plan, your meals, your preference, a duration and extras. The price updates as you choose. Your dietitian confirms the final plan.</p>
         </div>
 
         <div class="builder-grid">
@@ -366,70 +366,34 @@
             </fieldset>
 
             <fieldset class="group">
-              <legend><span class="step">2</span>Choose your duration</legend>
+              <legend><span class="step">2</span>Choose your meals</legend>
+              <div class="pill-row pill-row-3" id="slotOptions"></div>
+              <p class="hint">Click to choose one or more meals. Each meal you add updates the price.</p>
+            </fieldset>
+
+            <fieldset class="group">
+              <legend><span class="step">3</span>Choose your dietary preference</legend>
+              <div class="pill-row" id="prefOptions">
+                <label class="pill">
+                  <input type="radio" name="pref" value="veg" checked />
+                  <span><strong>Veg</strong><small>Pure vegetarian</small></span>
+                </label>
+                <label class="pill">
+                  <input type="radio" name="pref" value="nonveg" />
+                  <span><strong>Non-veg</strong><small>+40 per lunch or dinner</small></span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="group">
+              <legend><span class="step">4</span>Choose your subscription duration</legend>
               <div class="opt-grid opt-grid-3" id="durationOptions"></div>
               <p class="hint" id="durationHint"></p>
             </fieldset>
 
             <fieldset class="group">
-              <legend><span class="step">3</span>Meal time</legend>
-              <div class="pill-row pill-row-3" id="slotOptions">
-                <label class="pill">
-                  <input type="checkbox" name="slot" value="breakfast" />
-                  <span><strong>Breakfast</strong><small>Click to choose</small></span>
-                </label>
-                <label class="pill">
-                  <input type="checkbox" name="slot" value="lunch" checked />
-                  <span><strong>Lunch</strong><small>Click to choose</small></span>
-                </label>
-                <label class="pill">
-                  <input type="checkbox" name="slot" value="dinner" />
-                  <span><strong>Dinner</strong><small>Click to choose</small></span>
-                </label>
-              </div>
-              <p class="hint">Click to choose one or more meals. Each meal you add updates the price. Breakfast has its own price: Standard 99, Premium 149, Organic 169 per meal. This price is the same for every duration.</p>
-            </fieldset>
-
-            <div class="group-row">
-              <fieldset class="group">
-                <legend><span class="step">4</span>Food preference</legend>
-                <div class="pill-row" id="prefOptions">
-                  <label class="pill">
-                    <input type="radio" name="pref" value="veg" checked />
-                    <span><strong>Veg</strong><small>Pure vegetarian</small></span>
-                  </label>
-                  <label class="pill">
-                    <input type="radio" name="pref" value="nonveg" />
-                    <span><strong>Non-veg</strong><small>+40 per meal</small></span>
-                  </label>
-                </div>
-              </fieldset>
-
-              <fieldset class="group">
-                <legend><span class="step">5</span>Carb base</legend>
-                <div class="pill-row" id="baseOptions">
-                  <label class="pill">
-                    <input type="radio" name="base" value="chef" checked />
-                    <span><strong>Chef's choice</strong><small>Rotates daily</small></span>
-                  </label>
-                  <label class="pill">
-                    <input type="radio" name="base" value="rice" />
-                    <span><strong>Rice</strong><small>Steamed rice or pulao</small></span>
-                  </label>
-                  <label class="pill">
-                    <input type="radio" name="base" value="roti" />
-                    <span><strong>Roti</strong><small>Multigrain roti</small></span>
-                  </label>
-                  <label class="pill">
-                    <input type="radio" name="base" value="millets" />
-                    <span><strong>Millets</strong><small>Low GI millets</small></span>
-                  </label>
-                </div>
-              </fieldset>
-            </div>
-
-            <fieldset class="group">
-              <legend><span class="step">6</span>Health goal</legend>
+              <legend><span class="step">5</span>Customise your meals</legend>
+              <p class="field-label">Health goal</p>
               <div class="opt-grid opt-grid-2" id="goalOptions">
                 <label class="opt">
                   <input type="radio" name="goal" value="healthy" checked />
@@ -474,7 +438,26 @@
                   </span>
                 </label>
               </div>
-              <p class="hint">Your goal guides our kitchen and does not change the price. A dietitian confirms your plan before you start.</p>
+              <p class="hint">Your goal guides our kitchen and does not change the price.</p>
+              <p class="field-label">Carb base</p>
+              <div class="pill-row" id="baseOptions">
+                <label class="pill">
+                  <input type="radio" name="base" value="chef" checked />
+                  <span><strong>Chef's choice</strong><small>Rotates daily</small></span>
+                </label>
+                <label class="pill">
+                  <input type="radio" name="base" value="rice" />
+                  <span><strong>Rice</strong><small>Steamed rice or pulao</small></span>
+                </label>
+                <label class="pill">
+                  <input type="radio" name="base" value="roti" />
+                  <span><strong>Roti</strong><small>Multigrain roti</small></span>
+                </label>
+                <label class="pill">
+                  <input type="radio" name="base" value="millets" />
+                  <span><strong>Millets</strong><small>Low GI millets</small></span>
+                </label>
+              </div>
             </fieldset>
 
             <details class="extras-drop" id="extrasDrop">
@@ -544,7 +527,7 @@
           <div class="feature">
             <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c5-2 7-6 7-11V5l-7-2-7 2v5c0 5 2 9 7 11Z"/><path d="m9 12 2 2 4-4"/></svg></span>
             <h3>Clean ingredients</h3>
-            <p>No palm oil, no added sugar, no artificial preservatives. Organic ingredients are used on the Organic plan.</p>
+            <p>No palm oil, no added sugar, no artificial preservatives. Selected organic ingredients are used on the Organic Select plan.</p>
           </div>
           <div class="feature">
             <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14M16 5v14M5 8h14M5 16h14"/></svg></span>
@@ -570,11 +553,11 @@
           </details>
           <details>
             <summary>How much does a plan cost?</summary>
-            <p>Standard starts at 179 per meal on the 28-day plan. Organic starts at 255 per meal. Premium starts at 319 per meal. Breakfast has its own price for every duration: Standard 99, Premium 149, Organic 169 per meal. All prices are for veg, one meal a day. Non-veg adds 40 per meal. The 15-day plan costs less than the trial rate, and the 28-day plan costs less again. Your goal and carb base do not change the price. Use the plan builder above for the exact total.</p>
+            <p>Breakfast costs the same for every duration: Standard 99, Premium 149, Organic Select 169 per meal. Lunch and dinner cost more. For a 28-day veg plan, Standard lunch or dinner is 179 per meal. Premium lunch is 349 and dinner is 339. Organic Select lunch is 399 and dinner is 389. Non-veg adds 40 per lunch or dinner. Premium and Organic Select include a nutrition programme fee of 2,240 per cycle. The 2-day trial has no programme fee. Your goal and carb base do not change the price. Use the plan builder above for the exact total.</p>
           </details>
           <details>
-            <summary>What is the difference between Standard, Organic and Premium?</summary>
-            <p><strong>Standard</strong> gives you a clean, balanced daily meal with a fixed weekly menu. <strong>Organic</strong> uses certified organic vegetables, grains and oils. We list which ingredients are certified organic on each menu. <strong>Premium</strong> adds chef-crafted high-protein dishes, a dietitian-reviewed plan and priority delivery.</p>
+            <summary>What is the difference between Standard, Premium and Organic Select?</summary>
+            <p><strong>Standard</strong> gives you everyday balanced nutrition with a fixed weekly menu. <strong>Premium</strong> adds personalised nutrition and dietitian guidance, with chef-crafted high-protein dishes. <strong>Organic Select</strong> gives you personalised nutrition with selected organic ingredients. We list which ingredients are certified organic on each menu.</p>
           </details>
           <details>
             <summary>Do you guarantee weight loss or health results?</summary>
@@ -582,7 +565,7 @@
           </details>
           <details>
             <summary>Is every ingredient organic?</summary>
-            <p>No. Only the Organic plan uses certified organic ingredients, and only for the items we list as certified organic. Standard and Premium use regular ingredients.</p>
+            <p>No. Only the Organic Select plan uses selected certified organic ingredients, and only for the items we list as certified organic. Standard and Premium use regular ingredients.</p>
           </details>
           <details>
             <summary>Can I send my allergies and medical reports?</summary>
@@ -639,7 +622,7 @@
       </div>
       <div class="footer-col">
         <h4>Plans</h4>
-        <a href="#segments">Standard, Organic, Premium</a>
+        <a href="#segments">Standard, Premium, Organic Select</a>
         <a href="#build">Build my plan</a>
         <a href="#dna">Meal DNA</a>
         <a href="#faq">FAQ</a>

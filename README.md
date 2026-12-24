@@ -30,16 +30,23 @@ NutriCode/
 - Lets a customer build a meal plan with a live price: plan, duration, meal time, food preference, carb base, health goal, allergies and exclusions, extras.
 - Books a free 15-min dietitian consultation and a meal plan through a dialog with "Copy message" (and WhatsApp send when a number is set).
 
-## Plans and pricing (per meal, veg, 1 meal a day)
+## Plans and pricing (per meal, veg)
 
-| Plan | 2-day trial | 15 days | 28 days |
-| --- | --- | --- | --- |
-| Standard | 199 | 189 | 179 |
-| Organic | 279 | 265 | 255 |
-| Premium | 349 | 329 | 319 |
+| Meal | Plan | 2 days | 15 days | 28 days |
+| --- | --- | --- | --- | --- |
+| Breakfast | Standard | 99 | 99 | 99 |
+| Lunch | Standard | 199 | 199 | 179 |
+| Dinner | Standard | 199 | 199 | 179 |
+| Breakfast | Premium | 149 | 149 | 149 |
+| Lunch | Premium | 379 | 359 | 349 |
+| Dinner | Premium | 369 | 349 | 339 |
+| Breakfast | Organic Select | 169 | 169 | 169 |
+| Lunch | Organic Select | 429 | 409 | 399 |
+| Dinner | Organic Select | 419 | 399 | 389 |
 
-- Breakfast has its own price for every duration: Standard 99, Premium 149, Organic 169 per meal.
-- Non-veg adds 40 per meal.
+- Non-veg adds 40 per lunch or dinner.
+- Nutrition programme fee: Standard 0, Premium 2,240 per cycle, Organic Select 2,240 per cycle. No fee on the 2-day trial.
+- Delivery is free, subject to delivery-zone eligibility.
 - Extra meals per day multiply the meal price.
 - Daily extras are added for every day of the plan.
 - Health goal and carb base do not change the price.

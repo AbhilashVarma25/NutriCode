@@ -8,43 +8,41 @@ const CONFIG = {
 const PLANS = {
   standard: {
     name: "Standard",
-    blurb: "Clean, balanced everyday meals with a fixed weekly menu.",
-    prices: { trial: 199, d15: 189, d28: 179 },
-    breakfast: 99,
-    points: [
-      "1 fresh meal a day, cooked every morning",
-      "Fixed weekly menu with counted calories",
-      "Veg and non-veg options",
-      "Free delivery and pause anytime",
-    ],
-  },
-  organic: {
-    name: "Organic",
-    blurb: "The same balanced meals, made with certified organic produce.",
-    prices: { trial: 279, d15: 265, d28: 255 },
-    breakfast: 169,
-    points: [
-      "Certified organic vegetables, grains and oils",
-      "We list which ingredients are certified organic",
-      "No palm oil, no added sugar, no refined sugar",
-      "Rotating seasonal menu every week",
-      "Free delivery and pause anytime",
-    ],
+    tagline: "Everyday balanced nutrition",
+    from: 99,
+    fee: 0,
+    veg: {
+      breakfast: { trial: 99, d15: 99, d28: 99 },
+      lunch: { trial: 199, d15: 199, d28: 179 },
+      dinner: { trial: 199, d15: 199, d28: 179 },
+    },
   },
   premium: {
     name: "Premium",
-    blurb: "Chef-crafted, high-protein meals with a dietitian-reviewed plan.",
-    prices: { trial: 349, d15: 329, d28: 319 },
-    breakfast: 149,
-    points: [
-      "High-protein chef-crafted dishes every day",
-      "Dietitian-reviewed plan for your goal",
-      "Choice of ingredients: quinoa, millets, tofu or paneer",
-      "Priority delivery and WhatsApp support",
-    ],
-    badge: "High protein",
+    tagline: "Personalised nutrition & dietitian guidance",
+    from: 149,
+    fee: 2240,
+    veg: {
+      breakfast: { trial: 149, d15: 149, d28: 149 },
+      lunch: { trial: 379, d15: 359, d28: 349 },
+      dinner: { trial: 369, d15: 349, d28: 339 },
+    },
+  },
+  organic: {
+    name: "Organic Select",
+    tagline: "Personalised nutrition with selected organic ingredients",
+    from: 169,
+    fee: 2240,
+    veg: {
+      breakfast: { trial: 169, d15: 169, d28: 169 },
+      lunch: { trial: 429, d15: 409, d28: 399 },
+      dinner: { trial: 419, d15: 399, d28: 389 },
+    },
   },
 };
+
+const PLAN_ORDER = ["standard", "premium", "organic"];
+const NONVEG_SLOTS = new Set(["lunch", "dinner"]);
 
 const DURATIONS = {
   trial: { label: "2-day trial", days: 2, sub: "Try two meals. One trial per customer." },
@@ -101,97 +99,117 @@ function slotInfo() {
   const ids = SLOT_ORDER.filter((id) => state.slots.has(id));
   const names = ids.map((id) => SLOT_NAMES[id]);
   return {
+    ids,
     meals: ids.length,
     short: names.join(" + "),
     label: names.length === 1 ? `${names[0]} only` : names.join(" + "),
   };
 }
 
-function calc() {
+// Price per meal for one slot, one plan, one duration and one preference.
+function mealPrice(planId, slot, duration, pref) {
+  let price = PLANS[planId].veg[slot][duration];
+  if (pref === "nonveg" && NONVEG_SLOTS.has(slot)) price += NONVEG_EXTRA;
+  return price;
+}
+
+function calc(durationId = state.duration) {
   const plan = PLANS[state.segment];
-  const dur = DURATIONS[state.duration];
+  const dur = DURATIONS[durationId];
   const slot = slotInfo();
-  const nonVeg = state.pref === "nonveg" ? NONVEG_EXTRA : 0;
-  // Breakfast has its own price for every plan and duration.
-  const hasBreakfast = state.slots.has("breakfast");
-  const regularIds = SLOT_ORDER.filter((id) => id !== "breakfast" && state.slots.has(id));
-  const regularCount = regularIds.length;
-  const breakfastPrice = (plan.breakfast || 0) + nonVeg;
-  const regularPrice = plan.prices[state.duration] + nonVeg;
-  const regularTrial = plan.prices.trial + nonVeg;
-  const regularNames = regularIds.map((id) => SLOT_NAMES[id]).join(" + ");
-  const mealsDaily = (hasBreakfast ? breakfastPrice : 0) + regularPrice * regularCount;
-  const trialDaily = (hasBreakfast ? breakfastPrice : 0) + regularTrial * regularCount;
-  const perMeal = slot.meals ? mealsDaily / slot.meals : 0;
+  const days = dur.days;
+  const lines = slot.ids.map((id) => {
+    const price = mealPrice(state.segment, id, durationId, state.pref);
+    return { id, name: SLOT_NAMES[id], price, subtotal: price * days, nonVeg: state.pref === "nonveg" && NONVEG_SLOTS.has(id) };
+  });
+  const mealTotal = lines.reduce((sum, l) => sum + l.subtotal, 0);
+  const trialPerDay = slot.ids.reduce((sum, id) => sum + mealPrice(state.segment, id, "trial", state.pref), 0);
+  const trialMealTotal = trialPerDay * days;
   const selectedAddons = ADDONS.filter((a) => state.addons.has(a.id));
   const addonsDaily = selectedAddons.reduce((sum, a) => sum + a.price, 0);
-  const days = dur.days;
-  const total = (mealsDaily + addonsDaily) * days;
-  const savings = state.duration === "trial" ? 0 : (trialDaily - mealsDaily) * days;
-  const savePct = savings && trialDaily ? Math.round((savings / (trialDaily * days)) * 100) : 0;
+  const addonsTotal = addonsDaily * days;
+  const fee = durationId === "trial" ? 0 : plan.fee;
+  // Delivery is free. Total = meals + extras + programme fee + delivery.
+  const total = mealTotal + addonsTotal + fee;
+  const savings = durationId === "trial" ? 0 : Math.max(0, trialMealTotal - mealTotal);
+  const savePct = savings && trialMealTotal ? Math.round((savings / trialMealTotal) * 100) : 0;
+  const perDay = days ? total / days : 0;
   return {
-    plan, dur, slot, perMeal, mealsDaily, selectedAddons, addonsDaily, days, total, savings, savePct,
-    hasBreakfast, regularCount, breakfastPrice, regularPrice, regularNames,
+    plan, dur, days, slot, lines, meals: slot.ids.length, mealTotal, selectedAddons, addonsDaily, addonsTotal,
+    fee, total, savings, savePct, perDay,
   };
+}
+
+function ctaInfo(c) {
+  if (state.duration === "trial") return { label: "Book my tasting trial", action: "book" };
+  if (state.segment === "standard") return { label: `Request my ${c.days}-day plan`, action: "book" };
+  return { label: "Book my free consultation", action: "call" };
 }
 
 /* ---------- Plan cards ---------- */
 function renderSegmentCards() {
   const host = document.getElementById("segmentCards");
-  host.innerHTML = Object.entries(PLANS)
-    .map(([id, plan]) => {
-      const from = plan.prices.d28;
-      const badge = plan.badge ? `<span class="seg-badge gold">${plan.badge}</span>` : "";
-      return `
+  host.innerHTML = PLAN_ORDER.map((id) => {
+    const plan = PLANS[id];
+    const note = plan.fee ? `<p class="seg-price-note">Meal price · Programme fee applies</p>` : `<p class="seg-price-note">Breakfast meals from ${money(plan.from)} per meal</p>`;
+    return `
         <article class="seg-card">
-          ${badge}
           <h3>${plan.name}</h3>
-          <p class="seg-desc">${plan.blurb}</p>
-          <div class="seg-price"><strong>${money(from)}</strong><span>/ meal</span></div>
-          <p class="seg-price-note">Veg · 28-day plan · 1 meal a day</p>
-          <ul class="seg-list">${plan.points.map((p) => `<li>${p}</li>`).join("")}</ul>
+          <p class="seg-desc">${plan.tagline}</p>
+          <div class="seg-price"><strong>From ${money(plan.from)}</strong></div>
+          ${note}
           <button class="btn btn-primary" type="button" data-choose-segment="${id}">Choose ${plan.name}</button>
         </article>`;
-    })
-    .join("");
+  }).join("");
 }
 
 /* ---------- Builder controls ---------- */
 function renderSegmentOptions() {
   const host = document.getElementById("segmentOptions");
-  host.innerHTML = Object.entries(PLANS)
-    .map(([id, plan]) => {
-      const from = plan.prices.d28 + (state.pref === "nonveg" ? NONVEG_EXTRA : 0);
-      return `
+  host.innerHTML = PLAN_ORDER.map((id) => {
+    const plan = PLANS[id];
+    return `
         <label class="opt">
           <input type="radio" name="segment" value="${id}" ${state.segment === id ? "checked" : ""} />
           <span class="opt-body">
             <span class="opt-name">${plan.name}</span>
-            <span class="opt-price">${money(from)} <small>/ meal</small></span>
-            <span class="opt-sub">28-day price</span>
+            <span class="opt-price">From ${money(plan.from)} <small>/ meal</small></span>
+            <span class="opt-sub">${plan.tagline}</span>
           </span>
         </label>`;
-    })
-    .join("");
+  }).join("");
+}
+
+function renderSlotOptions() {
+  const host = document.getElementById("slotOptions");
+  host.innerHTML = SLOT_ORDER.map((id) => {
+    const price = mealPrice(state.segment, id, state.duration, state.pref);
+    const nonVeg = state.pref === "nonveg" && NONVEG_SLOTS.has(id);
+    return `
+        <label class="pill">
+          <input type="checkbox" name="slot" value="${id}" ${state.slots.has(id) ? "checked" : ""} />
+          <span><strong>${SLOT_NAMES[id]}</strong><em class="pill-price">${money(price)}</em><small>Per meal${nonVeg ? " · non-veg" : ""}</small></span>
+        </label>`;
+  }).join("");
 }
 
 function renderDurationOptions() {
   const host = document.getElementById("durationOptions");
   host.innerHTML = Object.entries(DURATIONS)
     .map(([id, dur]) => {
-      const isTrial = id === "trial";
-      const perMeal = PLANS[state.segment].prices[id] + (state.pref === "nonveg" ? NONVEG_EXTRA : 0);
-      const trialPerMeal = PLANS[state.segment].prices.trial + (state.pref === "nonveg" ? NONVEG_EXTRA : 0);
-      const save = (trialPerMeal - perMeal) * dur.days;
-      const saveLine = isTrial
-        ? `<span class="opt-sub">One trial per customer</span>`
-        : `<span class="opt-save">Save ${money(save)} · ${Math.round((save / (trialPerMeal * dur.days)) * 100)}%</span>`;
+      const c = calc(id);
+      const feeNote = c.fee ? `Includes programme fee ${money(c.fee)}` : "No programme fee";
+      const saveLine = id === "trial"
+        ? `<span class="opt-sub">No programme fee · One trial per customer</span>`
+        : c.savings
+          ? `<span class="opt-save">Save ${money(c.savings)}</span><span class="opt-sub">${feeNote}</span>`
+          : `<span class="opt-sub">${feeNote}</span>`;
       return `
         <label class="opt">
           <input type="radio" name="duration" value="${id}" ${state.duration === id ? "checked" : ""} />
           <span class="opt-body">
             <span class="opt-name">${dur.label}${dur.tag ? `<span class="opt-tag soft">${dur.tag}</span>` : ""}</span>
-            <span class="opt-price">${money(perMeal)} <small>/ meal</small></span>
+            <span class="opt-price">${money(c.total)} <small>total</small></span>
             ${saveLine}
           </span>
         </label>`;
@@ -202,7 +220,7 @@ function renderDurationOptions() {
   hint.textContent =
     state.duration === "trial"
       ? "The 2-day trial is a one-time offer. It is not adjusted into a longer plan."
-      : "Savings are compared with paying the 2-day trial rate for the same number of days.";
+      : "The total uses your meals, preference and extras. Savings compare with the 2-day rate.";
 }
 
 function addonBlocked(a) {
@@ -227,44 +245,25 @@ function renderAddonOptions() {
 
 /* ---------- Summary ---------- */
 function summaryRows(c) {
-  const prefLabel = state.pref === "veg" ? "Veg" : "Non-veg";
-  const goal = GOALS[state.goal];
-  const base = BASES[state.base];
-  const rows = [
-    ["Plan", `${c.plan.name} · ${c.dur.label}`, `${c.days} days · ${c.slot.label} · ${prefLabel}`],
-    ["Health goal", goal.name, goal.desc],
-    ["Carb base", base.name, base.desc],
-  ];
-  if (c.hasBreakfast && c.regularCount) {
-    rows.push([
-      "Meals",
-      `Breakfast ${money(c.breakfastPrice)} + ${c.regularNames} ${money(c.regularPrice)} per day × ${c.days} days`,
-      state.pref === "nonveg" ? `Includes non-veg add-on of ${money(NONVEG_EXTRA)} per meal` : "",
-    ]);
-  } else if (c.hasBreakfast) {
-    rows.push([
-      "Meals",
-      `Breakfast ${money(c.breakfastPrice)} × ${c.days} days`,
-      state.pref === "nonveg" ? `Includes non-veg add-on of ${money(NONVEG_EXTRA)} per meal` : `Same price for every duration`,
-    ]);
-  } else {
-    rows.push([
-      "Meals",
-      `${money(c.regularPrice - (state.pref === "nonveg" ? NONVEG_EXTRA : 0))} × ${c.slot.meals} ${c.slot.meals === 1 ? "meal" : "meals"} × ${c.days} days`,
-      state.pref === "nonveg" ? `Includes non-veg add-on of ${money(NONVEG_EXTRA)} per meal` : "",
-    ]);
-  }
+  const rows = c.lines.map((l) => [
+    `${l.name} · ${money(l.price)} × ${c.days}`,
+    money(l.subtotal),
+    l.nonVeg ? `Includes non-veg add-on of ${money(NONVEG_EXTRA)} per meal` : "",
+  ]);
   if (c.selectedAddons.length) {
     rows.push([
       "Daily extras",
-      c.selectedAddons.map((a) => a.name).join(", "),
-      `${money(c.addonsDaily)} per day × ${c.days} days`,
+      money(c.addonsTotal),
+      `${c.selectedAddons.map((a) => a.name).join(", ")} · ${money(c.addonsDaily)} per day`,
     ]);
   }
-  if (c.savings) {
-    rows.push(["You save", `− ${money(c.savings)}`, `${c.savePct}% less than the trial rate`, "save"]);
+  if (c.fee) {
+    rows.push(["Nutrition programme fee", money(c.fee), "One cycle · charged once"]);
   }
-  rows.push(["Delivery", "Free", "Every day of your plan"]);
+  rows.push(["Delivery", "Included*", ""]);
+  if (c.savings) {
+    rows.push(["You save", `− ${money(c.savings)}`, "Compared with the 2-day rate", "save"]);
+  }
   return rows;
 }
 
@@ -275,15 +274,20 @@ function esc(s) {
 function renderSummary() {
   const c = calc();
   const host = document.getElementById("summary");
-  const prefLabel = state.pref === "veg" ? "Veg" : "Non-veg";
-  const ctaLabel = state.duration === "trial" ? "Book the 2-day trial" : `Start my ${c.dur.days}-day plan`;
+  const prefLabel = state.pref === "veg" ? "Vegetarian" : "Non-vegetarian";
+  const cta = ctaInfo(c);
   const rows = summaryRows(c);
+  const perLine = [
+    `${c.meals * c.days} meals`,
+    `${money(c.perDay)}/day`,
+    c.savings ? `Save ${money(c.savings)}` : "",
+  ].filter(Boolean).join(" · ");
 
   host.innerHTML = `
     <div class="summary-head">
       <span class="summary-kicker">Your plan</span>
       <h3 class="summary-title">${c.plan.name} · ${c.dur.label}</h3>
-      <p class="summary-sub">${c.slot.label} · ${prefLabel} · ${GOALS[state.goal].name}</p>
+      <p class="summary-sub">${c.slot.short} · ${prefLabel}</p>
     </div>
     <ul class="summary-lines">
       ${rows
@@ -297,31 +301,32 @@ function renderSummary() {
         .join("")}
     </ul>
     <div class="summary-total">
-      <span class="lbl">Total for ${c.days} ${c.days === 1 ? "day" : "days"}</span>
+      <span class="lbl">Total subscription</span>
       <span class="amt">${money(c.total)}</span>
     </div>
-    <p class="summary-per">${money(c.mealsDaily + c.addonsDaily)} per day · ${money(c.perMeal)} per meal</p>
-    <button class="btn btn-primary" type="button" id="startPlanBtn">${ctaLabel}</button>
-    <p class="summary-foot">No payment now · Free delivery · Pause anytime</p>`;
+    <p class="summary-per">${perLine}</p>
+    <button class="btn btn-primary" type="button" id="startPlanBtn" data-action="${cta.action}">${cta.label}</button>
+    <p class="summary-foot">*Subject to delivery-zone eligibility.</p>`;
 }
 
 /* ---------- Dialog ---------- */
 function planText() {
   const c = calc();
-  const prefLabel = state.pref === "veg" ? "Veg" : "Non-veg";
+  const prefLabel = state.pref === "veg" ? "Vegetarian" : "Non-vegetarian";
   const lines = [
     "Hi NutriCode, I want to start this plan:",
     `• Plan: ${c.plan.name}`,
     `• Duration: ${c.dur.label}`,
-    `• Meal time: ${c.slot.label}`,
+    `• Meals: ${c.lines.map((l) => `${l.name} (${money(l.price)} per meal)`).join(", ")}`,
     `• Preference: ${prefLabel}`,
     `• Health goal: ${GOALS[state.goal].name}`,
     `• Carb base: ${BASES[state.base].name}`,
   ];
+  if (c.fee) lines.push(`• Nutrition programme fee: ${money(c.fee)} (one cycle)`);
   if (c.selectedAddons.length) {
     lines.push(`• Daily extras: ${c.selectedAddons.map((a) => `${a.name} (${money(a.price)}/day)`).join(", ")}`);
   }
-  lines.push(`• Total: ${money(c.total)} (${money(c.perMeal)} per meal, free delivery)`);
+  lines.push(`• Total subscription: ${money(c.total)} (${c.days} days, free delivery)`);
   lines.push("Please confirm delivery in my area and a start date.");
   return lines.join("\n");
 }
@@ -413,6 +418,7 @@ function closeCall() {
 /* ---------- Events ---------- */
 function refresh() {
   renderSegmentOptions();
+  renderSlotOptions();
   renderDurationOptions();
   renderSummary();
 }
@@ -454,7 +460,10 @@ function bindEvents() {
   });
 
   document.getElementById("summary").addEventListener("click", (e) => {
-    if (e.target.closest("#startPlanBtn")) openBooking();
+    const btn = e.target.closest("#startPlanBtn");
+    if (!btn) return;
+    if (btn.dataset.action === "call") openCall();
+    else openBooking();
   });
 
   document.getElementById("bookingClose").addEventListener("click", closeBooking);
