@@ -188,11 +188,7 @@ function renderDurationOptions() {
   host.innerHTML = Object.entries(DURATIONS)
     .map(([id, dur]) => {
       const c = calc(id);
-      const feeNote = c.fee ? `Includes programme fee ${money(c.fee)}` : "No programme fee";
-      const offNote = dur.off ? `${Math.round(dur.off * 100)}% off every meal` : "";
-      const saveLine = id === "trial"
-        ? `<span class="opt-sub">No programme fee · One trial per customer</span>`
-        : `<span class="opt-save">Save ${money(c.savings)}</span><span class="opt-sub">${[offNote, feeNote].filter(Boolean).join(" · ")}</span>`;
+      const saveLine = id === "trial" ? "" : `<span class="opt-save">Save ${money(c.savings)}</span>`;
       return `
         <label class="opt">
           <input type="radio" name="duration" value="${id}" ${state.duration === id ? "checked" : ""} />
@@ -206,10 +202,7 @@ function renderDurationOptions() {
     .join("");
 
   const hint = document.getElementById("durationHint");
-  hint.textContent =
-    state.duration === "trial"
-      ? "The 2-day trial is a one-time offer. It is not adjusted into a longer plan."
-      : "The 15-day plan takes 5% off every meal. The 28-day plan takes 10% off every meal. The total uses your meals, preference and extras.";
+  if (hint) hint.textContent = "";
 }
 
 function addonBlocked(a) {
