@@ -126,7 +126,8 @@ function calc(durationId = state.duration) {
   const total = mealTotal + addonsTotal + fee;
   const savings = durationId === "trial" ? 0 : Math.max(0, trialMealTotal - mealTotal);
   const savePct = savings && trialMealTotal ? Math.round((savings / trialMealTotal) * 100) : 0;
-  const perDay = days ? total / days : 0;
+  // Per-day figure covers meals and extras only. The programme fee is one-time, so it is not spread over the days.
+  const perDay = days ? (mealTotal + addonsTotal) / days : 0;
   return {
     plan, dur, days, slot, lines, meals: slot.ids.length, mealTotal, selectedAddons, addonsDaily, addonsTotal,
     fee, total, savings, savePct, perDay,
@@ -267,7 +268,7 @@ function renderSummary() {
   const rows = summaryRows(c);
   const perLine = [
     `${c.meals * c.days} meals`,
-    `${money(c.perDay)}/day`,
+    `${money(c.perDay)}/day${c.fee ? " for meals" : ""}`,
     c.savings ? `Save ${money(c.savings)}` : "",
   ].filter(Boolean).join(" · ");
 
