@@ -11,33 +11,21 @@ const PLANS = {
     tagline: "Everyday balanced nutrition",
     from: 99,
     fee: 0,
-    veg: {
-      breakfast: { trial: 99, d15: 99, d28: 99 },
-      lunch: { trial: 199, d15: 199, d28: 179 },
-      dinner: { trial: 199, d15: 199, d28: 179 },
-    },
+    veg: { breakfast: 99, lunch: 199, dinner: 199 },
   },
   premium: {
     name: "Premium",
     tagline: "Personalised nutrition & dietitian guidance",
     from: 149,
     fee: 2240,
-    veg: {
-      breakfast: { trial: 149, d15: 149, d28: 149 },
-      lunch: { trial: 379, d15: 359, d28: 349 },
-      dinner: { trial: 369, d15: 349, d28: 339 },
-    },
+    veg: { breakfast: 149, lunch: 379, dinner: 369 },
   },
   organic: {
     name: "Organic Select",
     tagline: "Personalised nutrition with selected organic ingredients",
     from: 169,
     fee: 2240,
-    veg: {
-      breakfast: { trial: 169, d15: 169, d28: 169 },
-      lunch: { trial: 429, d15: 409, d28: 399 },
-      dinner: { trial: 419, d15: 399, d28: 389 },
-    },
+    veg: { breakfast: 169, lunch: 429, dinner: 419 },
   },
 };
 
@@ -45,9 +33,9 @@ const PLAN_ORDER = ["standard", "premium", "organic"];
 const NONVEG_SLOTS = new Set(["lunch", "dinner"]);
 
 const DURATIONS = {
-  trial: { label: "2-day trial", days: 2, sub: "Try two meals. One trial per customer." },
-  d15: { label: "15 days", days: 15, sub: "Two weeks to build the habit." },
-  d28: { label: "28 days", days: 28, sub: "Four weeks. Best price per meal.", tag: "Best value" },
+  trial: { label: "2-day trial", days: 2, off: 0, sub: "Try two meals. One trial per customer." },
+  d15: { label: "15 days", days: 15, off: 0.05, sub: "Two weeks to build the habit.", tag: "5% off" },
+  d28: { label: "28 days", days: 28, off: 0.1, sub: "Four weeks. Best price per meal.", tag: "10% off · Best value" },
 };
 
 const NONVEG_EXTRA = 40;
@@ -107,8 +95,10 @@ function slotInfo() {
 }
 
 // Price per meal for one slot, one plan, one duration and one preference.
+// The 2-day trial uses the base rate. 15 days take 5% off. 28 days take 10% off.
 function mealPrice(planId, slot, duration, pref) {
-  let price = PLANS[planId].veg[slot][duration];
+  const base = PLANS[planId].veg[slot];
+  let price = Math.round(base * (1 - DURATIONS[duration].off));
   if (pref === "nonveg" && NONVEG_SLOTS.has(slot)) price += NONVEG_EXTRA;
   return price;
 }
@@ -199,11 +189,10 @@ function renderDurationOptions() {
     .map(([id, dur]) => {
       const c = calc(id);
       const feeNote = c.fee ? `Includes programme fee ${money(c.fee)}` : "No programme fee";
+      const offNote = dur.off ? `${Math.round(dur.off * 100)}% off every meal` : "";
       const saveLine = id === "trial"
         ? `<span class="opt-sub">No programme fee · One trial per customer</span>`
-        : c.savings
-          ? `<span class="opt-save">Save ${money(c.savings)}</span><span class="opt-sub">${feeNote}</span>`
-          : `<span class="opt-sub">${feeNote}</span>`;
+        : `<span class="opt-save">Save ${money(c.savings)}</span><span class="opt-sub">${[offNote, feeNote].filter(Boolean).join(" · ")}</span>`;
       return `
         <label class="opt">
           <input type="radio" name="duration" value="${id}" ${state.duration === id ? "checked" : ""} />
@@ -220,7 +209,7 @@ function renderDurationOptions() {
   hint.textContent =
     state.duration === "trial"
       ? "The 2-day trial is a one-time offer. It is not adjusted into a longer plan."
-      : "The total uses your meals, preference and extras. Savings compare with the 2-day rate.";
+      : "The 15-day plan takes 5% off every meal. The 28-day plan takes 10% off every meal. The total uses your meals, preference and extras.";
 }
 
 function addonBlocked(a) {
@@ -262,7 +251,7 @@ function summaryRows(c) {
   }
   rows.push(["Delivery", "Included*", ""]);
   if (c.savings) {
-    rows.push(["You save", `− ${money(c.savings)}`, "Compared with the 2-day rate", "save"]);
+    rows.push(["You save", `− ${money(c.savings)}`, `${c.savePct}% off the 2-day meal rate`, "save"]);
   }
   return rows;
 }
@@ -316,7 +305,7 @@ function planText() {
   const lines = [
     "Hi NutriCode, I want to start this plan:",
     `• Plan: ${c.plan.name}`,
-    `• Duration: ${c.dur.label}`,
+    `• Duration: ${c.dur.label}${c.dur.off ? ` (${Math.round(c.dur.off * 100)}% off every meal)` : ""}`,
     `• Meals: ${c.lines.map((l) => `${l.name} (${money(l.price)} per meal)`).join(", ")}`,
     `• Preference: ${prefLabel}`,
     `• Health goal: ${GOALS[state.goal].name}`,

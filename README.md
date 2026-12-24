@@ -32,19 +32,21 @@ NutriCode/
 
 ## Plans and pricing (per meal, veg)
 
-| Meal | Plan | 2 days | 15 days | 28 days |
-| --- | --- | --- | --- | --- |
-| Breakfast | Standard | 99 | 99 | 99 |
-| Lunch | Standard | 199 | 199 | 179 |
-| Dinner | Standard | 199 | 199 | 179 |
-| Breakfast | Premium | 149 | 149 | 149 |
-| Lunch | Premium | 379 | 359 | 349 |
-| Dinner | Premium | 369 | 349 | 339 |
-| Breakfast | Organic Select | 169 | 169 | 169 |
-| Lunch | Organic Select | 429 | 409 | 399 |
-| Dinner | Organic Select | 419 | 399 | 389 |
+Prices are base rates (2-day trial). The 15-day plan takes 5% off every meal. The 28-day plan takes 10% off every meal. Each meal price is rounded to the nearest whole number.
 
-- Non-veg adds 40 per lunch or dinner.
+| Meal | Plan | Base (2 days) | 15 days (−5%) | 28 days (−10%) |
+| --- | --- | --- | --- | --- |
+| Breakfast | Standard | 99 | 94 | 89 |
+| Lunch | Standard | 199 | 189 | 179 |
+| Dinner | Standard | 199 | 189 | 179 |
+| Breakfast | Premium | 149 | 142 | 134 |
+| Lunch | Premium | 379 | 360 | 341 |
+| Dinner | Premium | 369 | 351 | 332 |
+| Breakfast | Organic Select | 169 | 161 | 152 |
+| Lunch | Organic Select | 429 | 408 | 386 |
+| Dinner | Organic Select | 419 | 398 | 377 |
+
+- Non-veg adds 40 per lunch or dinner (no discount on the 40).
 - Nutrition programme fee: Standard 0, Premium 2,240 per cycle, Organic Select 2,240 per cycle. No fee on the 2-day trial.
 - Delivery is free, subject to delivery-zone eligibility.
 - Extra meals per day multiply the meal price.
