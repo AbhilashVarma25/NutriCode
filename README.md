@@ -36,6 +36,9 @@ NutriCode/
 
 Prices are base rates per meal (2-day trial). The 15-day plan takes 5% off the meal total. The 28-day plan takes 10% off the meal total. The discount is rounded to the nearest rupee. Example: Premium veg lunch, 28 days: 379 × 28 = 10,612. 10% off is 1,061. Total = 9,551.
 
+- Duration cards in the builder show the discounted meal total rounded to the nearest number that ends in 9, and the save line matches that total. Example, Standard veg lunch: 15 days shows 2,839 total and Save 146; 28 days shows 5,019 total and Save 553. The 2-day trial card shows the exact base price (no discount).
+- The "Your plan" summary shows the exact numbers, not rounded: 199 × 28 = 5,572, save 557, total 5,015.
+
 | Meal | Plan | Base per meal |
 | --- | --- | --- |
 | Breakfast | Standard | 99 |

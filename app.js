@@ -135,6 +135,13 @@ function calc(durationId = state.duration) {
   };
 }
 
+// Discounted duration-card totals end in 9. Pick the nearest such number.
+function nearNine(n) {
+  const down = n - ((n % 10) + 1) % 10;
+  const up = down + 10;
+  return n - down <= up - n ? down : up;
+}
+
 function ctaInfo(c) {
   if (state.duration === "trial") return { label: "Book my tasting trial", action: "book" };
   if (state.segment === "standard") return { label: `Request my ${c.days}-day plan`, action: "book" };
@@ -194,13 +201,17 @@ function renderDurationOptions() {
   host.innerHTML = Object.entries(DURATIONS)
     .map(([id, dur]) => {
       const c = calc(id);
-      const saveLine = id === "trial" ? "" : `<span class="opt-save">Save ${money(c.savings)}</span>`;
+      // 15-day and 28-day cards end in 9. The 2-day trial has no discount, so it shows the base price.
+      const shownMealTotal = dur.off > 0 ? nearNine(c.mealTotal) : c.mealTotal;
+      const shownTotal = shownMealTotal + c.addonsTotal + c.fee;
+      const shownSave = c.mealSubtotal - shownMealTotal;
+      const saveLine = id === "trial" ? "" : `<span class="opt-save">Save ${money(shownSave)}</span>`;
       return `
         <label class="opt">
           <input type="radio" name="duration" value="${id}" ${state.duration === id ? "checked" : ""} />
           <span class="opt-body">
             <span class="opt-name">${dur.label}${dur.tag ? `<span class="opt-tag soft">${dur.tag}</span>` : ""}</span>
-            <span class="opt-price">${money(c.total)} <small>total</small></span>
+            <span class="opt-price">${money(shownTotal)} <small>total</small></span>
             ${saveLine}
           </span>
         </label>`;
