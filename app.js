@@ -9,22 +9,25 @@ const PLANS = {
   standard: {
     name: "Standard",
     tagline: "Everyday balanced nutrition",
-    from: 99,
+    from: 89,
     fee: 0,
+    perks: ["Measured portions", "Rotational menus", "Veg & non-veg options"],
     veg: { breakfast: 99, lunch: 199, dinner: 199 },
   },
   premium: {
     name: "Premium",
-    tagline: "Personalised nutrition & dietitian guidance",
-    from: 149,
+    tagline: "Precision nutrition",
+    from: 134,
     fee: 2240,
+    perks: ["Personalised meals", "Individual nutrition targets", "Dietitian guidance", "Progress monitoring"],
     veg: { breakfast: 149, lunch: 379, dinner: 369 },
   },
   organic: {
     name: "Organic Select",
-    tagline: "Personalised nutrition with selected organic ingredients",
-    from: 169,
+    tagline: "Precision nutrition with organic sourcing",
+    from: 152,
     fee: 2240,
+    perks: ["All Premium benefits", "Selected organic ingredients", "Ingredient traceability"],
     veg: { breakfast: 169, lunch: 429, dinner: 419 },
   },
 };
@@ -141,13 +144,16 @@ function renderSegmentCards() {
   const host = document.getElementById("segmentCards");
   host.innerHTML = PLAN_ORDER.map((id) => {
     const plan = PLANS[id];
-    const note = plan.fee ? `<p class="seg-price-note">Meal price · Programme fee applies</p>` : `<p class="seg-price-note">Breakfast meals from ${money(plan.from)} per meal</p>`;
+    const perks = plan.perks.map((p) => `<li>${p}</li>`).join("");
+    const feeNote = plan.fee ? `<p class="seg-fee">Programme fee applies</p>` : "";
     return `
         <article class="seg-card">
           <h3>${plan.name}</h3>
           <p class="seg-desc">${plan.tagline}</p>
           <div class="seg-price"><strong>From ${money(plan.from)}</strong></div>
-          ${note}
+          <p class="seg-price-note">Breakfast · 28-day plan</p>
+          <ul class="seg-list">${perks}</ul>
+          ${feeNote}
           <button class="btn btn-primary" type="button" data-choose-segment="${id}">Choose ${plan.name}</button>
         </article>`;
   }).join("");
@@ -242,7 +248,7 @@ function summaryRows(c) {
   if (c.fee) {
     rows.push(["Nutrition programme fee", money(c.fee), "One cycle · charged once"]);
   }
-  rows.push(["Delivery", "Included*", ""]);
+  rows.push(["Delivery", "Included in eligible areas*", ""]);
   if (c.savings) {
     rows.push(["You save", `− ${money(c.savings)}`, `${c.savePct}% off the 2-day meal rate`, "save"]);
   }
@@ -283,7 +289,7 @@ function renderSummary() {
         .join("")}
     </ul>
     <div class="summary-total">
-      <span class="lbl">Total subscription</span>
+      <span class="lbl">Estimated subscription total</span>
       <span class="amt">${money(c.total)}</span>
     </div>
     <p class="summary-per">${perLine}</p>
@@ -308,7 +314,7 @@ function planText() {
   if (c.selectedAddons.length) {
     lines.push(`• Daily extras: ${c.selectedAddons.map((a) => `${a.name} (${money(a.price)}/day)`).join(", ")}`);
   }
-  lines.push(`• Total subscription: ${money(c.total)} (${c.days} days, free delivery)`);
+  lines.push(`• Estimated subscription total: ${money(c.total)} (${c.days} days, free delivery)`);
   lines.push("Please confirm delivery in my area and a start date.");
   return lines.join("\n");
 }
@@ -361,26 +367,41 @@ function closeBooking() {
 }
 
 /* ---------- Consultation call ---------- */
-const CALL_TEXT = "Hi NutriCode, I want to book a free 15-min dietitian consultation. Please share a time that suits me.";
+// The message attaches the current plan, meals, duration and estimated price.
+function callText() {
+  const c = calc();
+  const prefLabel = state.pref === "veg" ? "Vegetarian" : "Non-vegetarian";
+  return [
+    "Hi NutriCode, I want to book a free 15-min dietitian consultation.",
+    `• Plan: ${c.plan.name}`,
+    `• Duration: ${c.dur.label}`,
+    `• Meals: ${c.slot.label}`,
+    `• Preference: ${prefLabel}`,
+    `• Health goal: ${GOALS[state.goal].name}`,
+    `• Estimated subscription total: ${money(c.total)}`,
+    "Please share a time that suits me.",
+  ].join("\n");
+}
 
 function openCall() {
   const dialog = document.getElementById("callDialog");
   const send = document.getElementById("callSend");
   const copy = document.getElementById("callCopy");
   const hint = document.getElementById("callHint");
+  const text = callText();
   hint.hidden = true;
   hint.classList.remove("ok");
 
   if (CONFIG.whatsappNumber) {
     send.hidden = false;
-    send.href = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(CALL_TEXT)}`;
+    send.href = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`;
   } else {
     send.hidden = true;
   }
 
   copy.onclick = async () => {
     try {
-      await navigator.clipboard.writeText(CALL_TEXT);
+      await navigator.clipboard.writeText(text);
       hint.textContent = "Message copied. Paste it in a WhatsApp message to NutriCode.";
       hint.classList.add("ok");
     } catch {

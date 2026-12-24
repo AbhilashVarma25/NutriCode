@@ -9,6 +9,9 @@ NutriCode connects nutrition science, expert guidance and everyday meals in one 
 ```
 NutriCode/
 ├── index.html        Homepage and plan builder
+├── science.html      Our science page
+├── programme.html    NutriCode 90 programme, commitment and rewards
+├── about.html        About us page
 ├── styles.css        All styles (green and cream brand, responsive)
 ├── app.js            Plan builder logic, pricing, dialogs
 ├── privacy.html      Privacy notice
@@ -21,12 +24,11 @@ NutriCode/
 
 ## What the site does
 
-- Explains the NutriCode vision, mission and approach.
-- Shows the nine-step customer journey.
-- Presents the NutriCode 90 flagship program and its structure.
-- Explains the NutriCode 90 Commitment and NutriCode Rewards.
-- Shows an example Meal DNA card.
-- Lists the five customer programs.
+- Shows three nutrition plans: Standard, Premium and Organic Select.
+- Shows our meals and nutrition, including an example Meal DNA card.
+- Shows how it works: a simple Standard journey and a Premium and Organic Select journey.
+- Presents the NutriCode 90 flagship program on a separate programme page, with its structure, the NutriCode 90 Commitment and NutriCode Rewards.
+- Explains the NutriCode vision, mission and approach on a separate science page.
 - Lets a customer build a meal plan with a live price: plan, duration, meal time, food preference, carb base, health goal, allergies and exclusions, extras.
 - Books a free 15-min dietitian consultation and a meal plan through a dialog with "Copy message" (and WhatsApp send when a number is set).
 
@@ -51,7 +53,9 @@ Prices are base rates (2-day trial). The 15-day plan takes 5% off every meal. Th
 - Delivery is free, subject to delivery-zone eligibility.
 - Extra meals per day multiply the meal price.
 - Daily extras are added for every day of the plan.
-- Health goal and carb base do not change the price.
+- Health goal guides the plan. Additional portions and customisations may affect pricing.
+- Advanced nutrition goals are available only for Premium and Organic Select.
+- Cards show the 28-day breakfast price: Standard from 89, Premium from 134, Organic Select from 152.
 
 ## Setup
 

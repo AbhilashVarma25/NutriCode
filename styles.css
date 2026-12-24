@@ -636,3 +636,71 @@ p { margin: 0; }
 #build .summary-lines { gap: 7px; margin-bottom: 12px; padding-top: 12px; }
 #build .summary-total { padding-top: 12px; }
 #build .call-row { margin-top: 22px; gap: 10px 14px; }
+
+/* Homepage refresh: meals, journeys, plan fee note, step 5 dropdown */
+.seg-fee {
+  align-self: flex-start; margin: -8px 0 18px; padding: 6px 12px; border-radius: 999px;
+  background: var(--gold-soft); color: #8a5d0b; font-size: 12px; font-weight: 600;
+}
+.center-link { text-align: center; margin-top: 4px; }
+.meal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.meal-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 26px 24px; display: flex; flex-direction: column; gap: 6px;
+}
+.meal-tag { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .07em; color: var(--green); }
+.meal-card h3 { font-size: 21px; }
+.meal-price { font-family: var(--font-display); font-size: 20px; color: var(--green-dark); margin-top: 4px; }
+.meal-price small { font-family: var(--font-body); font-size: 12.5px; font-weight: 500; color: var(--muted); }
+.nutrition-block { margin-top: 54px; }
+.flow-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.flow-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 26px; }
+.flow-tag {
+  display: inline-block; margin-bottom: 18px; padding: 5px 12px; border-radius: 999px;
+  background: var(--green-soft); color: var(--green); font-size: 12px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .08em;
+}
+.flow-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; counter-reset: flow; }
+.flow-steps li { counter-increment: flow; display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 500; color: #35473c; }
+.flow-steps li::before {
+  content: counter(flow); width: 26px; height: 26px; flex: none; border-radius: 50%;
+  display: grid; place-items: center; background: var(--green-soft); color: var(--green);
+  font-size: 12.5px; font-weight: 700;
+}
+.step-drop { padding: 0 24px; }
+.step-drop > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px;
+  padding: 20px 0; font-weight: 600; font-size: 15.5px; color: var(--ink);
+}
+.step-drop > summary::-webkit-details-marker { display: none; }
+.step-drop > summary em { font-style: normal; font-weight: 500; font-size: 13px; color: var(--muted); margin-left: 2px; }
+.step-drop > summary .extras-chevron { margin-left: auto; color: var(--green); }
+.step-drop[open] > summary .extras-chevron { transform: rotate(180deg); }
+.step-drop .step-body { padding-bottom: 20px; }
+.step-drop .step-body .field-label:first-child { margin-top: 0; }
+#build .step-drop { padding: 0 18px; }
+#build .step-drop > summary { font-size: 13.5px; padding: 16px 0; }
+#build .step-drop > summary em { font-size: 12px; }
+#build .step-drop .step-body { padding-bottom: 18px; }
+.stat-src { color: var(--green); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.people-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 900px; margin: 34px auto 0; }
+.person-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 28px 24px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px;
+}
+.person-photo { width: 132px; height: 132px; border-radius: 50%; object-fit: cover; border: 3px solid #fff; box-shadow: var(--shadow); }
+.person-photo-fallback {
+  width: 132px; height: 132px; border-radius: 50%; display: none; place-items: center;
+  background: var(--green-soft); color: var(--green); font-family: var(--font-display);
+  font-size: 40px; font-weight: 600; border: 3px solid #fff; box-shadow: var(--shadow);
+}
+.person-card strong { font-family: var(--font-display); font-size: 21px; margin-top: 12px; }
+.person-role { font-size: 13.5px; font-weight: 600; color: var(--green); }
+.person-card p { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+@media (max-width: 880px) {
+  .meal-grid { grid-template-columns: 1fr; }
+  .flow-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .people-grid { grid-template-columns: 1fr; }
+}
