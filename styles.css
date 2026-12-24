@@ -584,26 +584,52 @@ p { margin: 0; }
   .story-band .about-copy > p.about-pull { font-size: 20px; }
 }
 
-/* Plan builder: slightly smaller type */
-#build .section-head p:not(.eyebrow) { font-size: 14.5px; }
-#build .group legend { font-size: 14.5px; }
-#build .hint { font-size: 12.5px; }
-#build .opt-name { font-size: 13.5px; }
-#build .opt-price { font-size: 18px; }
-#build .opt-price small { font-size: 12px; }
-#build .opt-sub { font-size: 12px; }
-#build .pill strong { font-size: 13.5px; }
-#build .pill small { font-size: 12px; }
-#build .extras-drop-title strong { font-size: 15px; }
-#build .extras-drop-title small { font-size: 12.5px; }
-#build .addon-text strong { font-size: 13.5px; }
-#build .addon-text small { font-size: 12px; }
-#build .addon-price { font-size: 13px; }
-#build .summary-title { font-size: 22px; }
-#build .summary-sub { font-size: 13px; }
-#build .summary-lines { font-size: 13.5px; }
-#build .summary-lines .val small { font-size: 11.5px; }
-#build .summary-total .amt { font-size: 29px; }
-#build .summary-per { font-size: 12px; }
-#build .summary-foot { font-size: 12px; }
-#build .call-row p { font-size: 15px; }
+/* Plan builder: smaller type and closer gaps */
+#build .section-head { margin-bottom: 26px; }
+#build .section-head p:not(.eyebrow) { font-size: 13.5px; }
+#build .group legend { font-size: 13.5px; }
+#build .group legend em { font-size: 12px; }
+#build .hint { font-size: 11.5px; margin-top: 8px; }
+#build .opt-name { font-size: 12.5px; }
+#build .opt-tag { font-size: 10px; }
+#build .opt-price { font-size: 17px; }
+#build .opt-price small { font-size: 11px; }
+#build .opt-sub { font-size: 11px; }
+#build .opt-save { font-size: 11.5px; }
+#build .pill strong { font-size: 12.5px; }
+#build .pill small { font-size: 11px; }
+#build .extras-drop-title strong { font-size: 14px; }
+#build .extras-drop-title small { font-size: 11.5px; }
+#build .addon-text strong { font-size: 12.5px; }
+#build .addon-text small { font-size: 11px; }
+#build .addon-price { font-size: 12px; }
+#build .summary-title { font-size: 21px; }
+#build .summary-sub { font-size: 12px; }
+#build .summary-lines { font-size: 12.5px; }
+#build .summary-lines .val small { font-size: 10.5px; }
+#build .summary-total .lbl { font-size: 13px; }
+#build .summary-total .amt { font-size: 27px; }
+#build .summary-per { font-size: 11px; margin-bottom: 14px; }
+#build .summary-foot { font-size: 11px; }
+#build .call-row p { font-size: 14px; }
+
+/* Plan builder: closer gaps */
+#build .builder-grid { gap: 22px; }
+#build .controls { gap: 12px; }
+#build .group { padding: 16px 18px 18px; }
+#build .group-row { gap: 12px; }
+#build .opt-grid { gap: 8px; }
+#build .opt-body { padding: 11px 12px; gap: 2px; }
+#build .pill-row { gap: 8px; }
+#build .pill > span { padding: 9px 11px; }
+#build .addon-list { gap: 8px; }
+#build .addon-body { padding: 9px 11px; gap: 9px; }
+#build .extras-drop { padding: 0 15px; }
+#build .extras-drop summary { padding: 13px 0; }
+#build .extras-drop .addon-list { margin: 2px 0 12px; }
+#build .extras-drop .hint { margin: 0 0 12px; }
+#build .summary { padding: 22px 20px 20px; }
+#build .summary-head { margin-bottom: 12px; }
+#build .summary-lines { gap: 7px; margin-bottom: 12px; padding-top: 12px; }
+#build .summary-total { padding-top: 12px; }
+#build .call-row { margin-top: 22px; gap: 10px 14px; }
