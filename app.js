@@ -18,7 +18,7 @@ const PLANS = {
     name: "Premium",
     tagline: "Precision nutrition",
     from: 134,
-    fee: 2240,
+    fee: 0,
     perks: ["Personalised meals", "Individual nutrition targets", "Dietitian guidance", "Progress monitoring"],
     veg: { breakfast: 149, lunch: 379, dinner: 369 },
   },
@@ -26,7 +26,7 @@ const PLANS = {
     name: "Organic Select",
     tagline: "Precision nutrition with organic sourcing",
     from: 152,
-    fee: 2240,
+    fee: 0,
     perks: ["All Premium benefits", "Selected organic ingredients", "Ingredient traceability"],
     veg: { breakfast: 169, lunch: 429, dinner: 419 },
   },
@@ -121,12 +121,12 @@ function calc(durationId = state.duration) {
   const selectedAddons = ADDONS.filter((a) => state.addons.has(a.id));
   const addonsDaily = selectedAddons.reduce((sum, a) => sum + a.price, 0);
   const addonsTotal = addonsDaily * days;
-  const fee = durationId === "trial" ? 0 : plan.fee;
-  // Delivery is free. Total = meals + extras + programme fee + delivery.
+  const fee = 0;
+  // Delivery is free. Total = meals + extras + delivery.
   const total = mealTotal + addonsTotal + fee;
   const savings = durationId === "trial" ? 0 : Math.max(0, trialMealTotal - mealTotal);
   const savePct = savings && trialMealTotal ? Math.round((savings / trialMealTotal) * 100) : 0;
-  // Per-day figure covers meals and extras only. The programme fee is one-time, so it is not spread over the days.
+  // Per-day figure covers meals and extras.
   const perDay = days ? (mealTotal + addonsTotal) / days : 0;
   return {
     plan, dur, days, slot, lines, meals: slot.ids.length, mealTotal, selectedAddons, addonsDaily, addonsTotal,
@@ -146,7 +146,6 @@ function renderSegmentCards() {
   host.innerHTML = PLAN_ORDER.map((id) => {
     const plan = PLANS[id];
     const perks = plan.perks.map((p) => `<li>${p}</li>`).join("");
-    const feeNote = plan.fee ? `<p class="seg-fee">Programme fee applies</p>` : "";
     return `
         <article class="seg-card">
           <h3>${plan.name}</h3>
@@ -154,7 +153,6 @@ function renderSegmentCards() {
           <div class="seg-price"><strong>From ${money(plan.from)}</strong></div>
           <p class="seg-price-note">Breakfast · 28-day plan</p>
           <ul class="seg-list">${perks}</ul>
-          ${feeNote}
           <button class="btn btn-primary" type="button" data-choose-segment="${id}">Choose ${plan.name}</button>
         </article>`;
   }).join("");
@@ -246,9 +244,6 @@ function summaryRows(c) {
       `${c.selectedAddons.map((a) => a.name).join(", ")} · ${money(c.addonsDaily)} per day`,
     ]);
   }
-  if (c.fee) {
-    rows.push(["Nutrition programme fee", money(c.fee), "One cycle · charged once"]);
-  }
   rows.push(["Delivery", "Included in eligible areas*", ""]);
   if (c.savings) {
     rows.push(["You save", `− ${money(c.savings)}`, `${c.savePct}% off the 2-day meal rate`, "save"]);
@@ -268,7 +263,7 @@ function renderSummary() {
   const rows = summaryRows(c);
   const perLine = [
     `${c.meals * c.days} meals`,
-    `${money(c.perDay)}/day${c.fee ? " for meals" : ""}`,
+    `${money(c.perDay)}/day`,
     c.savings ? `Save ${money(c.savings)}` : "",
   ].filter(Boolean).join(" · ");
 
@@ -311,7 +306,6 @@ function planText() {
     `• Health goal: ${GOALS[state.goal].name}`,
     `• Carb base: ${BASES[state.base].name}`,
   ];
-  if (c.fee) lines.push(`• Nutrition programme fee: ${money(c.fee)} (one cycle)`);
   if (c.selectedAddons.length) {
     lines.push(`• Daily extras: ${c.selectedAddons.map((a) => `${a.name} (${money(a.price)}/day)`).join(", ")}`);
   }

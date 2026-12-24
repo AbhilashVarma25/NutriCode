@@ -49,7 +49,6 @@ Prices are base rates (2-day trial). The 15-day plan takes 5% off every meal. Th
 | Dinner | Organic Select | 419 | 398 | 377 |
 
 - Non-veg adds 40 per lunch or dinner (no discount on the 40).
-- Nutrition programme fee: Standard 0, Premium 2,240 per cycle, Organic Select 2,240 per cycle. No fee on the 2-day trial.
 - Delivery is free, subject to delivery-zone eligibility.
 - Extra meals per day multiply the meal price.
 - Daily extras are added for every day of the plan.

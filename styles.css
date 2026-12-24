@@ -637,11 +637,7 @@ p { margin: 0; }
 #build .summary-total { padding-top: 12px; }
 #build .call-row { margin-top: 22px; gap: 10px 14px; }
 
-/* Homepage refresh: meals, journeys, plan fee note, step 5 dropdown */
-.seg-fee {
-  align-self: flex-start; margin: -8px 0 18px; padding: 6px 12px; border-radius: 999px;
-  background: var(--gold-soft); color: #8a5d0b; font-size: 12px; font-weight: 600;
-}
+/* Homepage refresh: meals, journeys, step 5 dropdown */
 .center-link { text-align: center; margin-top: 4px; }
 .meal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .meal-card {
