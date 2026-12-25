@@ -27,7 +27,7 @@ NutriCode/
 - Shows our meals and nutrition, including an example Meal DNA card.
 - Shows how it works: a simple Standard journey and a Premium and Organic Select journey.
 - Explains the NutriCode vision, mission and approach on a separate science page.
-- Lets a customer build a meal plan with a live price: plan, meal time, dietary preference, duration, menu preference (Chef's choice or customised carb and protein), extra protein, health conditions, allergies, ingredients to avoid and daily extras.
+- Lets a customer build a meal plan with a live price: plan, meal time, dietary preference, duration, menu preference (Chef's choice or customised carb and protein), extra protein, health conditions, ingredients to avoid and daily extras.
 - Books a free 15-min dietitian consultation and a meal plan through a dialog with "Copy message" (and WhatsApp send when a number is set).
 
 ## Plans and pricing
@@ -47,18 +47,18 @@ All prices are per meal and in INR. The 15-day plan takes 5% off the base meal p
 | Dinner | Organic Select | 419 |
 
 - Dietary preference (Vegetarian, Eggetarian, Non-veg) sets which proteins you can pick. It does not change the price.
-- Standard protein surcharges per meal (lunch and dinner only): chicken breast +25; paneer every day as the only protein +30. Tofu, paneer in rotating menu, soya chunks, eggs, lentils, rajma, chickpeas and chef's choice are included.
-- In Mix and rotate, days split equally across the selected proteins. Chicken is charged only on the days it is served. Example: chicken + paneer over 28 days gives chicken on 14 days, so 25 × 14 = 350.
+- Standard protein surcharges per meal (lunch and dinner only): chicken breast +25; eggs as the one protein for all days +35; paneer as the one protein for all days +30. Tofu, paneer and eggs in the rotating menu, soya chunks, lentils, rajma, chickpeas and chef's choice are included.
+- Eggs and paneer add a surcharge only in "One for all days". In Mix and rotate, days split equally across the selected proteins. Chicken is charged only on the days it is served. Example: chicken + paneer over 28 days gives chicken on 14 days, so 25 × 14 = 350.
 - Extra protein (Standard, per meal): 1 egg +12, 2 eggs +24, 3 eggs +35, 10 g chicken protein +35, 20 g +65, 30 g +99. Vegetarian plans show no extra protein add-ons yet.
 - Premium and Organic Select: no ingredient or extra protein surcharges in the builder. Their ingredient costs are confirmed separately. Extra protein the dietitian recommends is part of the confirmed plan price.
-- Daily extras are added for every day of the plan and are not discounted. The boiled egg extra is hidden for vegetarian plans and egg allergy.
+- Daily extras are added for every day of the plan and are not discounted. The boiled egg extra is hidden for vegetarian plans.
 - Delivery is free, subject to delivery-zone eligibility.
 - Cards show the 28-day breakfast rate, rounded down to a price that ends in 9: Standard from 89, Premium from 129, Organic Select from 149.
 - The plan builder and the duration cards show exact totals.
 
 Example: Standard 28-day lunch with chicken every day: 199 × 28 = 5,572. 10% off is 557.20. Discounted base per meal is 179.10. Chicken adds 25, so the final price per meal is 204.10. Total = 204.10 × 28 = 5,714.80. Total subscription savings = 557.20.
 
-Builder sequence: 1 plan, 2 meal time, 3 dietary preference, 4 duration, 5 customise your meals (menu preference, carb base, protein source), daily extras, 6 extra protein, 7 health conditions, allergies and food preferences, 8 review your plan. Chef's choice hides the carb and protein lists. Breakfast-only plans use the breakfast menu. Health conditions and allergies are not stored on the site; they go with the plan message to the dietitian.
+Builder sequence: 1 plan, 2 meal time, 3 dietary preference, 4 duration, 5 customise your meals (menu preference, carb base, protein source), daily extras, 6 extra protein, 7 health conditions and food preferences, 8 review your plan. Chef's choice hides the carb and protein lists. Breakfast-only plans use the breakfast menu. Health conditions are not stored on the site; they go with the plan message to the dietitian.
 
 ## Setup
 
@@ -92,7 +92,7 @@ When the number is empty, the dialogs hide the "Send on WhatsApp" button and sho
 
 ## Safety notes
 
-- Allergies are treated as a safety rule. The builder collects allergy and exclusion notes, and the kitchen must check them before confirmation. The site does not promise allergen-free meals.
+- The builder collects health conditions and food exclusion notes, and the kitchen must check them before confirmation. The site does not promise allergen-free meals.
 - Meal DNA numbers are illustrative examples, not real nutrition data.
 - Do not put customer health records, lab reports or secrets in this public repository.
 

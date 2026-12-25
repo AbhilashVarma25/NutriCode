@@ -88,7 +88,7 @@
           <p>Three nutrition plans. One commitment to quality, taste and your wellbeing.</p>
         </div>
         <div class="seg-cards" id="segmentCards"></div>
-        <p class="fine">Card prices are per meal, breakfast, on the 28-day plan, rounded down to a price that ends in 9. The 15-day plan takes 5% off the base meal price. The 28-day plan takes 10% off the base meal price. The 2-day trial uses the base rate. Ingredient surcharges are added after the discount: chicken adds 25 per meal, and paneer every day adds 30 per meal on Standard. Extra protein portions are charged per meal. Premium and Organic Select ingredient costs are confirmed separately. Organic Select meals use selected certified organic ingredients. We list which ingredients are certified organic on each menu.</p>
+        <p class="fine">Card prices are per meal, breakfast, on the 28-day plan, rounded down to a price that ends in 9. The 15-day plan takes 5% off the base meal price. The 28-day plan takes 10% off the base meal price. The 2-day trial uses the base rate. Ingredient surcharges are added after the discount: chicken adds 25 per meal, eggs for all days adds 35 per meal, and paneer for all days adds 30 per meal on Standard. Extra protein portions are charged per meal. Premium and Organic Select ingredient costs are confirmed separately. Organic Select meals use selected certified organic ingredients. We list which ingredients are certified organic on each menu.</p>
       </div>
     </section>
 
@@ -223,7 +223,7 @@
         <div class="section-head">
           <p class="eyebrow"><span class="dot"></span>Plan builder</p>
           <h2>Build my plan.</h2>
-          <p>Choose a plan, meal time, dietary preference and duration. Customise your meals, add protein if you want, and tell us about health conditions and allergies. The price updates as you choose. Your final plan and delivery eligibility will be confirmed before payment.</p>
+          <p>Choose a plan, meal time, dietary preference and duration. Customise your meals, add protein if you want, and tell us about health conditions and ingredients you avoid. The price updates as you choose. Your final plan and delivery eligibility will be confirmed before payment.</p>
         </div>
 
         <div class="builder-grid">
@@ -244,15 +244,15 @@
               <div class="pill-row pill-row-3" id="prefOptions">
                 <label class="pill">
                   <input type="radio" name="pref" value="veg" checked />
-                  <span><strong>Vegetarian</strong><small>No egg, no meat</small></span>
+                  <span><strong>Vegetarian</strong></span>
                 </label>
                 <label class="pill">
                   <input type="radio" name="pref" value="egg" />
-                  <span><strong>Eggetarian</strong><small>Eggs allowed, no meat</small></span>
+                  <span><strong>Eggetarian</strong></span>
                 </label>
                 <label class="pill">
                   <input type="radio" name="pref" value="nonveg" />
-                  <span><strong>Non-veg</strong><small>Eggs and chicken allowed</small></span>
+                  <span><strong>Non-veg</strong></span>
                 </label>
               </div>
               <p class="hint">Your preference sets the ingredients you can choose. It does not change the price by itself. The price depends on the ingredients you pick.</p>
@@ -285,25 +285,6 @@
               <p class="hint">Extras are added to every day of your plan. On the 2-day trial, they apply for 2 days only.</p>
             </details>
 
-            <div class="info-card">
-              <p>Your preferences. Our rotating menus. Enjoy variety throughout your subscription with weekly menus shared in advance, thoughtfully prepared around your selected ingredients and nutritional requirements.</p>
-              <div class="table-wrap">
-                <table class="sub-table">
-                  <thead>
-                    <tr><th>Feature</th><th>2-day trial</th><th>15 days</th><th>28 days</th></tr>
-                  </thead>
-                  <tbody>
-                    <tr><td>Customised carb selection</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td></tr>
-                    <tr><td>Customised protein selection</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td></tr>
-                    <tr><td>Menu shared in advance</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td></tr>
-                    <tr><td>Ingredient substitutions</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td></tr>
-                    <tr><td>Subscription discount</td><td>&mdash;</td><td>5%</td><td>10%</td></tr>
-                    <tr><td>Pre-order required</td><td>&#10003;</td><td>&#10003;</td><td>&#10003;</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
             <fieldset class="group">
               <legend><span class="step">6</span>Extra protein (optional)</legend>
               <p class="field-lead">Want a little extra protein?</p>
@@ -311,7 +292,7 @@
             </fieldset>
 
             <fieldset class="group">
-              <legend><span class="step">7</span>Health conditions, allergies and food preferences</legend>
+              <legend><span class="step">7</span>Health conditions and food preferences</legend>
               <p class="field-label">Any health conditions?</p>
               <div class="pill-row">
                 <label class="pill"><input type="radio" name="conditionsOn" value="no" checked /><span><strong>No</strong></span></label>
@@ -322,19 +303,9 @@
                 <div class="field" id="conditionOtherWrap" hidden><input type="text" id="conditionOther" placeholder="Tell us the condition" /></div>
               </div>
 
-              <p class="field-label">Any food allergies?</p>
-              <div class="pill-row">
-                <label class="pill"><input type="radio" name="allergiesOn" value="no" checked /><span><strong>No</strong></span></label>
-                <label class="pill"><input type="radio" name="allergiesOn" value="yes" /><span><strong>Yes</strong></span></label>
-              </div>
-              <div id="allergiesPanel" hidden>
-                <div class="addon-list ing-list" id="allergyOptions"></div>
-                <div class="field" id="allergyOtherWrap" hidden><input type="text" id="allergyOther" placeholder="Tell us the food" /></div>
-              </div>
-
               <p class="field-label">Any ingredients you prefer to avoid?</p>
               <div class="field"><textarea id="avoidInput" rows="2" placeholder="e.g. Mushroom, onion, garlic, brinjal"></textarea></div>
-              <p class="hint">We do not store this on the website. Health conditions go to our dietitian, who checks your plan before we confirm it. We flag ingredients that clash with your allergies in your menu choices.</p>
+              <p class="hint">We do not store this on the website. Health conditions go to our dietitian, who checks your plan before we confirm it.</p>
             </fieldset>
 
             <fieldset class="group">
@@ -371,7 +342,7 @@
           </details>
           <details>
             <summary>How much does a plan cost?</summary>
-            <p>Prices are per meal at the 2-day rate: breakfast is Standard 99, Premium 149, Organic Select 169. Lunch and dinner cost more. The 15-day plan takes 5% off the base meal price. The 28-day plan takes 10% off the base meal price. Ingredient surcharges come after the discount. For example, 28 Standard lunches with chicken cost 199 × 28 = 5,572. 10% off is 557.20, so the base total is 5,014.80. Chicken adds 25 per meal, so the total is 5,714.80. Eggs, tofu, soya chunks, lentils, rajma and chickpeas are included. Paneer is included when it rotates in your menu. Paneer every day adds 30 per meal. Extra protein portions are charged per meal. Use the plan builder above for the exact total.</p>
+            <p>Prices are per meal at the 2-day rate: breakfast is Standard 99, Premium 149, Organic Select 169. Lunch and dinner cost more. The 15-day plan takes 5% off the base meal price. The 28-day plan takes 10% off the base meal price. Ingredient surcharges come after the discount. For example, 28 Standard lunches with chicken cost 199 × 28 = 5,572. 10% off is 557.20, so the base total is 5,014.80. Chicken adds 25 per meal, so the total is 5,714.80. Tofu, soya chunks, lentils, rajma and chickpeas are included. Eggs and paneer are included when they rotate in your menu. Eggs for all days adds 35 per meal. Paneer for all days adds 30 per meal. Extra protein portions are charged per meal. Use the plan builder above for the exact total.</p>
           </details>
           <details>
             <summary>What is the difference between Standard, Premium and Organic Select?</summary>
@@ -379,11 +350,11 @@
           </details>
           <details>
             <summary>Can I choose my carbs and protein?</summary>
-            <p>Yes. On lunch and dinner, pick Chef's choice or a Customised menu. Pick one carb and protein for all days, or mix and rotate. Breakfast plans use our breakfast menu. Your dietary preference sets the proteins you can pick. Vegetarian, Eggetarian and Non-veg do not change the price by themselves. The price depends on the ingredients you pick. Chicken adds 25 per meal on the days it is served. Paneer every day adds 30 per meal. In Mix and rotate, days split equally across your selected proteins.</p>
+            <p>Yes. On lunch and dinner, pick Chef's choice or a Customised menu. Pick one carb and protein for all days, or mix and rotate. Breakfast plans use our breakfast menu. Your dietary preference sets the proteins you can pick. Vegetarian, Eggetarian and Non-veg do not change the price by themselves. The price depends on the ingredients you pick. Chicken adds 25 per meal on the days it is served. Eggs for all days adds 35 per meal. Paneer for all days adds 30 per meal. In Mix and rotate, days split equally across your selected proteins.</p>
           </details>
           <details>
-            <summary>How do health conditions and allergies work?</summary>
-            <p>Tell us about your health conditions, allergies and ingredients you prefer to avoid. We hide menu ingredients that clash with your allergies. Health conditions go to our dietitian, who checks your plan before we confirm it. We do not store this on the website. Do not send medical reports on this website or by WhatsApp.</p>
+            <summary>How do health conditions and food preferences work?</summary>
+            <p>Tell us about your health conditions and ingredients you prefer to avoid. Health conditions go to our dietitian, who checks your plan before we confirm it. We do not store this on the website. Do not send medical reports on this website or by WhatsApp.</p>
           </details>
           <details>
             <summary>Do you guarantee weight loss or health results?</summary>
@@ -497,6 +468,6 @@
     </div>
   </dialog>
 
-  <script src="app.js?v=11"></script>
+  <script src="app.js?v=12"></script>
 </body>
 </html>

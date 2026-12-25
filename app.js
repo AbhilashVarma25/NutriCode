@@ -16,25 +16,22 @@ const PRICING = {
   // Subscription discount. It applies to the base meal price only.
   discounts: { trial: 0, d15: 0.05, d28: 0.1 },
   // Ingredient surcharges per meal. Standard plan only.
-  surcharges: { chicken: 25, paneerEveryDay: 30 },
+  surcharges: { chicken: 25, paneerEveryDay: 30, eggsEveryDay: 35 },
 };
 
 const PLANS = {
   standard: {
     name: "Standard",
-    desc: "Balanced, delicious everyday meals with measured portions and flexible ingredient choices.",
     from: 89,
     features: ["Weekly rotating menu", "Carb and protein selection", "Measured portions", "Ingredient preferences", "Allergy assessment"],
   },
   premium: {
     name: "Premium",
-    desc: "Personalised nutrition, expert dietitian guidance and carefully measured meals designed around your individual needs.",
     from: 129,
     features: ["Weekly rotating menu", "Carb and protein selection", "Measured portions", "Ingredient preferences", "Allergy assessment", "Personalised macro targets", "Personalised portions", "Personalised micronutrient planning", "Dietitian consultation", "Optional diagnostics coordination", "Ongoing nutrition guidance"],
   },
   organic: {
     name: "Organic Select",
-    desc: "Everything in Premium, elevated with selected certified organic ingredients and carefully considered sourcing.",
     from: 149,
     features: ["Weekly rotating menu", "Carb and protein selection", "Measured portions", "Ingredient preferences", "Allergy assessment", "Personalised macro targets", "Personalised portions", "Personalised micronutrient planning", "Dietitian consultation", "Optional diagnostics coordination", "Ongoing nutrition guidance", "Selected certified organic ingredients"],
   },
@@ -101,16 +98,6 @@ const CONDITIONS = [
   { id: "other", name: "Other" },
 ];
 
-const ALLERGENS = [
-  { id: "eggs", name: "Eggs" },
-  { id: "dairy", name: "Milk & dairy" },
-  { id: "soy", name: "Soy" },
-  { id: "gluten", name: "Gluten" },
-  { id: "peanuts", name: "Peanuts" },
-  { id: "treenuts", name: "Tree nuts" },
-  { id: "other", name: "Other" },
-];
-
 const ADDONS = [
   { id: "juice", name: "Cold-pressed juice", desc: "150 ml fresh juice with your meal", price: 99 },
   { id: "fruit", name: "Fresh fruit bowl", desc: "Seasonal cut fruit, 150 g", price: 79 },
@@ -136,9 +123,6 @@ const state = {
   conditionsOn: false,
   conditions: new Set(),
   conditionOther: "",
-  allergiesOn: false,
-  allergies: new Set(),
-  allergyOther: "",
   avoid: "",
   addons: new Set(),
 };
@@ -159,12 +143,9 @@ function money(n) {
 const breakfastOnly = () => state.slots.size === 1 && state.slots.has("breakfast");
 
 function isBlocked(tags = []) {
-  const al = state.allergiesOn ? state.allergies : new Set();
   const cond = state.conditionsOn ? state.conditions : new Set();
-  if (tags.includes("egg") && al.has("eggs")) return true;
-  if (tags.includes("dairy") && (al.has("dairy") || cond.has("lactose"))) return true;
-  if (tags.includes("soy") && al.has("soy")) return true;
-  if (tags.includes("gluten") && (al.has("gluten") || cond.has("gluten"))) return true;
+  if (tags.includes("dairy") && cond.has("lactose")) return true;
+  if (tags.includes("gluten") && cond.has("gluten")) return true;
   return false;
 }
 
@@ -178,7 +159,7 @@ const extraAvailable = (id) => {
   const e = EXTRA_PROTEINS.find((x) => x.id === id);
   return !!e && e.diets.includes(state.pref) && !isBlocked(e.tags);
 };
-const addonBlocked = (a) => !!a.tags && a.tags.includes("egg") && (state.pref === "veg" || isBlocked(a.tags));
+const addonBlocked = (a) => !!a.tags && a.tags.includes("egg") && state.pref === "veg";
 
 function first(set) {
   return set.values().next().value;
@@ -225,13 +206,17 @@ function calc(durationId = state.duration) {
   const proteinIds = PROTEIN_ORDER.filter((id) => state.proteins.has(id));
   const nonBreakfastSlots = slot.ids.filter((id) => id !== "breakfast").length;
   const standard = state.segment === "standard";
+  const single = state.proteinMode === "single";
   const chickenOn = standard && custom && proteinIds.includes("chicken");
-  const paneerEveryDay = standard && custom && proteinIds.length === 1 && proteinIds[0] === "paneer";
+  // Eggs and paneer add a surcharge only when picked as the one protein for all days.
+  const paneerEveryDay = standard && custom && single && proteinIds.length === 1 && proteinIds[0] === "paneer";
+  const eggsEveryDay = standard && custom && single && proteinIds.length === 1 && proteinIds[0] === "eggs";
   const proteinCount = Math.max(1, proteinIds.length);
   // In Mix and rotate, days split equally across the selected proteins.
   const chickenDays = chickenOn ? (proteinCount > 1 ? Math.max(1, Math.round(days / proteinCount)) : days) : 0;
   const chickenTotal = chickenOn ? PRICING.surcharges.chicken * chickenDays * nonBreakfastSlots : 0;
   const paneerTotal = paneerEveryDay ? PRICING.surcharges.paneerEveryDay * days * nonBreakfastSlots : 0;
+  const eggsTotal = eggsEveryDay ? PRICING.surcharges.eggsEveryDay * days * nonBreakfastSlots : 0;
 
   const extraDef = EXTRA_PROTEINS.find((e) => e.id === state.extraProtein) || EXTRA_PROTEINS[0];
   const extraPerMeal = standard ? extraDef.price || 0 : 0;
@@ -245,7 +230,7 @@ function calc(durationId = state.duration) {
   const discountTotal = round2(baseTotal * off);
   const discountedBaseTotal = round2(baseTotal - discountTotal);
   const discountedPerMeal = totalMeals ? discountedBaseTotal / totalMeals : 0;
-  const surchargePerMeal = totalMeals ? (chickenTotal + paneerTotal) / totalMeals : 0;
+  const surchargePerMeal = totalMeals ? (chickenTotal + paneerTotal + eggsTotal) / totalMeals : 0;
   const finalPerMeal = round2(discountedPerMeal + surchargePerMeal + extraPerMeal);
   const finalMealTotal = round2(finalPerMeal * totalMeals);
 
@@ -259,7 +244,7 @@ function calc(durationId = state.duration) {
   return {
     plan, dur, days, off, slot, lines, totalMeals, custom, proteinIds,
     baseTotal, discountTotal, discountedBaseTotal, discountedPerMeal,
-    chickenOn, chickenDays, chickenTotal, paneerEveryDay, paneerTotal, surchargePerMeal,
+    chickenOn, chickenDays, chickenTotal, paneerEveryDay, paneerTotal, eggsEveryDay, eggsTotal, surchargePerMeal,
     extraDef, extraPerMeal, extraTotal: round2(extraPerMeal * totalMeals),
     finalPerMeal, finalMealTotal, selectedAddons, addonsDaily, addonsTotal,
     total, savings, perDay,
@@ -280,7 +265,6 @@ function renderSegmentCards() {
     return `
         <article class="seg-card">
           <h3>${plan.name}</h3>
-          <p class="seg-desc">${plan.desc}</p>
           <div class="seg-price"><strong>From ${money(plan.from)}</strong></div>
           <p class="seg-price-note">Breakfast · 28-day plan</p>
           <ul class="seg-list">${features}</ul>
@@ -300,7 +284,6 @@ function renderSegmentOptions() {
           <span class="opt-body">
             <span class="opt-name">${plan.name}</span>
             <span class="opt-price">From ${money(plan.from)} <small>/ meal</small></span>
-            <span class="opt-sub">${plan.desc}</span>
           </span>
         </label>`;
   }).join("");
@@ -364,7 +347,14 @@ function hiddenNote() {
   const parts = [];
   if (hiddenC.length) parts.push(hiddenC.join(", "));
   if (hiddenP.length) parts.push(hiddenP.join(", "));
-  return parts.length ? `Hidden for your preference or allergies: ${parts.join(" · ")}.` : "";
+  return parts.length ? `Hidden for your preference or health conditions: ${parts.join(" · ")}.` : "";
+}
+
+function proteinNote(id) {
+  if (id === "chicken") return "+25 per meal";
+  if (state.proteinMode === "single" && id === "eggs") return "+35 per meal";
+  if (state.proteinMode === "single" && id === "paneer") return "+30 per meal";
+  return PROTEINS[id].note;
 }
 
 function renderCustomise() {
@@ -391,19 +381,15 @@ function renderCustomise() {
   if (bOnly) {
     html += `<div class="rotating-note">Breakfast plans use our breakfast menu. Carb and protein selection applies to lunch and dinner.</div>`;
     if (note) html += `<p class="flag-note">${note}</p>`;
-    html += `<p class="hint">Vegetables, fibre and healthy fats are thoughtfully selected by our kitchen to complement your meals.</p>`;
   } else if (custom) {
     html += `<p class="field-label">Carb base</p>${modeRow("carbMode", state.carbMode)}
       <div class="addon-list ing-list">${CARB_ORDER.filter(carbAvailable).map((id) => ingOption("carb", id, CARBS[id].name, CARBS[id].note, state.carbs.has(id), state.carbMode === "mix")).join("")}</div>`;
     html += `<p class="field-label">Protein source</p>${modeRow("proteinMode", state.proteinMode)}
-      <div class="addon-list ing-list">${PROTEIN_ORDER.filter(proteinAvailable).map((id) => ingOption("protein", id, PROTEINS[id].name, PROTEINS[id].note, state.proteins.has(id), state.proteinMode === "mix")).join("")}</div>`;
-    html += `<p class="hint">Paneer is included when it rotates in your menu. If you pick paneer as your only protein every day, add 30 per meal. Chicken adds 25 per meal on the days it is served. In Mix and rotate, days split equally across your selected proteins. Premium and Organic Select ingredient costs are confirmed separately.</p>`;
+      <div class="addon-list ing-list">${PROTEIN_ORDER.filter(proteinAvailable).map((id) => ingOption("protein", id, PROTEINS[id].name, proteinNote(id), state.proteins.has(id), state.proteinMode === "mix")).join("")}</div>`;
     if (note) html += `<p class="flag-note">${note}</p>`;
-    html += `<p class="hint">Vegetables, fibre and healthy fats are thoughtfully selected by our kitchen to complement your meals.</p>`;
   } else {
     if (note) html += `<p class="flag-note">${note}</p>`;
     html += `<p class="hint">Our kitchen picks your carbs and protein each week. Switch to Customised menu to choose them yourself.</p>`;
-    html += `<p class="hint">Vegetables, fibre and healthy fats are thoughtfully selected by our kitchen to complement your meals.</p>`;
   }
   host.innerHTML = html;
 }
@@ -427,12 +413,8 @@ function renderExtraProtein() {
 function renderHealth() {
   const cHost = document.getElementById("conditionOptions");
   cHost.innerHTML = CONDITIONS.map((c) => ingOption("condition", c.id, c.name, "", state.conditions.has(c.id), true)).join("");
-  const aHost = document.getElementById("allergyOptions");
-  aHost.innerHTML = ALLERGENS.map((a) => ingOption("allergy", a.id, a.name, "", state.allergies.has(a.id), true)).join("");
   document.getElementById("conditionsPanel").hidden = !state.conditionsOn;
-  document.getElementById("allergiesPanel").hidden = !state.allergiesOn;
   document.getElementById("conditionOtherWrap").hidden = !(state.conditionsOn && state.conditions.has("other"));
-  document.getElementById("allergyOtherWrap").hidden = !(state.allergiesOn && state.allergies.has("other"));
 }
 
 function renderAddonOptions() {
@@ -444,7 +426,7 @@ function renderAddonOptions() {
         <input type="checkbox" name="addon" value="${a.id}" ${state.addons.has(a.id) && !off ? "checked" : ""} ${off ? "disabled" : ""} />
         <span class="addon-body">
           <span class="check" aria-hidden="true">${CHECK_SVG}</span>
-          <span class="addon-text"><strong>${a.name}</strong><small>${off ? "Not available for your preference or allergy" : a.desc}</small></span>
+          <span class="addon-text"><strong>${a.name}</strong><small>${off ? "Not available for your preference" : a.desc}</small></span>
           <span class="addon-price">${off ? "—" : `+${money(a.price)}/day`}</span>
         </span>
       </label>`;
@@ -484,20 +466,6 @@ function conditionNames() {
   return names;
 }
 
-function allergyNames() {
-  const names = [];
-  for (const id of state.allergies) {
-    if (id === "other") {
-      const txt = state.allergyOther.trim();
-      if (txt) names.push(txt);
-    } else {
-      const a = ALLERGENS.find((x) => x.id === id);
-      if (a) names.push(a.name);
-    }
-  }
-  return names;
-}
-
 function summaryRows(c) {
   const rows = [];
   rows.push(["Meal time", c.slot.short]);
@@ -520,6 +488,7 @@ function summaryRows(c) {
     rows.push(["Chicken surcharge", money(c.chickenTotal / c.totalMeals), sub]);
   }
   if (c.paneerTotal > 0) rows.push(["Paneer surcharge", money(c.paneerTotal / c.totalMeals), "Paneer every day"]);
+  if (c.eggsTotal > 0) rows.push(["Eggs surcharge", money(c.eggsTotal / c.totalMeals), "Eggs every day"]);
   if (c.extraPerMeal > 0) rows.push([`Extra protein · ${c.extraDef.name}`, money(c.extraPerMeal)]);
   rows.push([`Final price per meal${multi ? " (average)" : ""}`, money(c.finalPerMeal)]);
   if (c.selectedAddons.length) {
@@ -534,9 +503,6 @@ function summaryRows(c) {
 
   if (state.conditionsOn && state.conditions.size) {
     rows.push(["Health conditions", conditionNames().join(", "), "A dietitian checks your plan before we confirm it.", "warn"]);
-  }
-  if (state.allergiesOn && state.allergies.size) {
-    rows.push(["Allergies", allergyNames().join(", "), "We flag these ingredients in your menu."]);
   }
   if (state.avoid.trim()) rows.push(["Ingredients to avoid", state.avoid.trim()]);
   return rows;
@@ -613,9 +579,6 @@ function planText() {
   if (state.conditionsOn && state.conditions.size) {
     lines.push(`• Health conditions: ${conditionNames().join(", ")}`);
   }
-  if (state.allergiesOn && state.allergies.size) {
-    lines.push(`• Allergies: ${allergyNames().join(", ")}`);
-  }
   if (state.avoid.trim()) lines.push(`• Ingredients to avoid: ${state.avoid.trim()}`);
   if (c.selectedAddons.length) {
     lines.push(`• Daily extras: ${c.selectedAddons.map((a) => `${a.name} (${money(a.price)}/day)`).join(", ")}`);
@@ -683,7 +646,6 @@ function callText() {
     `• Dietary preference: ${DIET_LABELS[state.pref]}`,
   ];
   if (state.conditionsOn && state.conditions.size) lines.push(`• Health conditions: ${conditionNames().join(", ")}`);
-  if (state.allergiesOn && state.allergies.size) lines.push(`• Allergies: ${allergyNames().join(", ")}`);
   lines.push(`• Estimated subscription total: ${money(c.total)}`);
   lines.push("Please share a time that suits me.");
   return lines.join("\n");
@@ -797,16 +759,9 @@ function handleChange(t) {
     case "conditionsOn":
       state.conditionsOn = t.value === "yes";
       break;
-    case "allergiesOn":
-      state.allergiesOn = t.value === "yes";
-      break;
     case "condition":
       if (t.checked) state.conditions.add(t.value);
       else state.conditions.delete(t.value);
-      break;
-    case "allergy":
-      if (t.checked) state.allergies.add(t.value);
-      else state.allergies.delete(t.value);
       break;
     case "addon":
       if (t.checked) state.addons.add(t.value);
@@ -830,7 +785,6 @@ function bindEvents() {
     const t = e.target;
     if (t.id === "avoidInput") state.avoid = t.value;
     else if (t.id === "conditionOther") state.conditionOther = t.value;
-    else if (t.id === "allergyOther") state.allergyOther = t.value;
     else return;
     renderSummary();
   });
