@@ -218,6 +218,17 @@ p { margin: 0; }
 .pill:hover > span { border-color: #b9ccbf; }
 .pill input:checked + span { border-color: var(--green); background: #f3f9f5; box-shadow: 0 0 0 3px rgba(28, 107, 70, .1); }
 
+/* Health conditions Yes/No toggle */
+.cond-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 14px 0 8px; }
+#build .cond-row .field-label { margin: 0; text-transform: uppercase; letter-spacing: .03em; }
+.toggle { display: inline-flex; align-items: center; flex: none; padding: 4px; border: 1.5px solid var(--line); border-radius: 999px; background: #fff; }
+.toggle-opt { position: relative; cursor: pointer; }
+.toggle-opt input { position: absolute; opacity: 0; pointer-events: none; }
+.toggle-opt span { display: block; padding: 7px 20px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--green-dark); transition: background .15s ease, color .15s ease; }
+.toggle-opt:hover span { background: var(--green-soft); }
+.toggle-opt input:checked + span { background: var(--green); color: #fff; }
+.toggle-opt input:focus-visible + span { outline: 3px solid #7db898; outline-offset: 2px; }
+
 .addon-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
 /* Extras dropdown */

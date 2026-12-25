@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body>
   <header class="site-header" id="top">
@@ -293,10 +293,12 @@
 
             <fieldset class="group">
               <legend><span class="step">7</span>Health conditions and food preferences</legend>
-              <p class="field-label">Any health conditions?</p>
-              <div class="pill-row">
-                <label class="pill"><input type="radio" name="conditionsOn" value="no" checked /><span><strong>No</strong></span></label>
-                <label class="pill"><input type="radio" name="conditionsOn" value="yes" /><span><strong>Yes</strong></span></label>
+              <div class="cond-row">
+                <p class="field-label">Any health conditions?</p>
+                <div class="toggle" role="radiogroup" aria-label="Any health conditions?">
+                  <label class="toggle-opt"><input type="radio" name="conditionsOn" value="no" checked /><span>No</span></label>
+                  <label class="toggle-opt"><input type="radio" name="conditionsOn" value="yes" /><span>Yes</span></label>
+                </div>
               </div>
               <div id="conditionsPanel" hidden>
                 <div class="addon-list ing-list" id="conditionOptions"></div>
@@ -468,6 +470,6 @@
     </div>
   </dialog>
 
-  <script src="app.js?v=15"></script>
+  <script src="app.js?v=16"></script>
 </body>
 </html>
