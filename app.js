@@ -65,7 +65,7 @@ const PROTEINS = {
   paneer: { name: "Paneer", note: "Included in rotating menu", tags: ["dairy"], diets: DIET_KEYS, cost: 0 },
   soya: { name: "Soya chunks", note: "Included", tags: ["soy"], diets: DIET_KEYS, cost: 0 },
   eggs: { name: "Eggs", note: "Included", tags: ["egg"], diets: ["egg", "nonveg"], cost: 0 },
-  chicken: { name: "Chicken breast", note: "+25 per meal", tags: [], diets: ["nonveg"], cost: 25 },
+  chicken: { name: "Chicken breast", note: "Included", tags: [], diets: ["nonveg"], cost: 25 },
   lentils: { name: "Lentils", note: "Included", tags: [], diets: DIET_KEYS, cost: 0 },
   rajma: { name: "Rajma", note: "Included", tags: [], diets: DIET_KEYS, cost: 0 },
   chickpeas: { name: "Chickpeas", note: "Included", tags: [], diets: DIET_KEYS, cost: 0 },
@@ -351,9 +351,10 @@ function hiddenNote() {
 }
 
 function proteinNote(id) {
-  if (id === "chicken") return "+25 per meal";
-  if (state.proteinMode === "single" && id === "eggs") return "+35 per meal";
-  if (state.proteinMode === "single" && id === "paneer") return "+30 per meal";
+  const standard = state.segment === "standard";
+  if (id === "chicken") return standard ? "+25 per meal" : PROTEINS[id].note;
+  if (standard && state.proteinMode === "single" && id === "eggs") return "+35 per meal";
+  if (standard && state.proteinMode === "single" && id === "paneer") return "+30 per meal";
   return PROTEINS[id].note;
 }
 
