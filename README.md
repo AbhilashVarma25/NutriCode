@@ -47,10 +47,10 @@ All prices are per meal and in INR. The 15-day plan takes 5% off the base meal p
 | Dinner | Organic Select | 419 |
 
 - Dietary preference (Vegetarian, Eggetarian, Non-veg) sets which proteins you can pick. It does not change the price.
-- Standard protein surcharges per meal (lunch and dinner only): chicken breast +25; eggs as the one protein for all days +35; paneer as the one protein for all days +30. Tofu, paneer and eggs in the rotating menu, soya chunks, lentils, rajma, chickpeas and chef's choice are included.
-- Eggs and paneer add a surcharge only in "One for all days". In Mix and rotate, days split equally across the selected proteins. Chicken is charged only on the days it is served. Example: chicken + paneer over 28 days gives chicken on 14 days, so 25 × 14 = 350.
+- Protein surcharges per meal (lunch and dinner only). Standard: chicken breast +25; eggs as the one protein for all days +35; paneer as the one protein for all days +30. Premium: chicken, eggs for all days and paneer for all days each +50. Tofu, paneer and eggs in the rotating menu, soya chunks, lentils, rajma, chickpeas and chef's choice are included.
+- Eggs and paneer add a surcharge only in "One for all days". In Mix and rotate, days split equally across the selected proteins. Chicken is charged only on the days it is served. Example: chicken + paneer over 28 days gives chicken on 14 days, so 25 × 14 = 350 on Standard (50 × 14 = 700 on Premium).
 - Extra protein (Standard, per meal): 1 egg +12, 2 eggs +24, 3 eggs +35, 10 g chicken protein +35, 20 g +65, 30 g +99. Vegetarian plans show no extra protein add-ons yet.
-- Premium and Organic Select: no ingredient or extra protein surcharges in the builder. Their ingredient costs are confirmed separately. Extra protein the dietitian recommends is part of the confirmed plan price.
+- Organic Select: no ingredient surcharges in the builder. Its ingredient costs are confirmed separately. Extra protein the dietitian recommends is part of the confirmed plan price on Premium and Organic Select.
 - Daily extras are added for every day of the plan and are not discounted. The boiled egg extra is hidden for vegetarian plans.
 - Delivery is free, subject to delivery-zone eligibility.
 - Cards show the 28-day breakfast rate, rounded down to a price that ends in 9: Standard from 89, Premium from 129, Organic Select from 149.

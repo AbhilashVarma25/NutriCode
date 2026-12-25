@@ -15,8 +15,12 @@ const PRICING = {
   },
   // Subscription discount. It applies to the base meal price only.
   discounts: { trial: 0, d15: 0.05, d28: 0.1 },
-  // Ingredient surcharges per meal. Standard plan only.
-  surcharges: { chicken: 25, paneerEveryDay: 30, eggsEveryDay: 35 },
+  // Ingredient surcharges per meal, by plan. Breakfast is never charged.
+  surcharges: {
+    standard: { chicken: 25, paneerEveryDay: 30, eggsEveryDay: 35 },
+    premium: { chicken: 50, paneerEveryDay: 50, eggsEveryDay: 50 },
+    organic: { chicken: 0, paneerEveryDay: 0, eggsEveryDay: 0 },
+  },
 };
 
 const PLANS = {
@@ -206,17 +210,18 @@ function calc(durationId = state.duration) {
   const proteinIds = PROTEIN_ORDER.filter((id) => state.proteins.has(id));
   const nonBreakfastSlots = slot.ids.filter((id) => id !== "breakfast").length;
   const standard = state.segment === "standard";
+  const sc = PRICING.surcharges[state.segment] || { chicken: 0, paneerEveryDay: 0, eggsEveryDay: 0 };
   const single = state.proteinMode === "single";
-  const chickenOn = standard && custom && proteinIds.includes("chicken");
+  const chickenOn = custom && sc.chicken > 0 && proteinIds.includes("chicken");
   // Eggs and paneer add a surcharge only when picked as the one protein for all days.
-  const paneerEveryDay = standard && custom && single && proteinIds.length === 1 && proteinIds[0] === "paneer";
-  const eggsEveryDay = standard && custom && single && proteinIds.length === 1 && proteinIds[0] === "eggs";
+  const paneerEveryDay = custom && single && sc.paneerEveryDay > 0 && proteinIds.length === 1 && proteinIds[0] === "paneer";
+  const eggsEveryDay = custom && single && sc.eggsEveryDay > 0 && proteinIds.length === 1 && proteinIds[0] === "eggs";
   const proteinCount = Math.max(1, proteinIds.length);
   // In Mix and rotate, days split equally across the selected proteins.
   const chickenDays = chickenOn ? (proteinCount > 1 ? Math.max(1, Math.round(days / proteinCount)) : days) : 0;
-  const chickenTotal = chickenOn ? PRICING.surcharges.chicken * chickenDays * nonBreakfastSlots : 0;
-  const paneerTotal = paneerEveryDay ? PRICING.surcharges.paneerEveryDay * days * nonBreakfastSlots : 0;
-  const eggsTotal = eggsEveryDay ? PRICING.surcharges.eggsEveryDay * days * nonBreakfastSlots : 0;
+  const chickenTotal = chickenOn ? sc.chicken * chickenDays * nonBreakfastSlots : 0;
+  const paneerTotal = paneerEveryDay ? sc.paneerEveryDay * days * nonBreakfastSlots : 0;
+  const eggsTotal = eggsEveryDay ? sc.eggsEveryDay * days * nonBreakfastSlots : 0;
 
   const extraDef = EXTRA_PROTEINS.find((e) => e.id === state.extraProtein) || EXTRA_PROTEINS[0];
   const extraPerMeal = standard ? extraDef.price || 0 : 0;
@@ -351,11 +356,12 @@ function hiddenNote() {
 }
 
 function proteinNote(id) {
-  const standard = state.segment === "standard";
-  if (id === "chicken") return standard ? "+25 per meal" : PROTEINS[id].note;
-  if (standard && state.proteinMode === "single" && id === "eggs") return "+35 per meal";
-  if (standard && state.proteinMode === "single" && id === "paneer") return "+30 per meal";
-  return PROTEINS[id].note;
+  const sc = PRICING.surcharges[state.segment] || {};
+  let price = 0;
+  if (id === "chicken") price = sc.chicken || 0;
+  else if (id === "eggs" && state.proteinMode === "single") price = sc.eggsEveryDay || 0;
+  else if (id === "paneer" && state.proteinMode === "single") price = sc.paneerEveryDay || 0;
+  return price ? `+${price} per meal` : PROTEINS[id].note;
 }
 
 function renderCustomise() {
