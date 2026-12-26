@@ -17,7 +17,7 @@ const PRICING = {
   discounts: { trial: 0, d15: 0.05, d28: 0.1 },
   // Ingredient surcharges per meal, by plan. Breakfast is never charged.
   surcharges: {
-    standard: { chicken: 25, paneerEveryDay: 30, eggsEveryDay: 35 },
+    standard: { chicken: 30, paneerEveryDay: 30, eggsEveryDay: 30 },
     premium: { chicken: 50, paneerEveryDay: 50, eggsEveryDay: 50 },
     organic: { chicken: 0, paneerEveryDay: 0, eggsEveryDay: 0 },
   },
