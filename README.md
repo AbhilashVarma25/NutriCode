@@ -99,3 +99,13 @@ When the number is empty, the dialogs hide the "Send on WhatsApp" button and sho
 ## Limitations
 
 GitHub Pages is static hosting. It is fine for this demo. Do not use it for real orders, payments or health records. Move to commercial hosting before launch. Real personalisation, accounts, reports, dashboards and dynamic ingredient pricing need a backend (for example PostgreSQL + Python, or Next.js) and are planned for later phases.
+
+## Mobile-first site refresh
+
+- `index.html` is the homepage: sticky header, short hero, Our Story preview, three plan cards, expandable Compare all features, compact What you get band, swipeable meal cards on mobile, How it works, Build my plan CTA, FAQ (top four questions, rest under "More questions"), footer with collapsible columns on mobile.
+- `build.html` is the dedicated plan builder. It uses the same pricing engine in `app.js` and splits it into four stages: 1 Select plan, 2 Customise, 3 Preferences, 4 Review. The stage tabs go back only; Continue moves forward. On screens up to 1020 px a sticky bottom bar shows the total and the Continue or Request button.
+- Old `#build` links point to `build.html`. `Build my plan?segment=premium` preselects a plan. `?consult=1` opens the free consultation dialog.
+- Nav labels: Our Science, Our Story (page `about.html`), Plans, FAQ, and a Build my plan button. "Free consultation" is a secondary button.
+- `site.js` holds the mobile menu, mobile footer accordions and event tracking. Set `ANALYTICS.gaId` in `site.js` to a GA4 ID to turn on Google Analytics. Events: `builder_open`, `builder_start`, `builder_stage`, `builder_abandon`, `plan_request`, `consult_open`, `consult_request`, `story_click`. Events also go to `window.dataLayer`.
+- Health conditions in the builder need a consent tick before the customer can continue from Preferences to Review.
+- The illustrative nutrition profile moved from the homepage to `science.html`.

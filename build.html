@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Build my plan — NutriCode</title>
+  <meta name="description" content="Build your NutriCode meal plan in four steps. Choose your plan, customise your meals, tell us your preferences and see your price." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=4" />
+</head>
+<body class="build-page">
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="NutriCode home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14Z"/><path d="M5 19c3-5 7-8 11-9.5"/></svg>
+        </span>
+        <span class="brand-name">Nutri<em>Code</em></span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="science.html">Our Science</a>
+        <a href="about.html">Our Story</a>
+        <a href="index.html#plans">Plans</a>
+        <a href="index.html#faq">FAQ</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-ghost btn-sm header-call" type="button" id="headerCall">Free consultation</button>
+        <a class="btn btn-primary btn-sm header-cta" href="build.html" aria-current="page">Build my plan</a>
+        <button class="nav-toggle" type="button" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile menu" hidden>
+      <a href="science.html">Our Science</a>
+      <a href="about.html">Our Story</a>
+      <a href="index.html#plans">Plans</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="build.html?consult=1">Free consultation</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="section builder-section" id="build">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow"><span class="dot"></span>Plan builder</p>
+          <h2>Build my plan.</h2>
+          <p>Four short steps. The price updates as you choose. Your final plan and delivery eligibility will be confirmed before payment.</p>
+        </div>
+
+        <ol class="stage-tabs" id="stageTabs" aria-label="Plan builder steps">
+          <li><button class="stage-tab is-active" type="button" data-stage="1" aria-current="step"><span class="step">1</span>Select plan</button></li>
+          <li><button class="stage-tab" type="button" data-stage="2"><span class="step">2</span>Customise</button></li>
+          <li><button class="stage-tab" type="button" data-stage="3"><span class="step">3</span>Preferences</button></li>
+          <li><button class="stage-tab" type="button" data-stage="4"><span class="step">4</span>Review</button></li>
+        </ol>
+
+        <div class="builder-grid">
+          <div class="controls">
+            <!-- Stage 1: Select plan -->
+            <div class="stage" data-stage="1">
+              <fieldset class="group">
+                <legend>Choose your plan</legend>
+                <div class="opt-grid opt-grid-3" id="segmentOptions"></div>
+              </fieldset>
+
+              <fieldset class="group">
+                <legend>Meal timings</legend>
+                <div class="pill-row pill-row-3" id="slotOptions"></div>
+                <p class="hint">Choose one or more meal times. Each meal you add updates the price.</p>
+              </fieldset>
+
+              <fieldset class="group">
+                <legend>Dietary preference</legend>
+                <div class="pill-row pill-row-3" id="prefOptions">
+                  <label class="pill">
+                    <input type="radio" name="pref" value="veg" checked />
+                    <span><strong>Vegetarian</strong></span>
+                  </label>
+                  <label class="pill">
+                    <input type="radio" name="pref" value="egg" />
+                    <span><strong>Eggetarian</strong></span>
+                  </label>
+                  <label class="pill">
+                    <input type="radio" name="pref" value="nonveg" />
+                    <span><strong>Non-veg</strong></span>
+                  </label>
+                </div>
+                <p class="hint">Your preference sets the ingredients you can choose. It does not change the price by itself. The price depends on the ingredients you pick.</p>
+              </fieldset>
+
+              <fieldset class="group">
+                <legend>Subscription duration</legend>
+                <div class="opt-grid opt-grid-3" id="durationOptions"></div>
+              </fieldset>
+            </div>
+
+            <!-- Stage 2: Customise -->
+            <div class="stage" data-stage="2" hidden>
+              <details class="group step-drop" id="stepCustomise" open>
+                <summary>
+                  <span>Customise your meals</span>
+                  <em id="customiseSummary">Chef's choice</em>
+                  <svg class="extras-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </summary>
+                <div class="step-body" id="customiseBody"></div>
+              </details>
+
+              <details class="extras-drop" id="extrasDrop">
+                <summary>
+                  <span class="extras-drop-title">
+                    <strong>Add daily extras</strong>
+                    <small>Optional · juice, smoothie, fruit bowl, salad and more with your meal</small>
+                  </span>
+                  <svg class="extras-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </summary>
+                <div class="addon-list" id="addonOptions"></div>
+                <p class="hint">Extras are added to every day of your plan. On the 2-day trial, they apply for 2 days only.</p>
+              </details>
+
+              <fieldset class="group">
+                <legend>Extra protein (optional)</legend>
+                <p class="field-lead">Want a little extra protein?</p>
+                <div id="extraProteinBody"></div>
+              </fieldset>
+            </div>
+
+            <!-- Stage 3: Preferences -->
+            <div class="stage" data-stage="3" hidden>
+              <fieldset class="group">
+                <legend>Health conditions and food preferences</legend>
+                <div class="cond-row">
+                  <p class="field-label">Any health conditions?</p>
+                  <div class="toggle" role="radiogroup" aria-label="Any health conditions?">
+                    <label class="toggle-opt"><input type="radio" name="conditionsOn" value="no" checked /><span>No</span></label>
+                    <label class="toggle-opt"><input type="radio" name="conditionsOn" value="yes" /><span>Yes</span></label>
+                  </div>
+                </div>
+                <div id="conditionsPanel" hidden>
+                  <div class="addon-list ing-list" id="conditionOptions"></div>
+                  <div class="field" id="conditionOtherWrap" hidden><input type="text" id="conditionOther" placeholder="Tell us the condition" /></div>
+                </div>
+                <div id="consentWrap" hidden>
+                  <label class="consent">
+                    <input type="checkbox" id="healthConsent" name="healthConsent" />
+                    <span>I agree that NutriCode's dietitian may use this health information to check my plan. It goes only in the plan message I choose to send, with my consent.</span>
+                  </label>
+                  <p class="flag-note" id="consentHint" hidden>Please tick the consent box to continue.</p>
+                </div>
+
+                <p class="field-label">Any ingredients you prefer to avoid?</p>
+                <div class="field"><textarea id="avoidInput" rows="2" placeholder="e.g. Mushroom, onion, garlic, brinjal"></textarea></div>
+                <p class="hint">We do not store this on the website. Health conditions go to our dietitian, who checks your plan before we confirm it.</p>
+              </fieldset>
+            </div>
+
+            <!-- Stage 4: Review -->
+            <div class="stage" data-stage="4" hidden>
+              <fieldset class="group">
+                <legend>Review your plan</legend>
+                <div class="review-box">
+                  <p>Total subscription price: <strong id="reviewTotal"></strong></p>
+                  <button class="btn btn-primary" type="button" id="reviewBtn">Request my plan</button>
+                </div>
+                <p class="hint">No payment now. We confirm delivery eligibility, your address and your start date first. Menu and final pricing are confirmed before payment.</p>
+              </fieldset>
+            </div>
+
+            <div class="stage-nav">
+              <button class="btn btn-ghost" type="button" id="stageBack" hidden>Back</button>
+              <button class="btn btn-primary" type="button" id="stageNext">Continue</button>
+            </div>
+          </div>
+
+          <aside class="summary" id="summary" aria-live="polite"></aside>
+        </div>
+
+        <div class="call-row">
+          <p>Not sure which plan suits you?</p>
+          <button class="btn btn-call" type="button" id="callBtn">Book a free 15-min nutritionist call</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="sticky-bar" id="stickyBar">
+    <div class="sticky-info">
+      <span class="sticky-label">Total</span>
+      <strong id="stickyTotal"></strong>
+      <small id="stickyMeta"></small>
+    </div>
+    <button class="btn btn-primary" type="button" id="stickyBtn">Continue</button>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <a class="brand brand-light" href="index.html" aria-label="NutriCode home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14Z"/><path d="M5 19c3-5 7-8 11-9.5"/></svg>
+          </span>
+          <span class="brand-name">Nutri<em>Code</em></span>
+        </a>
+        <p>Personalised nutrition and lifestyle. Decode Your Food.</p>
+      </div>
+      <details class="footer-col" data-acc open>
+        <summary>Explore</summary>
+        <div class="footer-links">
+          <a href="science.html">Our Science</a>
+          <a href="about.html">Our Story</a>
+        </div>
+      </details>
+      <details class="footer-col" data-acc open>
+        <summary>Plans</summary>
+        <div class="footer-links">
+          <a href="index.html#plans">Standard, Premium, Organic Select</a>
+          <a href="build.html">Build my plan</a>
+          <a href="index.html#faq">FAQ</a>
+        </div>
+      </details>
+      <details class="footer-col" data-acc open>
+        <summary>Legal</summary>
+        <div class="footer-links">
+          <a href="privacy.html">Privacy notice</a>
+          <a href="terms.html">Terms</a>
+        </div>
+      </details>
+    </div>
+    <div class="wrap footer-base">
+      <span>© 2026 NutriCode. All rights reserved.</span>
+      <span>All prices in INR, inclusive of applicable taxes</span>
+    </div>
+  </footer>
+
+  <!-- Booking dialog -->
+  <dialog class="booking" id="bookingDialog" aria-labelledby="bookingTitle">
+    <div class="booking-inner">
+      <button class="booking-close" id="bookingClose" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <p class="eyebrow"><span class="dot"></span>Review your plan</p>
+      <h3 id="bookingTitle">Your NutriCode plan</h3>
+      <div id="bookingSummary" class="booking-summary"></div>
+      <p class="booking-note">No payment now. We confirm your address, allergies and start date first, then send a secure Razorpay link.</p>
+      <div class="booking-actions">
+        <a class="btn btn-primary" id="bookingSend" href="#" target="_blank" rel="noopener">Send plan on WhatsApp</a>
+        <button class="btn btn-ghost" id="bookingCopy" type="button">Copy plan summary</button>
+      </div>
+      <p class="booking-hint" id="bookingHint" hidden></p>
+    </div>
+  </dialog>
+
+  <!-- Consultation dialog -->
+  <dialog class="booking" id="callDialog" aria-labelledby="callTitle">
+    <div class="booking-inner">
+      <button class="booking-close" id="callClose" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <p class="eyebrow"><span class="dot"></span>Free dietitian consultation</p>
+      <h3 id="callTitle">Book a free 15-min call</h3>
+      <p class="booking-note">We attach your current plan, meals, duration and estimated price to the message. A dietitian will call you and help you pick the right plan. No payment now.</p>
+      <div class="booking-actions">
+        <a class="btn btn-primary" id="callSend" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+        <button class="btn btn-ghost" id="callCopy" type="button">Copy message</button>
+      </div>
+      <p class="booking-hint" id="callHint" hidden></p>
+    </div>
+  </dialog>
+
+  <script src="site.js?v=1"></script>
+  <script src="app.js?v=19"></script>
+</body>
+</html>

@@ -27,17 +27,20 @@ const PLANS = {
   standard: {
     name: "Standard",
     from: 89,
-    features: ["Weekly rotating menu", "Carb and protein selection", "Measured portions", "Ingredient preferences", "Allergy assessment"],
+    blurb: "Balanced nutrition for everyday life.",
+    diff: ["Weekly rotating menu", "Measured portions", "Ingredient preferences"],
   },
   premium: {
     name: "Premium",
     from: 129,
-    features: ["Weekly rotating menu", "Carb and protein selection", "Measured portions", "Ingredient preferences", "Allergy assessment", "Personalised macro targets", "Personalised portions", "Personalised micronutrient planning", "Dietitian consultation", "Optional diagnostics coordination", "Ongoing nutrition guidance"],
+    blurb: "Nutrition designed around your individual needs.",
+    diff: ["Everything in Standard", "Personalised nutrition targets", "Dietitian guidance"],
   },
   organic: {
     name: "Organic Select",
     from: 149,
-    features: ["Weekly rotating menu", "Carb and protein selection", "Measured portions", "Ingredient preferences", "Allergy assessment", "Personalised macro targets", "Personalised portions", "Personalised micronutrient planning", "Dietitian consultation", "Optional diagnostics coordination", "Ongoing nutrition guidance", "Selected certified organic ingredients"],
+    blurb: "Personalised nutrition with thoughtfully sourced ingredients.",
+    diff: ["Everything in Premium", "Selected certified organic ingredients", "Ingredient traceability"],
   },
 };
 
@@ -125,11 +128,14 @@ const state = {
   proteins: new Set(["paneer"]),
   extraProtein: "none",
   conditionsOn: false,
+  healthConsent: false,
   conditions: new Set(),
   conditionOther: "",
   avoid: "",
   addons: new Set(),
 };
+
+let requested = false;
 
 /* ---------- Formatting ---------- */
 const inrInt = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 });
@@ -259,23 +265,6 @@ function calc(durationId = state.duration) {
 function ctaInfo() {
   if (state.segment === "standard") return { label: "Request my plan", action: "book" };
   return { label: "Book my free consultation", action: "call" };
-}
-
-/* ---------- Plan cards ---------- */
-function renderSegmentCards() {
-  const host = document.getElementById("segmentCards");
-  host.innerHTML = PLAN_ORDER.map((id) => {
-    const plan = PLANS[id];
-    const features = plan.features.map((f) => `<li>${f}</li>`).join("");
-    return `
-        <article class="seg-card">
-          <h3>${plan.name}</h3>
-          <div class="seg-price"><strong>From ${money(plan.from)}</strong></div>
-          <p class="seg-price-note">Breakfast · 28-day plan</p>
-          <ul class="seg-list">${features}</ul>
-          <button class="btn btn-primary" type="button" data-choose-segment="${id}">Choose ${plan.name}</button>
-        </article>`;
-  }).join("");
 }
 
 /* ---------- Builder controls ---------- */
@@ -422,6 +411,12 @@ function renderHealth() {
   cHost.innerHTML = CONDITIONS.map((c) => ingOption("condition", c.id, c.name, "", state.conditions.has(c.id), true)).join("");
   document.getElementById("conditionsPanel").hidden = !state.conditionsOn;
   document.getElementById("conditionOtherWrap").hidden = !(state.conditionsOn && state.conditions.has("other"));
+  const consentWrap = document.getElementById("consentWrap");
+  if (consentWrap) consentWrap.hidden = !state.conditionsOn;
+  const consentBox = document.getElementById("healthConsent");
+  if (consentBox) consentBox.checked = state.healthConsent;
+  const consentHint = document.getElementById("consentHint");
+  if (consentHint && state.healthConsent) consentHint.hidden = true;
 }
 
 function renderAddonOptions() {
@@ -585,6 +580,7 @@ function planText() {
   if (state.segment === "standard") lines.push(`• Extra protein: ${c.extraDef.name}`);
   if (state.conditionsOn && state.conditions.size) {
     lines.push(`• Health conditions: ${conditionNames().join(", ")}`);
+    if (state.healthConsent) lines.push(`• Health data consent: given for this plan request`);
   }
   if (state.avoid.trim()) lines.push(`• Ingredients to avoid: ${state.avoid.trim()}`);
   if (c.selectedAddons.length) {
@@ -599,6 +595,8 @@ function openBooking() {
   const c = calc();
   const dialog = document.getElementById("bookingDialog");
   const text = planText();
+  requested = true;
+  track("plan_request", { plan: state.segment, duration: state.duration, total: c.total });
 
   document.getElementById("bookingTitle").textContent = `${c.plan.name} · ${c.dur.label}`;
   document.getElementById("bookingSummary").innerHTML = `
@@ -664,6 +662,8 @@ function openCall() {
   const copy = document.getElementById("callCopy");
   const hint = document.getElementById("callHint");
   const text = callText();
+  requested = true;
+  track("consult_request", { plan: state.segment, duration: state.duration });
   hint.hidden = true;
   hint.classList.remove("ok");
 
@@ -693,6 +693,65 @@ function closeCall() {
   document.getElementById("callDialog").close();
 }
 
+/* ---------- Stages ---------- */
+const STAGE_COUNT = 4;
+let stage = 1;
+
+function track(name, params) {
+  if (typeof window.ncTrack === "function") window.ncTrack(name, params || {});
+}
+
+function canLeaveStage() {
+  if (stage !== 3) return true;
+  if (state.conditionsOn && !state.healthConsent) {
+    const hint = document.getElementById("consentHint");
+    if (hint) hint.hidden = false;
+    return false;
+  }
+  return true;
+}
+
+function updateSticky() {
+  const total = document.getElementById("stickyTotal");
+  if (!total) return;
+  const c = calc();
+  const meta = document.getElementById("stickyMeta");
+  const btn = document.getElementById("stickyBtn");
+  total.textContent = money(c.total);
+  if (meta) meta.textContent = `${c.plan.name} · ${c.dur.label}`;
+  if (btn) btn.textContent = stage === STAGE_COUNT ? ctaInfo().label : "Continue";
+}
+
+function setStage(n, opts) {
+  stage = Math.min(STAGE_COUNT, Math.max(1, n));
+  document.querySelectorAll(".stage").forEach((el) => {
+    el.hidden = Number(el.dataset.stage) !== stage;
+  });
+  document.querySelectorAll("#stageTabs [data-stage]").forEach((b) => {
+    const s = Number(b.dataset.stage);
+    b.classList.toggle("is-active", s === stage);
+    b.classList.toggle("is-done", s < stage);
+    b.disabled = s > stage;
+    b.setAttribute("aria-current", s === stage ? "step" : "false");
+  });
+  const back = document.getElementById("stageBack");
+  const next = document.getElementById("stageNext");
+  if (back) back.hidden = stage === 1;
+  if (next) next.hidden = stage === STAGE_COUNT;
+  updateSticky();
+  if (!opts || !opts.silent) {
+    track("builder_stage", { stage, plan: state.segment });
+    const host = document.getElementById("stageTabs");
+    if (host && host.scrollIntoView) host.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
+function goNext() {
+  if (stage >= STAGE_COUNT) return;
+  if (!canLeaveStage()) return;
+  setStage(stage + 1);
+}
+
 /* ---------- Events ---------- */
 function refresh() {
   sanitizeSelections();
@@ -705,6 +764,7 @@ function refresh() {
   renderAddonOptions();
   renderReview();
   renderSummary();
+  updateSticky();
 }
 
 function handleChange(t) {
@@ -766,6 +826,9 @@ function handleChange(t) {
     case "conditionsOn":
       state.conditionsOn = t.value === "yes";
       break;
+    case "healthConsent":
+      state.healthConsent = t.checked;
+      break;
     case "condition":
       if (t.checked) state.conditions.add(t.value);
       else state.conditions.delete(t.value);
@@ -794,20 +857,33 @@ function bindEvents() {
     else if (t.id === "conditionOther") state.conditionOther = t.value;
     else return;
     renderSummary();
-  });
-
-  document.getElementById("segmentCards").addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-choose-segment]");
-    if (!btn) return;
-    state.segment = btn.dataset.chooseSegment;
-    refresh();
-    document.getElementById("build").scrollIntoView({ behavior: "smooth" });
+    updateSticky();
   });
 
   const startPlan = (action) => {
     if (action === "call") openCall();
     else openBooking();
   };
+
+  const tabs = document.getElementById("stageTabs");
+  if (tabs) {
+    tabs.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-stage]");
+      if (!btn || btn.disabled) return;
+      const target = Number(btn.dataset.stage);
+      if (target <= stage) setStage(target);
+      else if (canLeaveStage()) setStage(target);
+    });
+  }
+  const backBtn = document.getElementById("stageBack");
+  const nextBtn = document.getElementById("stageNext");
+  if (backBtn) backBtn.addEventListener("click", () => setStage(stage - 1));
+  if (nextBtn) nextBtn.addEventListener("click", goNext);
+  const stickyBtn = document.getElementById("stickyBtn");
+  if (stickyBtn) stickyBtn.addEventListener("click", () => {
+    if (stage < STAGE_COUNT) goNext();
+    else startPlan(ctaInfo().action);
+  });
 
   document.getElementById("summary").addEventListener("click", (e) => {
     const btn = e.target.closest("#startPlanBtn");
@@ -836,6 +912,18 @@ function bindEvents() {
   });
 }
 
-renderSegmentCards();
+/* ---------- Start ---------- */
+const params = new URLSearchParams(window.location.search);
+const segmentParam = params.get("segment");
+if (segmentParam && PLANS[segmentParam]) state.segment = segmentParam;
+
 refresh();
 bindEvents();
+if (document.getElementById("stageTabs")) {
+  setStage(1, { silent: true });
+  track("builder_start", { plan: state.segment });
+  window.addEventListener("pagehide", () => {
+    if (!requested) track("builder_abandon", { stage, plan: state.segment });
+  });
+}
+if (params.get("consult") === "1") openCall();
