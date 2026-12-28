@@ -392,8 +392,11 @@ function renderCustomise() {
 
 function renderExtraProtein() {
   const host = document.getElementById("extraProteinBody");
-  if (state.segment !== "standard") {
-    host.innerHTML = `<p class="hint">For ${PLANS[state.segment].name}, any extra protein your dietitian recommends is part of your personalised plan. We include it in your confirmed price, not as an add-on.</p>`;
+  const group = document.getElementById("extraProteinGroup");
+  const show = state.segment === "standard";
+  if (group) group.hidden = !show;
+  if (!show) {
+    host.innerHTML = "";
     return;
   }
   const list = EXTRA_PROTEINS.filter((e) => extraAvailable(e.id));
