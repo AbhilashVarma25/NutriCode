@@ -278,19 +278,27 @@ p { margin: 0; }
   content: ""; position: absolute; width: 220px; height: 220px; right: -90px; top: -110px; border-radius: 50%;
   background: radial-gradient(circle, rgba(163, 214, 178, .22), transparent 70%);
 }
-.summary-head { position: relative; margin-bottom: 18px; }
+.summary-head { position: relative; margin-bottom: 14px; }
 .summary-kicker { font-size: 12px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: #a8cfb4; }
-.summary-title { font-family: var(--font-display); font-size: 24px; line-height: 1.15; margin: 6px 0 5px; color: #fff; }
+.summary-title { font-family: var(--font-display); font-size: 23px; line-height: 1.15; margin: 6px 0 5px; color: #fff; }
 .summary-sub { font-size: 13.5px; color: #b9d3c1; }
-.summary-lines { list-style: none; margin: 0 0 18px; padding: 16px 0 0; border-top: 1px solid rgba(255, 255, 255, .14); display: grid; gap: 10px; font-size: 14px; }
-.summary-lines li { display: flex; justify-content: space-between; gap: 16px; }
-.summary-lines .lbl { color: #b9d3c1; }
-.summary-lines .val { font-weight: 500; text-align: right; }
-.summary-lines .val small { display: block; font-weight: 400; font-size: 12px; color: #9dbfa9; }
+.summary-breakdown { position: relative; border-top: 1px solid rgba(255, 255, 255, .14); padding-top: 12px; margin-bottom: 12px; }
+.summary-breakdown > summary { display: none; list-style: none; cursor: pointer; font-size: 12.5px; font-weight: 600; color: #b8e6a0; }
+.summary-breakdown > summary::-webkit-details-marker { display: none; }
+.summary-breakdown > summary::after { content: "+"; float: right; }
+.summary-breakdown[open] > summary::after { content: "−"; }
+.summary-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 13.5px; }
+.summary-breakdown[open] > .summary-lines { padding-bottom: 2px; }
+.summary-breakdown > summary + .summary-lines { margin-top: 10px; }
+.summary-lines li { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
+.summary-lines .lbl { color: #b9d3c1; flex: none; }
+.summary-lines .val { font-weight: 500; text-align: right; min-width: 0; overflow-wrap: anywhere; }
+.summary-lines .val small { display: block; font-weight: 400; font-size: 11.5px; color: #9dbfa9; margin-top: 1px; }
+.summary-lines .val s { color: #9dbfa9; font-weight: 400; margin-right: 4px; }
 .summary-lines .val.save { color: #b8e6a0; font-weight: 600; }
-.summary-total { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .14); margin-bottom: 6px; }
-.summary-total .lbl { font-size: 14px; color: #b9d3c1; }
-.summary-total .amt { font-family: var(--font-display); font-size: 32px; line-height: 1; color: #fff; }
+.summary-total { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, .14); margin-bottom: 14px; }
+.summary-total .lbl { font-size: 12px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: #a8cfb4; }
+.summary-total .amt { font-family: var(--font-display); font-size: 34px; line-height: 1; color: #fff; }
 .summary-per { font-size: 12.5px; color: #a8cfb4; margin-bottom: 20px; }
 .summary .btn { width: 100%; background: #fff; color: var(--green-dark); box-shadow: none; }
 .summary .btn:hover { background: #eef6ef; }
@@ -780,12 +788,22 @@ p { margin: 0; }
 .sticky-info strong { font-family: var(--font-display); font-size: 22px; color: var(--green-dark); }
 .sticky-info small { font-size: 11.5px; color: var(--muted); }
 .sticky-bar .btn { padding: 13px 20px; }
+.stage-tabs { scroll-margin-top: 84px; }
 
 @media (max-width: 1020px) {
   .builder-grid { grid-template-columns: 1fr; }
   .sticky-bar { display: flex; }
-  body.build-page { padding-bottom: 84px; }
+  body.build-page { padding-bottom: 96px; }
+  .summary { position: static; padding: 20px 18px 18px; border-radius: 20px; }
+  .summary-breakdown > summary { display: block; }
+  .summary-total .amt { font-size: 30px; }
   .values-list { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 400px) {
+  .sticky-bar { gap: 8px; padding-left: 12px; padding-right: 12px; }
+  .sticky-bar .btn { padding: 11px 12px; font-size: 12.5px; }
+  .sticky-info strong { font-size: 20px; }
 }
 
 @media (max-width: 880px) {

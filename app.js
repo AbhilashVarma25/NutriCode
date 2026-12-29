@@ -136,6 +136,7 @@ const state = {
 };
 
 let requested = false;
+let breakdownOpen = false;
 
 /* ---------- Formatting ---------- */
 const inrInt = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 });
@@ -242,8 +243,10 @@ function calc(durationId = state.duration) {
   const discountedBaseTotal = round2(baseTotal - discountTotal);
   const discountedPerMeal = totalMeals ? discountedBaseTotal / totalMeals : 0;
   const surchargePerMeal = totalMeals ? (chickenTotal + paneerTotal + eggsTotal) / totalMeals : 0;
-  const finalPerMeal = round2(discountedPerMeal + surchargePerMeal + extraPerMeal);
-  const finalMealTotal = round2(finalPerMeal * totalMeals);
+  const extraTotal = round2(extraPerMeal * totalMeals);
+  const surchargeTotal = round2(chickenTotal + paneerTotal + eggsTotal);
+  const finalMealTotal = round2(discountedBaseTotal + surchargeTotal + extraTotal);
+  const finalPerMeal = totalMeals ? round2(finalMealTotal / totalMeals) : 0;
 
   const selectedAddons = ADDONS.filter((a) => state.addons.has(a.id) && !addonBlocked(a));
   const addonsDaily = selectedAddons.reduce((sum, a) => sum + a.price, 0);
@@ -256,14 +259,16 @@ function calc(durationId = state.duration) {
     plan, dur, days, off, slot, lines, totalMeals, custom, proteinIds,
     baseTotal, discountTotal, discountedBaseTotal, discountedPerMeal,
     chickenOn, chickenDays, chickenTotal, paneerEveryDay, paneerTotal, eggsEveryDay, eggsTotal, surchargePerMeal,
-    extraDef, extraPerMeal, extraTotal: round2(extraPerMeal * totalMeals),
-    finalPerMeal, finalMealTotal, selectedAddons, addonsDaily, addonsTotal,
+    extraDef, extraPerMeal, extraTotal,
+    surchargeTotal, finalPerMeal, finalMealTotal, selectedAddons, addonsDaily, addonsTotal,
     total, savings, perDay,
   };
 }
 
 function ctaInfo() {
-  if (state.segment === "standard") return { label: "Request my plan", action: "book" };
+  const trial = state.duration === "trial";
+  if (state.segment === "standard") return { label: trial ? "Request my trial" : "Request my plan", action: "book" };
+  if (trial) return { label: "Request my trial", action: "book" };
   return { label: "Book my free consultation", action: "call" };
 }
 
@@ -462,45 +467,81 @@ function conditionNames() {
   return names;
 }
 
+function carbSummary() {
+  if (state.carbMode === "mix") return `${choiceRow("mix", state.carbs, CARBS)[1]} (mix)`;
+  const def = CARBS[first(state.carbs)];
+  return def ? def.name : "";
+}
+
+function proteinSummary() {
+  if (state.proteinMode === "mix") return `${choiceRow("mix", state.proteins, PROTEINS)[1]} (mix)`;
+  const def = PROTEINS[first(state.proteins)];
+  return def ? def.name : "";
+}
+
 function summaryRows(c) {
   const rows = [];
-  rows.push(["Meal time", c.slot.short]);
-  rows.push(["Dietary preference", DIET_LABELS[state.pref]]);
-  const bOnly = breakfastOnly();
-  rows.push(["Menu", bOnly ? "Breakfast menu" : c.custom ? "Customised" : "Chef's choice"]);
-  if (c.custom) {
-    const carb = choiceRow(state.carbMode, state.carbs, CARBS);
-    const protein = choiceRow(state.proteinMode, state.proteins, PROTEINS);
-    rows.push(["Carb base", carb[0], carb[1]]);
-    rows.push(["Protein source", protein[0], protein[1]]);
-  }
-
+  const pct = Math.round(c.off * 100);
   const multi = c.lines.length > 1;
-  c.lines.forEach((l) => rows.push([`Base meal price${multi ? ` · ${l.name}` : ""}`, money(l.base)]));
-  rows.push(["Subscription discount", c.off ? `${Math.round(c.off * 100)}%` : "—"]);
-  c.lines.forEach((l) => rows.push([`Discounted base price${multi ? ` · ${l.name}` : ""}`, money(l.discounted)]));
-  if (c.chickenTotal > 0) {
-    const sub = c.chickenDays < c.days ? `Chicken on ${c.chickenDays} of ${c.days} days` : "";
-    rows.push(["Chicken surcharge", money(c.chickenTotal / c.totalMeals), sub]);
-  }
-  if (c.paneerTotal > 0) rows.push(["Paneer surcharge", money(c.paneerTotal / c.totalMeals), "Paneer every day"]);
-  if (c.eggsTotal > 0) rows.push(["Eggs surcharge", money(c.eggsTotal / c.totalMeals), "Eggs every day"]);
-  if (c.extraPerMeal > 0) rows.push([`Extra protein · ${c.extraDef.name}`, money(c.extraPerMeal)]);
-  rows.push([`Final price per meal${multi ? " (average)" : ""}`, money(c.finalPerMeal)]);
-  if (c.selectedAddons.length) {
-    rows.push([
-      "Daily extras",
-      money(c.addonsTotal),
-      `${c.selectedAddons.map((a) => a.name).join(", ")} · ${money(c.addonsDaily)} per day`,
-    ]);
-  }
-  rows.push(["Total meals", String(c.totalMeals)]);
-  if (c.savings > 0) rows.push(["Total subscription savings", money(c.savings), "", "save"]);
+  const bOnly = breakfastOnly();
 
-  if (state.conditionsOn && state.conditions.size) {
-    rows.push(["Health conditions", conditionNames().join(", "), "A dietitian checks your plan before we confirm it.", "warn"]);
+  if (c.custom) {
+    rows.push({ label: "Carb & protein", value: `${carbSummary()} · ${proteinSummary()}` });
   }
-  if (state.avoid.trim()) rows.push(["Ingredients to avoid", state.avoid.trim()]);
+
+  const baseAvg = round2(c.totalMeals ? c.baseTotal / c.totalMeals : 0);
+  const discAvg = round2(c.totalMeals ? c.discountedBaseTotal / c.totalMeals : 0);
+  rows.push({
+    label: c.off ? `Base meal (${pct}% off)` : "Base meal",
+    value: money(discAvg),
+    html: c.off ? `<s>${money(baseAvg)}</s> ${money(discAvg)}` : money(discAvg),
+    sub: multi ? "Average for your meal times" : "",
+    dialogSub: c.off && !multi ? `${money(baseAvg)} before discount` : "",
+  });
+
+  if (c.surchargeTotal > 0) {
+    const parts = [];
+    if (c.chickenTotal > 0) parts.push(c.chickenDays < c.days ? `Chicken on ${c.chickenDays} of ${c.days} days` : "Chicken");
+    if (c.paneerTotal > 0) parts.push("Paneer every day");
+    if (c.eggsTotal > 0) parts.push("Eggs every day");
+    rows.push({
+      label: "Protein surcharge / meal",
+      value: `+${money(round2(c.surchargePerMeal))}`,
+      sub: `${parts.join(" · ")} · Subject to confirmation`,
+    });
+  }
+
+  if (c.extraPerMeal > 0) {
+    rows.push({
+      label: "Additional protein",
+      value: `+${money(c.extraPerMeal)}`,
+      sub: `${c.extraDef.name} per meal`,
+    });
+  }
+
+  rows.push({ label: multi ? "Average price per meal" : "Price per meal", value: money(c.finalPerMeal) });
+  rows.push({ label: "Total meals", value: String(c.totalMeals) });
+
+  const dietary = state.conditionsOn ? conditionNames() : [];
+  const avoid = state.avoid.trim();
+  if (avoid) dietary.push(avoid);
+  if (dietary.length) {
+    rows.push({
+      label: "Dietary requirements",
+      value: dietary.join(" · "),
+      sub: "A dietitian checks your plan before we confirm it.",
+    });
+  }
+
+  if (c.selectedAddons.length) {
+    rows.push({
+      label: "Daily extras",
+      value: money(c.addonsTotal),
+      sub: `${c.selectedAddons.map((a) => a.name).join(", ")} · ${money(c.addonsDaily)} per day`,
+    });
+  }
+
+  if (c.savings > 0) rows.push({ label: `Savings (${pct}% off)`, value: money(c.savings), cls: "save" });
   return rows;
 }
 
@@ -513,32 +554,42 @@ function renderSummary() {
   const host = document.getElementById("summary");
   const cta = ctaInfo();
   const rows = summaryRows(c);
-  const perLine = [`${c.totalMeals} meals`, `${money(c.perDay)}/day`, c.savings ? `Save ${money(c.savings)}` : ""].filter(Boolean).join(" · ");
+  const menu = breakfastOnly() ? "Breakfast menu" : c.custom ? "Customised" : "Chef's choice";
+  const isMobile = typeof window.matchMedia === "function" && window.matchMedia("(max-width: 1020px)").matches;
+  const openAttr = !isMobile || breakdownOpen ? " open" : "";
+  const foot = state.segment === "standard"
+    ? "Final pricing confirmed before payment."
+    : "Dietitian review and final pricing before payment.";
 
   host.innerHTML = `
     <div class="summary-head">
       <span class="summary-kicker">Your plan</span>
       <h3 class="summary-title">${c.plan.name} · ${c.dur.label}</h3>
-      <p class="summary-sub">${c.slot.short} · ${DIET_LABELS[state.pref]}</p>
+      <p class="summary-sub">${esc(c.slot.short)} · ${DIET_LABELS[state.pref]} · ${menu}</p>
     </div>
-    <ul class="summary-lines">
-      ${rows
-        .map(
-          ([label, value, sub, cls]) => `
+    <details class="summary-breakdown"${openAttr}>
+      <summary>View price breakdown</summary>
+      <ul class="summary-lines">
+        ${rows
+          .map(
+            (r) => `
         <li>
-          <span class="lbl">${esc(label)}</span>
-          <span class="val ${cls || ""}">${esc(value)}${sub ? `<small>${esc(sub)}</small>` : ""}</span>
+          <span class="lbl">${esc(r.label)}</span>
+          <span class="val ${r.cls || ""}">${r.html || esc(r.value)}${r.sub ? `<small>${esc(r.sub)}</small>` : ""}</span>
         </li>`
-        )
-        .join("")}
-    </ul>
+          )
+          .join("")}
+      </ul>
+    </details>
     <div class="summary-total">
-      <span class="lbl">Total subscription price</span>
+      <span class="lbl">Estimated total · INR</span>
       <span class="amt">${money(c.total)}</span>
     </div>
-    <p class="summary-per">${perLine}</p>
     <button class="btn btn-primary" type="button" id="startPlanBtn" data-action="${cta.action}">${cta.label}</button>
-    <p class="summary-foot">INR · Before any other applicable charges. Menu and final pricing confirmed before payment.</p>`;
+    <p class="summary-foot">${foot}</p>`;
+
+  const det = host.querySelector(".summary-breakdown");
+  if (det) det.addEventListener("toggle", () => { breakdownOpen = det.open; });
 }
 
 /* ---------- Messages ---------- */
@@ -596,11 +647,11 @@ function openBooking() {
   document.getElementById("bookingSummary").innerHTML = `
     ${summaryRows(c)
       .map(
-        ([label, value, sub]) =>
-          `<div class="row"><span>${esc(label)}</span><span>${esc(value)}${sub ? ` <small>(${esc(sub)})</small>` : ""}</span></div>`
+        (r) =>
+          `<div class="row"><span>${esc(r.label)}</span><span>${esc(r.value)}${r.dialogSub || r.sub ? ` <small>(${esc(r.dialogSub || r.sub)})</small>` : ""}</span></div>`
       )
       .join("")}
-    <div class="row total"><span>Total</span><span>${money(c.total)}</span></div>`;
+    <div class="row total"><span>Estimated total · INR</span><span>${money(c.total)}</span></div>`;
 
   const send = document.getElementById("bookingSend");
   const copy = document.getElementById("bookingCopy");
