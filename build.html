@@ -96,6 +96,32 @@
                 <legend>Subscription duration</legend>
                 <div class="opt-grid opt-grid-3" id="durationOptions"></div>
               </fieldset>
+
+              <fieldset class="group">
+                <legend>Health conditions and food preferences</legend>
+                <div class="cond-row">
+                  <p class="field-label">Any health conditions?</p>
+                  <div class="toggle" role="radiogroup" aria-label="Any health conditions?">
+                    <label class="toggle-opt"><input type="radio" name="conditionsOn" value="no" checked /><span>No</span></label>
+                    <label class="toggle-opt"><input type="radio" name="conditionsOn" value="yes" /><span>Yes</span></label>
+                  </div>
+                </div>
+                <div id="conditionsPanel" hidden>
+                  <div class="addon-list ing-list" id="conditionOptions"></div>
+                  <div class="field" id="conditionOtherWrap" hidden><input type="text" id="conditionOther" placeholder="Tell us the condition" /></div>
+                </div>
+                <div id="consentWrap" hidden>
+                  <label class="consent">
+                    <input type="checkbox" id="healthConsent" name="healthConsent" />
+                    <span>I agree that NutriCode's dietitian may use this health information to check my plan. It goes only in the plan message I choose to send, with my consent.</span>
+                  </label>
+                  <p class="flag-note" id="consentHint" hidden>Please tick the consent box first.</p>
+                </div>
+
+                <p class="field-label">Any ingredients you prefer to avoid?</p>
+                <div class="field"><textarea id="avoidInput" rows="2" placeholder="e.g. Mushroom, onion, garlic, brinjal"></textarea></div>
+                <p class="hint">We do not store this on the website. Health conditions go to our dietitian, who checks your plan before we confirm it.</p>
+              </fieldset>
             </div>
 
             <!-- Stage 2: Customise -->
@@ -125,34 +151,6 @@
                 <legend>Extra protein (optional)</legend>
                 <p class="field-lead">Want a little extra protein?</p>
                 <div id="extraProteinBody"></div>
-              </fieldset>
-            </div>
-
-            <!-- Stage 2 (continued): Preferences -->
-              <fieldset class="group">
-                <legend>Health conditions and food preferences</legend>
-                <div class="cond-row">
-                  <p class="field-label">Any health conditions?</p>
-                  <div class="toggle" role="radiogroup" aria-label="Any health conditions?">
-                    <label class="toggle-opt"><input type="radio" name="conditionsOn" value="no" checked /><span>No</span></label>
-                    <label class="toggle-opt"><input type="radio" name="conditionsOn" value="yes" /><span>Yes</span></label>
-                  </div>
-                </div>
-                <div id="conditionsPanel" hidden>
-                  <div class="addon-list ing-list" id="conditionOptions"></div>
-                  <div class="field" id="conditionOtherWrap" hidden><input type="text" id="conditionOther" placeholder="Tell us the condition" /></div>
-                </div>
-                <div id="consentWrap" hidden>
-                  <label class="consent">
-                    <input type="checkbox" id="healthConsent" name="healthConsent" />
-                    <span>I agree that NutriCode's dietitian may use this health information to check my plan. It goes only in the plan message I choose to send, with my consent.</span>
-                  </label>
-                  <p class="flag-note" id="consentHint" hidden>Please tick the consent box first.</p>
-                </div>
-
-                <p class="field-label">Any ingredients you prefer to avoid?</p>
-                <div class="field"><textarea id="avoidInput" rows="2" placeholder="e.g. Mushroom, onion, garlic, brinjal"></textarea></div>
-                <p class="hint">We do not store this on the website. Health conditions go to our dietitian, who checks your plan before we confirm it.</p>
               </fieldset>
             </div>
 

@@ -58,7 +58,7 @@ All prices are per meal and in INR. The 15-day plan takes 5% off the base meal p
 
 Example: Standard 28-day lunch with chicken every day: 199 × 28 = 5,572. 10% off is 557.20. Discounted base per meal is 179.10. Chicken adds 30, so the final price per meal is 209.10. Total = 209.10 × 28 = 5,854.80. Total subscription savings = 557.20.
 
-Builder sequence: 1 plan, 2 meal time, 3 dietary preference, 4 duration, 5 customise your meals (menu preference, carb base, protein source), daily extras, 6 extra protein, 7 health conditions and food preferences, 8 review your plan. Chef's choice hides the carb and protein lists. Breakfast-only plans use the breakfast menu. Health conditions are not stored on the site; they go with the plan message to the dietitian.
+Builder sequence: 1 Select plan (plan, meal timings, dietary preference, duration, health conditions and ingredients to avoid), 2 Customise (menu preference, carb base, protein source, daily extras, extra protein). There is no separate Review step. Chef's choice hides the carb and protein lists. Breakfast-only plans use the breakfast menu. Health conditions are not stored on the site; they go with the plan message to the dietitian.
 
 ## Setup
 
@@ -103,7 +103,7 @@ GitHub Pages is static hosting. It is fine for this demo. Do not use it for real
 ## Mobile-first site refresh
 
 - `index.html` is the homepage: sticky header, short hero, Our Story preview, three plan cards, expandable Compare all features, compact What you get band, swipeable meal cards on mobile, How it works, Build my plan CTA, FAQ (top four questions, rest under "More questions"), footer with collapsible columns on mobile.
-- `build.html` is the dedicated plan builder. It uses the same pricing engine in `app.js` and splits it into two stages: 1 Select plan, 2 Customise (meals, extras, extra protein and preferences). There is no separate Review step. The Request my plan button sits in the summary panel and the sticky bar. On screens up to 1020 px a sticky bottom bar shows the total and the Continue or Request button.
+- `build.html` is the dedicated plan builder. It uses the same pricing engine in `app.js` and splits it into two stages: 1 Select plan (plan, meal timings, dietary preference, duration, health conditions and ingredients to avoid), 2 Customise (meals, extras and extra protein). There is no separate Review step. The Request my plan button sits in the summary panel and the sticky bar. On screens up to 1020 px a sticky bottom bar shows the total and the Continue or Request button.
 - Old `#build` links point to `build.html`. `Build my plan?segment=premium` preselects a plan. `?consult=1` opens the free consultation dialog.
 - Nav labels: Our Science, Our Story (page `about.html`), Plans, FAQ, and a Build my plan button. "Free consultation" is a secondary button.
 - `site.js` holds the mobile menu, mobile footer accordions and event tracking. Set `ANALYTICS.gaId` in `site.js` to a GA4 ID to turn on Google Analytics. Events: `builder_open`, `builder_start`, `builder_stage`, `builder_abandon`, `plan_request`, `consult_open`, `consult_request`, `story_click`. Events also go to `window.dataLayer`.
