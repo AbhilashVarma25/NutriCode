@@ -438,15 +438,6 @@ function renderAddonOptions() {
   }).join("");
 }
 
-function renderReview() {
-  const c = calc();
-  const cta = ctaInfo();
-  const btn = document.getElementById("reviewBtn");
-  const total = document.getElementById("reviewTotal");
-  if (btn) btn.textContent = cta.label;
-  if (total) total.textContent = money(c.total);
-}
-
 /* ---------- Summary ---------- */
 function choiceRow(mode, set, defs) {
   if (mode === "single") {
@@ -697,7 +688,7 @@ function closeCall() {
 }
 
 /* ---------- Stages ---------- */
-const STAGE_COUNT = 4;
+const STAGE_COUNT = 2;
 let stage = 1;
 
 function track(name, params) {
@@ -705,7 +696,6 @@ function track(name, params) {
 }
 
 function canLeaveStage() {
-  if (stage !== 3) return true;
   if (state.conditionsOn && !state.healthConsent) {
     const hint = document.getElementById("consentHint");
     if (hint) hint.hidden = false;
@@ -765,7 +755,6 @@ function refresh() {
   renderExtraProtein();
   renderHealth();
   renderAddonOptions();
-  renderReview();
   renderSummary();
   updateSticky();
 }
@@ -864,9 +853,11 @@ function bindEvents() {
   });
 
   const startPlan = (action) => {
-    if (action === "call") openCall();
-    else openBooking();
+    if (action === "call") { openCall(); return; }
+    if (!canLeaveStage()) return;
+    openBooking();
   };
+
 
   const tabs = document.getElementById("stageTabs");
   if (tabs) {
@@ -884,18 +875,15 @@ function bindEvents() {
   if (nextBtn) nextBtn.addEventListener("click", goNext);
   const stickyBtn = document.getElementById("stickyBtn");
   if (stickyBtn) stickyBtn.addEventListener("click", () => {
-    if (stage < STAGE_COUNT) goNext();
-    else startPlan(ctaInfo().action);
+    if (stage < STAGE_COUNT) { goNext(); return; }
+    if (!canLeaveStage()) return;
+    startPlan(ctaInfo().action);
   });
 
   document.getElementById("summary").addEventListener("click", (e) => {
     const btn = e.target.closest("#startPlanBtn");
     if (!btn) return;
     startPlan(btn.dataset.action);
-  });
-
-  document.getElementById("reviewBtn").addEventListener("click", () => {
-    startPlan(ctaInfo().action);
   });
 
   document.getElementById("bookingClose").addEventListener("click", closeBooking);

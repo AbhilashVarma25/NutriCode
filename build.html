@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Build my plan — NutriCode</title>
-  <meta name="description" content="Build your NutriCode meal plan in four steps. Choose your plan, customise your meals, tell us your preferences and see your price." />
+  <meta name="description" content="Build your NutriCode meal plan in two steps. Choose your plan, then customise your meals and tell us your preferences." />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body class="build-page">
   <header class="site-header" id="top">
@@ -50,14 +50,12 @@
         <div class="section-head">
           <p class="eyebrow"><span class="dot"></span>Plan builder</p>
           <h2>Build my plan.</h2>
-          <p>Four short steps. The price updates as you choose. Your final plan and delivery eligibility will be confirmed before payment.</p>
+          <p>Two short steps. The price updates as you choose. Your final plan and delivery eligibility will be confirmed before payment.</p>
         </div>
 
         <ol class="stage-tabs" id="stageTabs" aria-label="Plan builder steps">
           <li><button class="stage-tab is-active" type="button" data-stage="1" aria-current="step"><span class="step">1</span>Select plan</button></li>
           <li><button class="stage-tab" type="button" data-stage="2"><span class="step">2</span>Customise</button></li>
-          <li><button class="stage-tab" type="button" data-stage="3"><span class="step">3</span>Preferences</button></li>
-          <li><button class="stage-tab" type="button" data-stage="4"><span class="step">4</span>Review</button></li>
         </ol>
 
         <div class="builder-grid">
@@ -130,8 +128,7 @@
               </fieldset>
             </div>
 
-            <!-- Stage 3: Preferences -->
-            <div class="stage" data-stage="3" hidden>
+            <!-- Stage 2 (continued): Preferences -->
               <fieldset class="group">
                 <legend>Health conditions and food preferences</legend>
                 <div class="cond-row">
@@ -150,24 +147,12 @@
                     <input type="checkbox" id="healthConsent" name="healthConsent" />
                     <span>I agree that NutriCode's dietitian may use this health information to check my plan. It goes only in the plan message I choose to send, with my consent.</span>
                   </label>
-                  <p class="flag-note" id="consentHint" hidden>Please tick the consent box to continue.</p>
+                  <p class="flag-note" id="consentHint" hidden>Please tick the consent box first.</p>
                 </div>
 
                 <p class="field-label">Any ingredients you prefer to avoid?</p>
                 <div class="field"><textarea id="avoidInput" rows="2" placeholder="e.g. Mushroom, onion, garlic, brinjal"></textarea></div>
                 <p class="hint">We do not store this on the website. Health conditions go to our dietitian, who checks your plan before we confirm it.</p>
-              </fieldset>
-            </div>
-
-            <!-- Stage 4: Review -->
-            <div class="stage" data-stage="4" hidden>
-              <fieldset class="group">
-                <legend>Review your plan</legend>
-                <div class="review-box">
-                  <p>Total subscription price: <strong id="reviewTotal"></strong></p>
-                  <button class="btn btn-primary" type="button" id="reviewBtn">Request my plan</button>
-                </div>
-                <p class="hint">No payment now. We confirm delivery eligibility, your address and your start date first. Menu and final pricing are confirmed before payment.</p>
               </fieldset>
             </div>
 
@@ -273,6 +258,6 @@
   </dialog>
 
   <script src="site.js?v=1"></script>
-  <script src="app.js?v=21"></script>
+  <script src="app.js?v=22"></script>
 </body>
 </html>
