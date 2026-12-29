@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body class="build-page">
   <header class="site-header" id="top">
@@ -50,10 +50,10 @@
         <div class="section-head">
           <p class="eyebrow"><span class="dot"></span>Plan builder</p>
           <h2>Build my plan.</h2>
-          <p>Two short steps. The price updates as you choose. Your final plan and delivery eligibility will be confirmed before payment.</p>
+          <p>Standard: build your meals and see the price as you choose. Premium and Organic Select: book a free dietitian consultation. Your final plan and delivery eligibility will be confirmed before payment.</p>
         </div>
 
-        <ol class="stage-tabs" id="stageTabs" aria-label="Plan builder steps">
+        <ol class="stage-tabs std-only" id="stageTabs" aria-label="Plan builder steps">
           <li><button class="stage-tab is-active" type="button" data-stage="1" aria-current="step"><span class="step">1</span>Select plan</button></li>
           <li><button class="stage-tab" type="button" data-stage="2"><span class="step">2</span>Customise</button></li>
         </ol>
@@ -67,6 +67,7 @@
                 <div class="opt-grid opt-grid-3" id="segmentOptions"></div>
               </fieldset>
 
+              <div class="std-only">
               <fieldset class="group">
                 <legend>Meal timings</legend>
                 <div class="pill-row pill-row-3" id="slotOptions"></div>
@@ -94,38 +95,53 @@
 
               <fieldset class="group">
                 <legend>Subscription duration</legend>
-                <div class="opt-grid opt-grid-3" id="durationOptions"></div>
+                <div class="opt-grid opt-grid-2" id="durationOptions"></div>
               </fieldset>
 
               <fieldset class="group">
-                <legend>Health conditions and food preferences</legend>
-                <div class="cond-row">
-                  <p class="field-label">Any health conditions?</p>
-                  <div class="toggle" role="radiogroup" aria-label="Any health conditions?">
-                    <label class="toggle-opt"><input type="radio" name="conditionsOn" value="no" checked /><span>No</span></label>
-                    <label class="toggle-opt"><input type="radio" name="conditionsOn" value="yes" /><span>Yes</span></label>
+                <legend>Ingredients you prefer to avoid</legend>
+                <div class="field"><textarea id="avoidInput" rows="2" placeholder="e.g. Mushroom, onion, garlic, brinjal"></textarea></div>
+                <p class="hint">We do not store this on the website. It goes only in the plan message you send.</p>
+                <p class="hint">Standard offers meal preferences, not clinical diet plans. For medical dietary needs, book a free dietitian consultation. <button class="text-link link-btn" type="button" id="stdDietitianBtn">Book a free consultation</button></p>
+              </fieldset>
+              </div>
+            </div>
+
+            <!-- Consultation panel: Premium and Organic Select -->
+            <div class="consult-panel" id="consultPanel" hidden>
+              <p class="summary-kicker">Your personalised plan</p>
+              <h3 class="summary-title" id="consultTitle"></h3>
+              <p class="summary-sub" id="consultTagline"></p>
+              <ul class="consult-list" id="consultPoints"></ul>
+              <p class="consult-copy" id="consultCopy"></p>
+              <form class="consult-form" id="consultForm" novalidate>
+                <div class="field">
+                  <label class="field-label" for="consultName">Name</label>
+                  <input type="text" id="consultName" name="consultName" autocomplete="name" placeholder="Your full name" />
+                </div>
+                <div class="field">
+                  <label class="field-label" for="consultMobile">Mobile number</label>
+                  <input type="tel" id="consultMobile" name="consultMobile" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile number" />
+                </div>
+                <div class="field-row">
+                  <div class="field">
+                    <label class="field-label" for="consultDate">Preferred date</label>
+                    <input type="date" id="consultDate" name="consultDate" />
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="consultTime">Preferred time</label>
+                    <input type="time" id="consultTime" name="consultTime" />
                   </div>
                 </div>
-                <div id="conditionsPanel" hidden>
-                  <div class="addon-list ing-list" id="conditionOptions"></div>
-                  <div class="field" id="conditionOtherWrap" hidden><input type="text" id="conditionOther" placeholder="Tell us the condition" /></div>
-                </div>
-                <div id="consentWrap" hidden>
-                  <label class="consent">
-                    <input type="checkbox" id="healthConsent" name="healthConsent" />
-                    <span>I agree that NutriCode's dietitian may use this health information to check my plan. It goes only in the plan message I choose to send, with my consent.</span>
-                  </label>
-                  <p class="flag-note" id="consentHint" hidden>Please tick the consent box first.</p>
-                </div>
-
-                <p class="field-label">Any ingredients you prefer to avoid?</p>
-                <div class="field"><textarea id="avoidInput" rows="2" placeholder="e.g. Mushroom, onion, garlic, brinjal"></textarea></div>
-                <p class="hint">We do not store this on the website. Health conditions go to our dietitian, who checks your plan before we confirm it.</p>
-              </fieldset>
+                <p class="consult-selected">Selected plan: <strong id="consultSegment"></strong></p>
+                <p class="consult-error" id="consultError" hidden></p>
+                <button class="btn btn-primary" type="submit" id="consultSubmit">Book my free consultation</button>
+              </form>
+              <p class="summary-foot">Your plan and pricing are finalised together.</p>
             </div>
 
             <!-- Stage 2: Customise -->
-            <div class="stage" data-stage="2" hidden>
+            <div class="stage std-only" data-stage="2" hidden>
               <details class="group step-drop" id="stepCustomise" open>
                 <summary>
                   <span>Customise your meals</span>
@@ -154,7 +170,7 @@
               </fieldset>
             </div>
 
-            <div class="stage-nav">
+            <div class="stage-nav std-only">
               <button class="btn btn-ghost" type="button" id="stageBack" hidden>Back</button>
               <button class="btn btn-primary" type="button" id="stageNext">Continue</button>
             </div>
@@ -173,7 +189,7 @@
 
   <div class="sticky-bar" id="stickyBar">
     <div class="sticky-info">
-      <span class="sticky-label">Estimated total</span>
+      <span class="sticky-label" id="stickyLabel">Estimated total</span>
       <strong id="stickyTotal"></strong>
       <small id="stickyMeta"></small>
     </div>
@@ -246,7 +262,7 @@
       </button>
       <p class="eyebrow"><span class="dot"></span>Free dietitian consultation</p>
       <h3 id="callTitle">Book a free 15-min call</h3>
-      <p class="booking-note">We attach your current plan, meals, duration and estimated price to the message. A dietitian will call you and help you pick the right plan. No payment now.</p>
+      <p class="booking-note" id="callNote">A dietitian will call you and answer your questions. No payment now.</p>
       <div class="booking-actions">
         <a class="btn btn-primary" id="callSend" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
         <button class="btn btn-ghost" id="callCopy" type="button">Copy message</button>
@@ -256,6 +272,6 @@
   </dialog>
 
   <script src="site.js?v=1"></script>
-  <script src="app.js?v=23"></script>
+  <script src="app.js?v=24"></script>
 </body>
 </html>

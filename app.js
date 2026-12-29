@@ -14,7 +14,7 @@ const PRICING = {
     organic: { breakfast: 169, lunch: 429, dinner: 419 },
   },
   // Subscription discount. It applies to the base meal price only.
-  discounts: { trial: 0, d15: 0.05, d28: 0.1 },
+  discounts: { single: 0, trial: 0, d15: 0.05, d28: 0.1 },
   // Ingredient surcharges per meal, by plan. Breakfast is never charged.
   surcharges: {
     standard: { chicken: 30, paneerEveryDay: 30, eggsEveryDay: 30 },
@@ -46,7 +46,33 @@ const PLANS = {
 
 const PLAN_ORDER = ["standard", "premium", "organic"];
 
+const CONSULT = {
+  premium: {
+    name: "Premium",
+    tagline: "Precision nutrition, designed around you.",
+    points: [
+      "Free dietitian consultation",
+      "Personalised macros and meal portions",
+      "Customised ingredients and rotating menus",
+      "Optional diagnostic assessment",
+    ],
+    copy: "Together with your dietitian, build a nutrition plan that fits your goals, preferences and lifestyle.",
+  },
+  organic: {
+    name: "Organic Select",
+    tagline: "Personalised nutrition. Thoughtfully sourced ingredients.",
+    points: [
+      "Free dietitian consultation",
+      "Selected certified organic ingredients",
+      "Personalised macros and meal portions",
+      "Customised menus and optional diagnostics",
+    ],
+    copy: "Together with your dietitian, design a meal plan around your nutritional needs and ingredient preferences.",
+  },
+};
+
 const DURATIONS = {
+  single: { label: "Single order", days: 1, off: 0, sub: "One day. One order." },
   trial: { label: "2-day trial", days: 2, off: 0, sub: "Try two meals. One trial per customer." },
   d15: { label: "15 days", days: 15, off: 0.05, sub: "Two weeks to build the habit.", tag: "5% off" },
   d28: { label: "28 days", days: 28, off: 0.1, sub: "Four weeks. Best price per meal.", tag: "10% off · Best value" },
@@ -90,21 +116,6 @@ const EXTRA_PROTEINS = [
   { id: "chicken30", name: "Extra 30g chicken protein", price: 99, diets: ["nonveg"], tags: [] },
 ];
 
-const CONDITIONS = [
-  { id: "diabetes", name: "Diabetes / Prediabetes" },
-  { id: "thyroid", name: "Thyroid" },
-  { id: "bp", name: "High BP" },
-  { id: "cholesterol", name: "High cholesterol" },
-  { id: "pcos", name: "PCOS" },
-  { id: "fattyliver", name: "Fatty liver" },
-  { id: "acidity", name: "Acidity / IBS" },
-  { id: "kidney", name: "Kidney conditions" },
-  { id: "lactose", name: "Lactose intolerance" },
-  { id: "gluten", name: "Gluten intolerance" },
-  { id: "pregnancy", name: "Pregnancy / Breastfeeding" },
-  { id: "other", name: "Other" },
-];
-
 const ADDONS = [
   { id: "juice", name: "Cold-pressed juice", desc: "150 ml fresh juice with your meal", price: 99 },
   { id: "fruit", name: "Fresh fruit bowl", desc: "Seasonal cut fruit, 150 g", price: 79 },
@@ -127,10 +138,6 @@ const state = {
   proteinMode: "single",
   proteins: new Set(["paneer"]),
   extraProtein: "none",
-  conditionsOn: false,
-  healthConsent: false,
-  conditions: new Set(),
-  conditionOther: "",
   avoid: "",
   addons: new Set(),
 };
@@ -152,23 +159,16 @@ function money(n) {
 
 /* ---------- Rules ---------- */
 const breakfastOnly = () => state.slots.size === 1 && state.slots.has("breakfast");
+const isConsult = () => state.segment !== "standard";
 
-function isBlocked(tags = []) {
-  const cond = state.conditionsOn ? state.conditions : new Set();
-  if (tags.includes("dairy") && cond.has("lactose")) return true;
-  if (tags.includes("gluten") && cond.has("gluten")) return true;
-  return false;
-}
-
-const carbAvailable = (id) => CARBS[id].exclusive || !isBlocked(CARBS[id].tags);
+const carbAvailable = () => true;
 const proteinAvailable = (id) => {
   const p = PROTEINS[id];
-  if (p.exclusive) return true;
-  return p.diets.includes(state.pref) && !isBlocked(p.tags);
+  return p.exclusive || p.diets.includes(state.pref);
 };
 const extraAvailable = (id) => {
   const e = EXTRA_PROTEINS.find((x) => x.id === id);
-  return !!e && e.diets.includes(state.pref) && !isBlocked(e.tags);
+  return !!e && e.diets.includes(state.pref);
 };
 const addonBlocked = (a) => !!a.tags && a.tags.includes("egg") && state.pref === "veg";
 
@@ -266,10 +266,10 @@ function calc(durationId = state.duration) {
 }
 
 function ctaInfo() {
-  const trial = state.duration === "trial";
-  if (state.segment === "standard") return { label: trial ? "Request my trial" : "Request my plan", action: "book" };
-  if (trial) return { label: "Request my trial", action: "book" };
-  return { label: "Book my free consultation", action: "call" };
+  if (isConsult()) return { label: "Book my free consultation", action: "consult" };
+  if (state.duration === "single") return { label: "Request my order", action: "book" };
+  if (state.duration === "trial") return { label: "Request my trial", action: "book" };
+  return { label: "Request my plan", action: "book" };
 }
 
 /* ---------- Builder controls ---------- */
@@ -277,12 +277,13 @@ function renderSegmentOptions() {
   const host = document.getElementById("segmentOptions");
   host.innerHTML = PLAN_ORDER.map((id) => {
     const plan = PLANS[id];
+    const priceNote = id === "standard" ? "/ meal" : "/ meal · indicative";
     return `
         <label class="opt">
           <input type="radio" name="segment" value="${id}" ${state.segment === id ? "checked" : ""} />
           <span class="opt-body">
             <span class="opt-name">${plan.name}</span>
-            <span class="opt-price">From ${money(plan.from)} <small>/ meal</small></span>
+            <span class="opt-price">From ${money(plan.from)} <small>${priceNote}</small></span>
           </span>
         </label>`;
   }).join("");
@@ -414,19 +415,6 @@ function renderExtraProtein() {
     ${vegNote}`;
 }
 
-function renderHealth() {
-  const cHost = document.getElementById("conditionOptions");
-  cHost.innerHTML = CONDITIONS.map((c) => ingOption("condition", c.id, c.name, "", state.conditions.has(c.id), true)).join("");
-  document.getElementById("conditionsPanel").hidden = !state.conditionsOn;
-  document.getElementById("conditionOtherWrap").hidden = !(state.conditionsOn && state.conditions.has("other"));
-  const consentWrap = document.getElementById("consentWrap");
-  if (consentWrap) consentWrap.hidden = !state.conditionsOn;
-  const consentBox = document.getElementById("healthConsent");
-  if (consentBox) consentBox.checked = state.healthConsent;
-  const consentHint = document.getElementById("consentHint");
-  if (consentHint && state.healthConsent) consentHint.hidden = true;
-}
-
 function renderAddonOptions() {
   const host = document.getElementById("addonOptions");
   host.innerHTML = ADDONS.map((a) => {
@@ -453,20 +441,6 @@ function choiceRow(mode, set, defs) {
   return ["Mix and rotate", names.join(", ")];
 }
 
-function conditionNames() {
-  const names = [];
-  for (const id of state.conditions) {
-    if (id === "other") {
-      const txt = state.conditionOther.trim();
-      if (txt) names.push(txt);
-    } else {
-      const c = CONDITIONS.find((x) => x.id === id);
-      if (c) names.push(c.name);
-    }
-  }
-  return names;
-}
-
 function carbSummary() {
   if (state.carbMode === "mix") return `${choiceRow("mix", state.carbs, CARBS)[1]} (mix)`;
   const def = CARBS[first(state.carbs)];
@@ -483,7 +457,7 @@ function summaryRows(c) {
   const rows = [];
   const pct = Math.round(c.off * 100);
   const multi = c.lines.length > 1;
-  const bOnly = breakfastOnly();
+  const perLabel = multi ? "Average price per meal" : "Price per meal";
 
   if (c.custom) {
     rows.push({ label: "Carb & protein", value: `${carbSummary()} · ${proteinSummary()}` });
@@ -491,45 +465,49 @@ function summaryRows(c) {
 
   const baseAvg = round2(c.totalMeals ? c.baseTotal / c.totalMeals : 0);
   const discAvg = round2(c.totalMeals ? c.discountedBaseTotal / c.totalMeals : 0);
-  rows.push({
-    label: c.off ? `Base meal (${pct}% off)` : "Base meal",
+  const baseRow = {
+    label: perLabel,
     value: money(discAvg),
     html: c.off ? `<s>${money(baseAvg)}</s> ${money(discAvg)}` : money(discAvg),
     sub: multi ? "Average for your meal times" : "",
     dialogSub: c.off && !multi ? `${money(baseAvg)} before discount` : "",
-  });
+  };
+  const extraCharges = c.surchargeTotal > 0 || c.extraPerMeal > 0;
 
-  if (c.surchargeTotal > 0) {
-    const parts = [];
-    if (c.chickenTotal > 0) parts.push(c.chickenDays < c.days ? `Chicken on ${c.chickenDays} of ${c.days} days` : "Chicken");
-    if (c.paneerTotal > 0) parts.push("Paneer every day");
-    if (c.eggsTotal > 0) parts.push("Eggs every day");
-    rows.push({
-      label: "Protein surcharge / meal",
-      value: `+${money(round2(c.surchargePerMeal))}`,
-      sub: `${parts.join(" · ")} · Subject to confirmation`,
-    });
+  if (extraCharges) {
+    rows.push({ ...baseRow, label: c.off ? `Base meal (${pct}% off)` : "Base meal" });
+    if (c.surchargeTotal > 0) {
+      const parts = [];
+      if (c.chickenTotal > 0) parts.push(c.chickenDays < c.days ? `Chicken on ${c.chickenDays} of ${c.days} days` : "Chicken");
+      if (c.paneerTotal > 0) parts.push("Paneer every day");
+      if (c.eggsTotal > 0) parts.push("Eggs every day");
+      rows.push({
+        label: "Protein surcharge / meal",
+        value: `+${money(round2(c.surchargePerMeal))}`,
+        sub: `${parts.join(" · ")} · Subject to confirmation`,
+      });
+    }
+    if (c.extraPerMeal > 0) {
+      rows.push({
+        label: "Additional protein",
+        value: `+${money(c.extraPerMeal)}`,
+        sub: `${c.extraDef.name} per meal`,
+      });
+    }
+    rows.push({ label: perLabel, value: money(c.finalPerMeal) });
+  } else {
+    rows.push(baseRow);
   }
 
-  if (c.extraPerMeal > 0) {
-    rows.push({
-      label: "Additional protein",
-      value: `+${money(c.extraPerMeal)}`,
-      sub: `${c.extraDef.name} per meal`,
-    });
-  }
-
-  rows.push({ label: multi ? "Average price per meal" : "Price per meal", value: money(c.finalPerMeal) });
   rows.push({ label: "Total meals", value: String(c.totalMeals) });
 
-  const dietary = state.conditionsOn ? conditionNames() : [];
-  const avoid = state.avoid.trim();
-  if (avoid) dietary.push(avoid);
-  if (dietary.length) {
+  // A rotating menu is not confirmed. Do not assume that it has no surcharge.
+  if (!c.custom && state.pref === "nonveg" && !breakfastOnly()) {
     rows.push({
-      label: "Dietary requirements",
-      value: dietary.join(" · "),
-      sub: "A dietitian checks your plan before we confirm it.",
+      label: "Protein surcharge",
+      value: "Subject to confirmation",
+      sub: "Chicken may be served in the rotating menu.",
+      cls: "warn",
     });
   }
 
@@ -541,6 +519,9 @@ function summaryRows(c) {
     });
   }
 
+  const avoid = state.avoid.trim();
+  if (avoid) rows.push({ label: "Ingredients to avoid", value: avoid });
+
   if (c.savings > 0) rows.push({ label: `Savings (${pct}% off)`, value: money(c.savings), cls: "save" });
   return rows;
 }
@@ -550,16 +531,16 @@ function esc(s) {
 }
 
 function renderSummary() {
-  const c = calc();
   const host = document.getElementById("summary");
+  if (!host) return;
+  if (isConsult()) { host.innerHTML = ""; return; }
+  const c = calc();
   const cta = ctaInfo();
   const rows = summaryRows(c);
   const menu = breakfastOnly() ? "Breakfast menu" : c.custom ? "Customised" : "Chef's choice";
   const isMobile = typeof window.matchMedia === "function" && window.matchMedia("(max-width: 1020px)").matches;
   const openAttr = !isMobile || breakdownOpen ? " open" : "";
-  const foot = state.segment === "standard"
-    ? "Final pricing confirmed before payment."
-    : "Dietitian review and final pricing before payment.";
+  const foot = "Final pricing confirmed before payment.";
 
   host.innerHTML = `
     <div class="summary-head">
@@ -622,16 +603,13 @@ function planText() {
     lines.push(`• Carb base: ${carbText()}`);
     lines.push(`• Protein source: ${proteinText()}`);
   }
-  if (state.segment === "standard") lines.push(`• Extra protein: ${c.extraDef.name}`);
-  if (state.conditionsOn && state.conditions.size) {
-    lines.push(`• Health conditions: ${conditionNames().join(", ")}`);
-    if (state.healthConsent) lines.push(`• Health data consent: given for this plan request`);
-  }
+  lines.push(`• Extra protein: ${c.extraDef.name}`);
   if (state.avoid.trim()) lines.push(`• Ingredients to avoid: ${state.avoid.trim()}`);
   if (c.selectedAddons.length) {
     lines.push(`• Daily extras: ${c.selectedAddons.map((a) => `${a.name} (${money(a.price)}/day)`).join(", ")}`);
   }
-  lines.push(`• Estimated subscription total: ${money(c.total)} (${c.days} days, free delivery)`);
+  const totalLabel = state.duration === "single" ? "Estimated order total" : "Estimated subscription total";
+  lines.push(`• ${totalLabel}: ${money(c.total)} (${c.days} ${c.days === 1 ? "day" : "days"}, free delivery)`);
   lines.push("Please confirm delivery in my area and a start date.");
   return lines.join("\n");
 }
@@ -685,30 +663,109 @@ function closeBooking() {
   document.getElementById("bookingDialog").close();
 }
 
-/* ---------- Consultation call ---------- */
-function callText() {
-  const c = calc();
-  const lines = [
-    "Hi NutriCode, I want to book a free 15-min dietitian consultation.",
-    `• Plan: ${c.plan.name}`,
-    `• Duration: ${c.dur.label}`,
-    `• Meal time: ${c.slot.short}`,
-    `• Dietary preference: ${DIET_LABELS[state.pref]}`,
-  ];
-  if (state.conditionsOn && state.conditions.size) lines.push(`• Health conditions: ${conditionNames().join(", ")}`);
-  lines.push(`• Estimated subscription total: ${money(c.total)}`);
-  lines.push("Please share a time that suits me.");
-  return lines.join("\n");
+/* ---------- Consultation booking ---------- */
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+function todayISO() {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
 }
 
-function openCall() {
+function dateLabel(iso) {
+  const [y, m, d] = String(iso).split("-").map(Number);
+  if (!y || !m || !d) return iso;
+  return `${d} ${MONTHS[m - 1]} ${y}`;
+}
+
+function timeLabel(hm) {
+  const [h, m] = String(hm).split(":").map(Number);
+  if (Number.isNaN(h) || Number.isNaN(m)) return hm;
+  const ampm = h >= 12 ? "pm" : "am";
+  const hr = h % 12 === 0 ? 12 : h % 12;
+  return `${hr}:${String(m).padStart(2, "0")} ${ampm}`;
+}
+
+function renderConsult() {
+  const info = CONSULT[state.segment];
+  if (!info) return;
+  const set = (id, text) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = text;
+  };
+  set("consultTitle", info.name);
+  set("consultTagline", info.tagline);
+  set("consultCopy", info.copy);
+  set("consultSegment", info.name);
+  const pts = document.getElementById("consultPoints");
+  if (pts) pts.innerHTML = info.points.map((p) => `<li>${esc(p)}</li>`).join("");
+  const date = document.getElementById("consultDate");
+  if (date) date.min = todayISO();
+}
+
+function readConsultForm() {
+  const val = (id) => {
+    const el = document.getElementById(id);
+    return el ? String(el.value || "").trim() : "";
+  };
+  const name = val("consultName");
+  let digits = val("consultMobile").replace(/\D/g, "");
+  if (digits.length === 12 && digits.startsWith("91")) digits = digits.slice(2);
+  else if (digits.length === 11 && digits.startsWith("0")) digits = digits.slice(1);
+  const date = val("consultDate");
+  const time = val("consultTime");
+  if (name.length < 2) return { field: "consultName", error: "Enter your name." };
+  if (!/^[6-9]\d{9}$/.test(digits)) return { field: "consultMobile", error: "Enter a valid 10-digit mobile number." };
+  if (!date) return { field: "consultDate", error: "Choose a preferred date." };
+  if (date < todayISO()) return { field: "consultDate", error: "Choose a date from today onwards." };
+  if (!time) return { field: "consultTime", error: "Choose a preferred time." };
+  const info = CONSULT[state.segment];
+  return { ok: true, details: { plan: info ? info.name : PLANS[state.segment].name, name, mobile: digits, date, time } };
+}
+
+function consultText(d) {
+  return [
+    "Hi NutriCode, I want to book a free dietitian consultation.",
+    `• Plan: ${d.plan}`,
+    `• Name: ${d.name}`,
+    `• Mobile: ${d.mobile}`,
+    `• Preferred date: ${dateLabel(d.date)}`,
+    `• Preferred time: ${timeLabel(d.time)}`,
+    "Please confirm my consultation slot.",
+  ].join("\n");
+}
+
+function callText() {
+  return [
+    "Hi NutriCode, I want to book a free 15-min dietitian consultation.",
+    "Please share a time that suits me.",
+  ].join("\n");
+}
+
+function submitConsult() {
+  const res = readConsultForm();
+  const err = document.getElementById("consultError");
+  if (!res.ok) {
+    if (err) { err.textContent = res.error; err.hidden = false; }
+    const field = document.getElementById(res.field);
+    if (field) {
+      field.focus();
+      if (field.scrollIntoView) field.scrollIntoView({ block: "center" });
+    }
+    return;
+  }
+  if (err) err.hidden = true;
+  openConsultDialog(res.details);
+}
+
+function showCallDialog(text, title, note) {
   const dialog = document.getElementById("callDialog");
   const send = document.getElementById("callSend");
   const copy = document.getElementById("callCopy");
   const hint = document.getElementById("callHint");
-  const text = callText();
-  requested = true;
-  track("consult_request", { plan: state.segment, duration: state.duration });
+  const titleEl = document.getElementById("callTitle");
+  const noteEl = document.getElementById("callNote");
+  if (titleEl) titleEl.textContent = title;
+  if (noteEl) noteEl.textContent = note;
   hint.hidden = true;
   hint.classList.remove("ok");
 
@@ -734,6 +791,18 @@ function openCall() {
   dialog.showModal();
 }
 
+function openCall() {
+  requested = true;
+  track("consult_request", { plan: state.segment });
+  showCallDialog(callText(), "Book a free 15-min call", "A dietitian will call you and answer your questions. No payment now.");
+}
+
+function openConsultDialog(details) {
+  requested = true;
+  track("consult_request", { plan: state.segment });
+  showCallDialog(consultText(details), "Confirm your consultation request", "Send your request on WhatsApp. We will confirm your slot. No payment now.");
+}
+
 function closeCall() {
   document.getElementById("callDialog").close();
 }
@@ -746,21 +815,22 @@ function track(name, params) {
   if (typeof window.ncTrack === "function") window.ncTrack(name, params || {});
 }
 
-function canLeaveStage() {
-  if (state.conditionsOn && !state.healthConsent) {
-    const hint = document.getElementById("consentHint");
-    if (hint) hint.hidden = false;
-    return false;
-  }
-  return true;
-}
-
 function updateSticky() {
   const total = document.getElementById("stickyTotal");
   if (!total) return;
-  const c = calc();
   const meta = document.getElementById("stickyMeta");
   const btn = document.getElementById("stickyBtn");
+  const label = document.getElementById("stickyLabel");
+  if (isConsult()) {
+    const info = CONSULT[state.segment];
+    if (label) label.textContent = "Personalised plan";
+    total.textContent = info ? info.name : "";
+    if (meta) meta.textContent = "Free dietitian consultation";
+    if (btn) btn.textContent = "Book free consultation";
+    return;
+  }
+  const c = calc();
+  if (label) label.textContent = "Estimated total";
   total.textContent = money(c.total);
   if (meta) meta.textContent = `${c.plan.name} · ${c.dur.label}`;
   if (btn) btn.textContent = stage === STAGE_COUNT ? ctaInfo().label : "Continue";
@@ -792,19 +862,28 @@ function setStage(n, opts) {
 
 function goNext() {
   if (stage >= STAGE_COUNT) return;
-  if (!canLeaveStage()) return;
   setStage(stage + 1);
 }
 
 /* ---------- Events ---------- */
 function refresh() {
   sanitizeSelections();
+  const consult = isConsult();
+  const build = document.getElementById("build");
+  if (build) build.classList.toggle("is-consult", consult);
+  const panel = document.getElementById("consultPanel");
+  if (panel) panel.hidden = !consult;
   renderSegmentOptions();
+  if (consult) {
+    renderConsult();
+    renderSummary();
+    updateSticky();
+    return;
+  }
   renderSlotOptions();
   renderDurationOptions();
   renderCustomise();
   renderExtraProtein();
-  renderHealth();
   renderAddonOptions();
   renderSummary();
   updateSticky();
@@ -866,16 +945,6 @@ function handleChange(t) {
     case "extra":
       state.extraProtein = t.value;
       break;
-    case "conditionsOn":
-      state.conditionsOn = t.value === "yes";
-      break;
-    case "healthConsent":
-      state.healthConsent = t.checked;
-      break;
-    case "condition":
-      if (t.checked) state.conditions.add(t.value);
-      else state.conditions.delete(t.value);
-      break;
     case "addon":
       if (t.checked) state.addons.add(t.value);
       else state.addons.delete(t.value);
@@ -897,27 +966,34 @@ function bindEvents() {
   controls.addEventListener("input", (e) => {
     const t = e.target;
     if (t.id === "avoidInput") state.avoid = t.value;
-    else if (t.id === "conditionOther") state.conditionOther = t.value;
-    else return;
+    else if (isConsult()) {
+      const err = document.getElementById("consultError");
+      if (err) err.hidden = true;
+      return;
+    } else return;
     renderSummary();
     updateSticky();
   });
 
   const startPlan = (action) => {
-    if (action === "call") { openCall(); return; }
-    if (!canLeaveStage()) return;
+    if (action === "consult" || action === "call") { openCall(); return; }
     openBooking();
   };
 
+  const consultForm = document.getElementById("consultForm");
+  if (consultForm) consultForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    submitConsult();
+  });
+  const stdDietitianBtn = document.getElementById("stdDietitianBtn");
+  if (stdDietitianBtn) stdDietitianBtn.addEventListener("click", () => openCall());
 
   const tabs = document.getElementById("stageTabs");
   if (tabs) {
     tabs.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-stage]");
       if (!btn || btn.disabled) return;
-      const target = Number(btn.dataset.stage);
-      if (target <= stage) setStage(target);
-      else if (canLeaveStage()) setStage(target);
+      setStage(Number(btn.dataset.stage));
     });
   }
   const backBtn = document.getElementById("stageBack");
@@ -926,8 +1002,8 @@ function bindEvents() {
   if (nextBtn) nextBtn.addEventListener("click", goNext);
   const stickyBtn = document.getElementById("stickyBtn");
   if (stickyBtn) stickyBtn.addEventListener("click", () => {
+    if (isConsult()) { submitConsult(); return; }
     if (stage < STAGE_COUNT) { goNext(); return; }
-    if (!canLeaveStage()) return;
     startPlan(ctaInfo().action);
   });
 
@@ -942,7 +1018,8 @@ function bindEvents() {
     if (e.target.id === "bookingDialog") closeBooking();
   });
 
-  document.getElementById("callBtn").addEventListener("click", openCall);
+  const callBtn = document.getElementById("callBtn");
+  if (callBtn) callBtn.addEventListener("click", () => openCall());
   document.getElementById("callClose").addEventListener("click", closeCall);
   document.getElementById("callDialog").addEventListener("click", (e) => {
     if (e.target.id === "callDialog") closeCall();
@@ -950,7 +1027,7 @@ function bindEvents() {
 
   ["headerCall", "heroCall", "bandCall"].forEach((id) => {
     const el = document.getElementById(id);
-    if (el) el.addEventListener("click", openCall);
+    if (el) el.addEventListener("click", () => openCall());
   });
 }
 

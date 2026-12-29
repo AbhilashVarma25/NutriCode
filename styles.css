@@ -861,3 +861,52 @@ p { margin: 0; }
   #build .extra-list .addon-text strong { font-size: 12.5px; }
   #build .extra-list .addon-text small { font-size: 11.5px; }
 }
+
+/* ===== Two customer flows: Standard builder and consultation-led plans ===== */
+.link-btn { background: none; border: none; padding: 0; font: inherit; font-weight: 600; color: var(--green); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+.consult-panel {
+  position: relative; overflow: hidden; margin-top: 18px;
+  background: var(--green-dark); color: #eaf3ec;
+  border-radius: 24px; padding: 28px 26px 24px;
+  box-shadow: 0 26px 55px -30px rgba(15, 61, 41, .8);
+}
+.consult-panel[hidden] { display: none; }
+.consult-panel::before {
+  content: ""; position: absolute; width: 220px; height: 220px; right: -90px; top: -110px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(163, 214, 178, .22), transparent 70%);
+}
+.consult-panel > * { position: relative; }
+.consult-panel .summary-title { margin-bottom: 6px; }
+.consult-list { list-style: none; margin: 16px 0 14px; padding: 0; display: grid; gap: 9px; font-size: 14px; color: #eaf3ec; }
+.consult-list li { display: flex; gap: 10px; align-items: flex-start; }
+.consult-list li::before { content: ""; width: 7px; height: 7px; flex: none; margin-top: 8px; border-radius: 50%; background: #8fd0a8; }
+.consult-copy { font-size: 14px; color: #b9d3c1; margin-bottom: 18px; }
+.consult-form { display: grid; gap: 12px; border-top: 1px solid rgba(255, 255, 255, .14); padding-top: 16px; }
+.consult-form .field { gap: 5px; }
+.consult-form .field-label { color: #b9d3c1; font-size: 12.5px; font-weight: 600; }
+.consult-form .field-row { gap: 12px; }
+.consult-form .field input {
+  width: 100%; font-family: var(--font-body); font-size: 14.5px; color: var(--ink);
+  background: #fff; border: 1.5px solid transparent; border-radius: var(--radius-sm);
+  padding: 11px 13px; line-height: 1.45; min-height: 44px;
+}
+.consult-form .field input::placeholder { color: #94a299; }
+.consult-form .field input:focus { outline: 3px solid #8fd0a8; outline-offset: 1px; }
+.consult-selected { font-size: 13px; color: #b9d3c1; margin: 0; }
+.consult-selected strong { color: #fff; font-weight: 600; }
+.consult-error { font-size: 12.5px; color: #ffd48a; margin: 0; }
+.consult-panel .btn-primary { width: 100%; background: #fff; color: var(--green-dark); box-shadow: none; margin-top: 2px; }
+.consult-panel .btn-primary:hover { background: #eef6ef; }
+.consult-panel .summary-foot { margin-top: 14px; }
+
+#build.is-consult .std-only { display: none !important; }
+#build.is-consult .stage[data-stage="1"] { display: block !important; }
+#build.is-consult .builder-grid { grid-template-columns: minmax(0, 760px); justify-content: center; }
+#build.is-consult .summary { display: none; }
+#build.is-consult .call-row { display: none; }
+
+@media (max-width: 560px) {
+  .consult-panel { padding: 22px 18px 20px; }
+  .consult-form .field-row { grid-template-columns: 1fr; }
+}

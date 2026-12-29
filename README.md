@@ -27,12 +27,13 @@ NutriCode/
 - Shows our meals and nutrition, including an example Meal DNA card.
 - Shows how it works: a simple Standard journey and a Premium and Organic Select journey.
 - Explains the NutriCode vision, mission and approach on a separate science page.
-- Lets a customer build a meal plan with a live price: plan, meal time, dietary preference, duration, menu preference (Chef's choice or customised carb and protein), extra protein, health conditions, ingredients to avoid and daily extras.
-- Books a free 15-min dietitian consultation and a meal plan through a dialog with "Copy message" (and WhatsApp send when a number is set).
+- Lets a customer build a Standard meal plan with a live price: plan, meal time, dietary preference, duration (single order, 2-day trial, 15 days, 28 days), menu preference (Chef's choice or customised carb and protein), extra protein, ingredients to avoid and daily extras.
+- Shows a consultation flow for Premium and Organic Select: plan features and a short booking form (name, mobile number, preferred date and time, selected plan).
+- Books a free 15-min dietitian consultation and a Standard meal plan through a dialog with "Copy message" (and WhatsApp send when a number is set).
 
 ## Plans and pricing
 
-All prices are per meal and in INR. The 15-day plan takes 5% off the base meal price. The 28-day plan takes 10% off the base meal price. The discount applies to the base meal price only. Ingredient surcharges and extra protein charges are added after the discount. All prices live in the `PRICING` and `PLANS` blocks at the top of `app.js`.
+All prices are per meal and in INR. A single order and the 2-day trial take no discount. The 15-day plan takes 5% off the base meal price. The 28-day plan takes 10% off the base meal price. The discount applies to the base meal price only. Ingredient surcharges and extra protein charges are added after the discount. All prices live in the `PRICING` and `PLANS` blocks at the top of `app.js`.
 
 | Meal | Plan | Base per meal |
 | --- | --- | --- |
@@ -51,6 +52,8 @@ All prices are per meal and in INR. The 15-day plan takes 5% off the base meal p
 - Eggs and paneer add a surcharge only in "One for all days". In Mix and rotate, days split equally across the selected proteins. Chicken is charged only on the days it is served. Example: chicken + paneer over 28 days gives chicken on 14 days, so 30 × 14 = 420 on Standard (50 × 14 = 700 on Premium).
 - Extra protein (Standard, per meal): 1 egg +12, 2 eggs +24, 3 eggs +35, 10 g chicken protein +35, 20 g +65, 30 g +99. Vegetarian plans show no extra protein add-ons yet.
 - Organic Select: no ingredient surcharges in the builder. Its ingredient costs are confirmed separately. Extra protein the dietitian recommends is part of the confirmed plan price on Premium and Organic Select.
+- Premium and Organic Select have no public calculator. The builder shows the plan features and a consultation booking form. Prices are finalised after the free consultation. The 5% and 10% subscription discounts still apply when the dietitian finalises an eligible Premium or Organic Select plan.
+- Chef's choice on a non-veg Standard plan shows a "Protein surcharge: Subject to confirmation" row. The rotating menu is not confirmed, so the builder does not assume that it has no chicken surcharge.
 - Daily extras are added for every day of the plan and are not discounted. The boiled egg extra is hidden for vegetarian plans.
 - Delivery is free, subject to delivery-zone eligibility.
 - Cards show the 28-day breakfast rate, rounded down to a price that ends in 9: Standard from 89, Premium from 129, Organic Select from 149.
@@ -58,7 +61,9 @@ All prices are per meal and in INR. The 15-day plan takes 5% off the base meal p
 
 Example: Standard 28-day lunch with chicken every day: 199 × 28 = 5,572. 10% off is 557.20. Discounted base per meal is 179.10. Chicken adds 30, so the final price per meal is 209.10. Total = 209.10 × 28 = 5,854.80. Total subscription savings = 557.20.
 
-Builder sequence: 1 Select plan (plan, meal timings, dietary preference, duration, health conditions and ingredients to avoid), 2 Customise (menu preference, carb base, protein source, daily extras, extra protein). There is no separate Review step. Chef's choice hides the carb and protein lists. Breakfast-only plans use the breakfast menu. Health conditions are not stored on the site; they go with the plan message to the dietitian.
+Builder sequence for Standard: 1 Select plan (plan, meal timings, dietary preference, duration, ingredients to avoid), 2 Customise (menu preference, carb base, protein source, daily extras, extra protein). There is no separate Review step. Chef's choice hides the carb and protein lists. Breakfast-only plans use the breakfast menu. Standard offers meal preferences, not clinical diet plans. A customer with medical dietary needs is directed to a free dietitian consultation.
+
+When a customer selects Premium or Organic Select, the meal builder steps hide and the consultation panel shows. The customer gives only name, mobile number, preferred date and time, and the selected plan. Standard selections stay in memory and come back when the customer switches back to Standard. Standard selections are never sent with a consultation request. No Premium or Organic Select price is calculated or shown.
 
 ## Setup
 
@@ -92,7 +97,7 @@ When the number is empty, the dialogs hide the "Send on WhatsApp" button and sho
 
 ## Safety notes
 
-- The builder collects health conditions and food exclusion notes, and the kitchen must check them before confirmation. The site does not promise allergen-free meals.
+- The builder collects ingredient exclusion notes, and the kitchen must check them before confirmation. The site does not promise allergen-free meals.
 - Meal DNA numbers are illustrative examples, not real nutrition data.
 - Do not put customer health records, lab reports or secrets in this public repository.
 
@@ -103,9 +108,9 @@ GitHub Pages is static hosting. It is fine for this demo. Do not use it for real
 ## Mobile-first site refresh
 
 - `index.html` is the homepage: sticky header, short hero, Our Story preview, three plan cards, expandable Compare all features, compact What you get band, swipeable meal cards on mobile, How it works, Build my plan CTA, FAQ (top four questions, rest under "More questions"), footer with collapsible columns on mobile.
-- `build.html` is the dedicated plan builder. It uses the same pricing engine in `app.js` and splits it into two stages: 1 Select plan (plan, meal timings, dietary preference, duration, health conditions and ingredients to avoid), 2 Customise (meals, extras and extra protein). There is no separate Review step. One summary component serves all plans: header (plan · duration and meal time · dietary preference · menu), compact price rows inside "View price breakdown" (open on desktop, closed by default on mobile), estimated total in INR, one dynamic button and a footer note. Button labels: Standard trial "Request my trial", Standard 15/28 days "Request my plan", Premium and Organic trial "Request my trial", Premium and Organic 15/28 days "Book my free consultation". On screens up to 1020 px a sticky bottom bar shows the estimated total and the Continue or Request button.
+- `build.html` is the dedicated plan builder. It uses the same pricing engine in `app.js` and splits it into two stages: 1 Select plan (plan, meal timings, dietary preference, duration, ingredients to avoid), 2 Customise (meals, extras and extra protein). There is no separate Review step. The Standard summary has a header (plan · duration and meal time · dietary preference · menu), compact price rows inside "View price breakdown" (open on desktop, closed by default on mobile), estimated total in INR, one dynamic button and a footer note. Standard button labels: single order "Request my order", trial "Request my trial", 15 and 28 days "Request my plan". On screens up to 1020 px a sticky bottom bar shows the estimated total and the Continue or Request button. For Premium and Organic Select the meal builder hides, the consultation panel shows, and the sticky bar shows the plan name and "Book free consultation".
 - Old `#build` links point to `build.html`. `Build my plan?segment=premium` preselects a plan. `?consult=1` opens the free consultation dialog.
 - Nav labels: Our Science, Our Story (page `about.html`), Plans, FAQ, and a Build my plan button. "Free consultation" is a secondary button.
 - `site.js` holds the mobile menu, mobile footer accordions and event tracking. Set `ANALYTICS.gaId` in `site.js` to a GA4 ID to turn on Google Analytics. Events: `builder_open`, `builder_start`, `builder_stage`, `builder_abandon`, `plan_request`, `consult_open`, `consult_request`, `story_click`. Events also go to `window.dataLayer`.
-- Health conditions in the builder need a consent tick before the customer can request the plan.
+- The builder does not ask for health conditions. It asks only for ingredients to avoid, which go only in the plan message.
 - The illustrative nutrition profile moved from the homepage to `science.html`.
