@@ -830,3 +830,16 @@ p { margin: 0; }
   .meal-card { flex-basis: 82%; }
   .hero-media img { max-height: 230px; }
 }
+
+/* Keep menu preference and extra protein options side by side on mobile */
+@media (max-width: 560px) {
+  #build .opt-grid.menu-grid,
+  #build .addon-list.extra-list { grid-template-columns: 1fr 1fr; }
+  #build .menu-grid .opt-body { padding: 10px 10px; }
+  #build .menu-grid .opt-name { font-size: 13px; }
+  #build .menu-grid .opt-sub { font-size: 11.5px; }
+  #build .extra-list .addon-body { padding: 8px 8px; gap: 6px; }
+  #build .extra-list .check { width: 17px; height: 17px; border-radius: 5px; }
+  #build .extra-list .addon-text strong { font-size: 12.5px; }
+  #build .extra-list .addon-text small { font-size: 11.5px; }
+}

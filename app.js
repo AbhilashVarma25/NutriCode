@@ -362,7 +362,7 @@ function renderCustomise() {
 
   let html = `
     <p class="field-label">Menu preference</p>
-    <div class="opt-grid opt-grid-2">
+    <div class="opt-grid opt-grid-2 menu-grid">
       <label class="opt">
         <input type="radio" name="menu" value="chef" ${state.menu === "chef" ? "checked" : ""} />
         <span class="opt-body"><span class="opt-name">Chef's choice</span><span class="opt-sub">Thoughtfully curated weekly rotating menu.</span></span>
@@ -405,7 +405,7 @@ function renderExtraProtein() {
     : "";
   host.innerHTML = `
     <p class="hint">Customise your meal further with additional protein portions. The charge is per meal.</p>
-    <div class="addon-list ing-list">${list.map((e) => ingOption("extra", e.id, e.name, e.price ? `+${e.price} per meal` : "Included", state.extraProtein === e.id, false)).join("")}</div>
+    <div class="addon-list ing-list extra-list">${list.map((e) => ingOption("extra", e.id, e.name, e.price ? `+${e.price} per meal` : "Included", state.extraProtein === e.id, false)).join("")}</div>
     ${vegNote}`;
 }
 
