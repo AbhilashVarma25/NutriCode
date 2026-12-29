@@ -577,21 +577,25 @@ function renderSummary() {
       <h3 class="summary-title">${c.plan.name} · ${c.dur.label}</h3>
       <p class="summary-sub">${meals} · ${DIET_LABELS[state.pref]} · ${menu}</p>
     </div>
-    <ul class="summary-lines">
-      ${rows
-        .map(
-          (r) => `
-      <li>
-        <span class="lbl">${esc(r.label)}</span>
-        <span class="val ${r.cls || ""}">${esc(r.value)}</span>
-      </li>`
-        )
-        .join("")}
-    </ul>
-    <div class="summary-total">
-      <span class="lbl">${totalLabel}</span>
-      <span class="amt">${money(c.total)}</span>
-      <span class="summary-per">${perLine}</span>
+    <div class="summary-box">
+      <ul class="summary-lines">
+        ${rows
+          .map(
+            (r) => `
+        <li>
+          <span class="lbl">${esc(r.label)}</span>
+          <span class="val ${r.cls || ""}">${esc(r.value)}</span>
+        </li>`
+          )
+          .join("")}
+      </ul>
+      <div class="summary-total">
+        <div class="summary-total-row">
+          <span class="lbl">${totalLabel}</span>
+          <span class="amt">${money(c.total)}</span>
+        </div>
+        <span class="summary-per">${perLine}</span>
+      </div>
     </div>
     <button class="btn btn-primary" type="button" id="startPlanBtn" data-action="${cta.action}">${cta.label} <span aria-hidden="true">→</span></button>
     <p class="summary-foot">Final price confirmed before payment.</p>`;
