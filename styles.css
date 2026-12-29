@@ -910,3 +910,29 @@ p { margin: 0; }
   .consult-panel { padding: 22px 18px 20px; }
   .consult-form .field-row { grid-template-columns: 1fr; }
 }
+
+/* Standard summary card */
+#build .summary { padding: 26px 24px 24px; }
+#build .summary-head { margin-bottom: 16px; }
+#build .summary-title { font-family: var(--font-body); font-weight: 700; font-size: 22px; letter-spacing: -0.01em; margin: 0 0 6px; }
+#build .summary-sub { font-size: 14.5px; color: #a9c7b4; }
+#build .summary-lines {
+  margin: 0; padding: 16px 0; gap: 12px; font-size: 15px;
+  border-top: 1px solid rgba(255, 255, 255, .12); border-bottom: 1px solid rgba(255, 255, 255, .12);
+}
+#build .summary-lines .lbl { color: #f1f7f2; }
+#build .summary-lines .val { color: #fff; font-weight: 500; }
+#build .summary-lines .discount .lbl,
+#build .summary-lines .discount .val { color: #9fe0a8; }
+#build .summary-lines .val.warn { color: #f0c05a; }
+#build .summary-total { align-items: flex-end; text-align: right; border-top: none; padding-top: 16px; gap: 4px; margin-bottom: 18px; }
+#build .summary-total .lbl { text-transform: none; letter-spacing: 0; font-size: 14px; font-weight: 500; color: #a9c7b4; }
+#build .summary-total .amt { font-family: var(--font-body); font-weight: 700; font-size: 32px; letter-spacing: -0.01em; }
+#build .summary-per { font-size: 13.5px; color: #a9c7b4; margin-bottom: 0; }
+#build .summary .btn { padding: 16px 22px; font-size: 16px; }
+#build .summary-foot { margin-top: 14px; font-size: 13.5px; color: #a9c7b4; }
+
+@media (max-width: 560px) {
+  #build .summary { padding: 22px 18px 20px; }
+  #build .summary-total .amt { font-size: 30px; }
+}

@@ -143,7 +143,6 @@ const state = {
 };
 
 let requested = false;
-let breakdownOpen = false;
 
 /* ---------- Formatting ---------- */
 const inrInt = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 });
@@ -530,47 +529,72 @@ function esc(s) {
   return String(s).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
 }
 
+/* Compact price lines for the Standard summary card. */
+function cardLines(c) {
+  const rows = [];
+  const pct = Math.round(c.off * 100);
+  c.lines.forEach((l) => {
+    rows.push({ label: `${l.name} × ${c.days}`, value: money(round2(l.base * c.days)) });
+  });
+  if (c.discountTotal > 0) {
+    rows.push({ label: `Discount (${pct}%)`, value: `− ${money(c.discountTotal)}`, cls: "discount" });
+  }
+  if (c.surchargeTotal > 0) {
+    rows.push({ label: "Protein surcharge", value: `+ ${money(c.surchargeTotal)}` });
+  }
+  if (c.extraPerMeal > 0) {
+    rows.push({ label: "Additional protein", value: `+ ${money(c.extraTotal)}` });
+  }
+  if (c.selectedAddons.length) {
+    rows.push({ label: "Daily extras", value: `+ ${money(c.addonsTotal)}` });
+  }
+  // A rotating menu is not confirmed. Do not assume that it has no surcharge.
+  if (pendingSurcharge(c)) {
+    rows.push({ label: "Protein surcharge", value: "Pending", cls: "warn" });
+  }
+  return rows;
+}
+
+function pendingSurcharge(c) {
+  return !c.custom && state.pref === "nonveg" && !breakfastOnly();
+}
+
 function renderSummary() {
   const host = document.getElementById("summary");
   if (!host) return;
   if (isConsult()) { host.innerHTML = ""; return; }
   const c = calc();
   const cta = ctaInfo();
-  const rows = summaryRows(c);
+  const rows = cardLines(c);
   const menu = breakfastOnly() ? "Breakfast menu" : c.custom ? "Customised" : "Chef's choice";
-  const isMobile = typeof window.matchMedia === "function" && window.matchMedia("(max-width: 1020px)").matches;
-  const openAttr = !isMobile || breakdownOpen ? " open" : "";
-  const foot = "Final pricing confirmed before payment.";
+  const meals = `${c.totalMeals} ${c.totalMeals === 1 ? "meal" : "meals"}`;
+  const pending = pendingSurcharge(c);
+  const totalLabel = pending ? "Estimated price from · INR" : "Estimated price · INR";
+  const perLine = `${money(c.finalPerMeal)}/meal${pending ? " + applicable surcharges" : ""}`;
 
   host.innerHTML = `
     <div class="summary-head">
-      <span class="summary-kicker">Your plan</span>
       <h3 class="summary-title">${c.plan.name} · ${c.dur.label}</h3>
-      <p class="summary-sub">${esc(c.slot.short)} · ${DIET_LABELS[state.pref]} · ${menu}</p>
+      <p class="summary-sub">${meals} · ${DIET_LABELS[state.pref]} · ${menu}</p>
     </div>
-    <details class="summary-breakdown"${openAttr}>
-      <summary>View price breakdown</summary>
-      <ul class="summary-lines">
-        ${rows
-          .map(
-            (r) => `
-        <li>
-          <span class="lbl">${esc(r.label)}</span>
-          <span class="val ${r.cls || ""}">${r.html || esc(r.value)}${r.sub ? `<small>${esc(r.sub)}</small>` : ""}</span>
-        </li>`
-          )
-          .join("")}
-      </ul>
-    </details>
+    <ul class="summary-lines">
+      ${rows
+        .map(
+          (r) => `
+      <li>
+        <span class="lbl">${esc(r.label)}</span>
+        <span class="val ${r.cls || ""}">${esc(r.value)}</span>
+      </li>`
+        )
+        .join("")}
+    </ul>
     <div class="summary-total">
-      <span class="lbl">Estimated total · INR</span>
+      <span class="lbl">${totalLabel}</span>
       <span class="amt">${money(c.total)}</span>
+      <span class="summary-per">${perLine}</span>
     </div>
-    <button class="btn btn-primary" type="button" id="startPlanBtn" data-action="${cta.action}">${cta.label}</button>
-    <p class="summary-foot">${foot}</p>`;
-
-  const det = host.querySelector(".summary-breakdown");
-  if (det) det.addEventListener("toggle", () => { breakdownOpen = det.open; });
+    <button class="btn btn-primary" type="button" id="startPlanBtn" data-action="${cta.action}">${cta.label} <span aria-hidden="true">→</span></button>
+    <p class="summary-foot">Final price confirmed before payment.</p>`;
 }
 
 /* ---------- Messages ---------- */
