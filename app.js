@@ -501,16 +501,6 @@ function summaryRows(c) {
 
   rows.push({ label: "Total meals", value: String(c.totalMeals) });
 
-  // A rotating menu is not confirmed. Do not assume that it has no surcharge.
-  if (!c.custom && state.pref === "nonveg" && !breakfastOnly()) {
-    rows.push({
-      label: "Protein surcharge",
-      value: "Subject to confirmation",
-      sub: "Chicken may be served in the rotating menu.",
-      cls: "warn",
-    });
-  }
-
   if (c.selectedAddons.length) {
     rows.push({
       label: "Daily extras",
@@ -549,15 +539,7 @@ function cardLines(c) {
   if (c.selectedAddons.length) {
     rows.push({ label: "Daily extras", value: `+ ${money(c.addonsTotal)}` });
   }
-  // A rotating menu is not confirmed. Do not assume that it has no surcharge.
-  if (pendingSurcharge(c)) {
-    rows.push({ label: "Protein surcharge", value: "Pending", cls: "warn" });
-  }
   return rows;
-}
-
-function pendingSurcharge(c) {
-  return !c.custom && state.pref === "nonveg" && !breakfastOnly();
 }
 
 function renderSummary() {
@@ -569,9 +551,8 @@ function renderSummary() {
   const rows = cardLines(c);
   const menu = breakfastOnly() ? "Breakfast menu" : c.custom ? "Customised" : "Chef's choice";
   const meals = `${c.totalMeals} ${c.totalMeals === 1 ? "meal" : "meals"}`;
-  const pending = pendingSurcharge(c);
-  const totalLabel = pending ? "Estimated price from · INR" : "Estimated price · INR";
-  const perLine = `${money(c.finalPerMeal)}/meal${pending ? " + applicable surcharges" : ""}`;
+  const totalLabel = "Estimated price · INR";
+  const perLine = `${money(c.finalPerMeal)}/meal`;
 
   host.innerHTML = `
     <div class="summary-head">
