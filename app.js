@@ -82,6 +82,7 @@ const SLOT_ORDER = ["breakfast", "lunch", "dinner"];
 const SLOT_NAMES = { breakfast: "Breakfast", lunch: "Lunch", dinner: "Dinner" };
 const DIET_LABELS = { veg: "Vegetarian", egg: "Eggetarian", nonveg: "Non-veg" };
 const DIET_KEYS = ["veg", "egg", "nonveg"];
+const SEGMENT_EVENT_NAMES = { standard: "Standard", premium: "Premium", organic: "Organic" };
 
 const CARBS = {
   basmati: { name: "Basmati rice", note: "Included", tags: [] },
@@ -642,12 +643,17 @@ function planText() {
   return lines.join("\n");
 }
 
-function openBooking() {
+function openBooking(location) {
   const c = calc();
   const dialog = document.getElementById("bookingDialog");
   const text = planText();
   requested = true;
-  track("plan_request", { plan: state.segment, duration: state.duration, total: c.total });
+  const eventName = state.duration === "single" ? "order_request_click" : state.duration === "trial" ? "trial_request_click" : "plan_request_click";
+  track(eventName, {
+    plan_segment: SEGMENT_EVENT_NAMES[state.segment],
+    subscription_duration: c.dur.label,
+    button_location: location || "summary_card",
+  });
 
   document.getElementById("bookingTitle").textContent = `${c.plan.name} · ${c.dur.label}`;
   document.getElementById("bookingSummary").innerHTML = `
@@ -769,7 +775,11 @@ function callText() {
   ].join("\n");
 }
 
-function submitConsult() {
+function submitConsult(location) {
+  track("consultation_click", {
+    plan_segment: SEGMENT_EVENT_NAMES[state.segment],
+    button_location: location || "consult_form",
+  });
   const res = readConsultForm();
   const err = document.getElementById("consultError");
   if (!res.ok) {
@@ -819,15 +829,19 @@ function showCallDialog(text, title, note) {
   dialog.showModal();
 }
 
-function openCall() {
+function openCall(location, silent) {
   requested = true;
-  track("consult_request", { plan: state.segment });
+  if (!silent) {
+    track("consultation_click", {
+      plan_segment: SEGMENT_EVENT_NAMES[state.segment],
+      button_location: location || "builder",
+    });
+  }
   showCallDialog(callText(), "Book a free 15-min call", "A dietitian will call you and answer your questions. No payment now.");
 }
 
 function openConsultDialog(details) {
   requested = true;
-  track("consult_request", { plan: state.segment });
   showCallDialog(consultText(details), "Confirm your consultation request", "Send your request on WhatsApp. We will confirm your slot. No payment now.");
 }
 
@@ -882,7 +896,6 @@ function setStage(n, opts) {
   if (next) next.hidden = stage === STAGE_COUNT;
   updateSticky();
   if (!opts || !opts.silent) {
-    track("builder_stage", { stage, plan: state.segment });
     const host = document.getElementById("stageTabs");
     if (host && host.scrollIntoView) host.scrollIntoView({ behavior: "smooth", block: "start" });
   }
@@ -987,7 +1000,25 @@ function bindEvents() {
   const controls = document.querySelector(".controls");
 
   controls.addEventListener("change", (e) => {
-    if (!handleChange(e.target)) return;
+    const t = e.target;
+    const prevCombo = slotInfo().short;
+    if (!handleChange(t)) return;
+    if (t.name === "segment") {
+      track("plan_segment_selected", { plan_segment: SEGMENT_EVENT_NAMES[state.segment] });
+    } else if (t.name === "duration") {
+      track("subscription_duration_selected", {
+        subscription_duration: DURATIONS[state.duration].label,
+        plan_segment: SEGMENT_EVENT_NAMES[state.segment],
+      });
+    } else if (t.name === "slot") {
+      const combo = slotInfo().short;
+      if (combo !== prevCombo) {
+        track("meal_combination_selected", {
+          meal_combination: combo,
+          plan_segment: SEGMENT_EVENT_NAMES[state.segment],
+        });
+      }
+    }
     refresh();
   });
 
@@ -1003,9 +1034,9 @@ function bindEvents() {
     updateSticky();
   });
 
-  const startPlan = (action) => {
-    if (action === "consult" || action === "call") { openCall(); return; }
-    openBooking();
+  const startPlan = (action, location) => {
+    if (action === "consult" || action === "call") { openCall(location); return; }
+    openBooking(location);
   };
 
   const consultForm = document.getElementById("consultForm");
@@ -1014,7 +1045,7 @@ function bindEvents() {
     submitConsult();
   });
   const stdDietitianBtn = document.getElementById("stdDietitianBtn");
-  if (stdDietitianBtn) stdDietitianBtn.addEventListener("click", () => openCall());
+  if (stdDietitianBtn) stdDietitianBtn.addEventListener("click", () => openCall("standard_stage1"));
 
   const tabs = document.getElementById("stageTabs");
   if (tabs) {
@@ -1030,15 +1061,36 @@ function bindEvents() {
   if (nextBtn) nextBtn.addEventListener("click", goNext);
   const stickyBtn = document.getElementById("stickyBtn");
   if (stickyBtn) stickyBtn.addEventListener("click", () => {
-    if (isConsult()) { submitConsult(); return; }
+    if (isConsult()) { submitConsult("sticky_bar"); return; }
     if (stage < STAGE_COUNT) { goNext(); return; }
-    startPlan(ctaInfo().action);
+    startPlan(ctaInfo().action, "sticky_bar");
   });
 
   document.getElementById("summary").addEventListener("click", (e) => {
     const btn = e.target.closest("#startPlanBtn");
     if (!btn) return;
-    startPlan(btn.dataset.action);
+    startPlan(btn.dataset.action, "summary_card");
+  });
+
+  /* A lead is counted only when the customer presses the send button in the confirmation dialog.
+   * The message text is never read or sent. */
+  const bookingSend = document.getElementById("bookingSend");
+  if (bookingSend) bookingSend.addEventListener("click", () => {
+    const type = state.duration === "single" ? "order_request" : state.duration === "trial" ? "trial_request" : "plan_request";
+    track("generate_lead", {
+      enquiry_type: type,
+      plan_segment: SEGMENT_EVENT_NAMES[state.segment],
+      subscription_duration: DURATIONS[state.duration].label,
+      button_location: "plan_dialog",
+    });
+  });
+  const callSend = document.getElementById("callSend");
+  if (callSend) callSend.addEventListener("click", () => {
+    track("generate_lead", {
+      enquiry_type: "consultation",
+      plan_segment: SEGMENT_EVENT_NAMES[state.segment],
+      button_location: "consult_dialog",
+    });
   });
 
   document.getElementById("bookingClose").addEventListener("click", closeBooking);
@@ -1047,7 +1099,7 @@ function bindEvents() {
   });
 
   const callBtn = document.getElementById("callBtn");
-  if (callBtn) callBtn.addEventListener("click", () => openCall());
+  if (callBtn) callBtn.addEventListener("click", () => openCall("builder_call_row"));
   document.getElementById("callClose").addEventListener("click", closeCall);
   document.getElementById("callDialog").addEventListener("click", (e) => {
     if (e.target.id === "callDialog") closeCall();
@@ -1055,7 +1107,7 @@ function bindEvents() {
 
   ["headerCall", "heroCall", "bandCall"].forEach((id) => {
     const el = document.getElementById(id);
-    if (el) el.addEventListener("click", () => openCall());
+    if (el) el.addEventListener("click", () => openCall(id));
   });
 }
 
@@ -1068,9 +1120,5 @@ refresh();
 bindEvents();
 if (document.getElementById("stageTabs")) {
   setStage(1, { silent: true });
-  track("builder_start", { plan: state.segment });
-  window.addEventListener("pagehide", () => {
-    if (!requested) track("builder_abandon", { stage, plan: state.segment });
-  });
 }
-if (params.get("consult") === "1") openCall();
+if (params.get("consult") === "1") openCall("auto", true);

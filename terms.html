@@ -1,6 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-HNECPV6VMV"></script>
+  <script>
+    // Analytics stays off until the visitor accepts (see site.js).
+    // Page location and referrer are sent without query strings or hash.
+    window['ga-disable-G-HNECPV6VMV'] = true;
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
+    gtag('js', new Date());
+    gtag('config', 'G-HNECPV6VMV', {
+      send_page_view: false,
+      page_location: location.origin + location.pathname,
+      page_referrer: document.referrer ? document.referrer.split('#')[0].split('?')[0] : '',
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    });
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Terms — NutriCode</title>
@@ -9,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=12" />
+  <link rel="stylesheet" href="styles.css?v=13" />
 </head>
 <body>
     <header class="site-header" id="top">
@@ -27,8 +45,8 @@
         <a href="index.html#faq">FAQ</a>
       </nav>
       <div class="header-actions">
-        <a class="btn btn-ghost btn-sm header-call" href="build.html?consult=1">Free consultation</a>
-        <a class="btn btn-primary btn-sm header-cta" href="build.html">Build my plan</a>
+        <a class="btn btn-ghost btn-sm header-call" href="build.html?consult=1" data-track="consult_open" data-from="header">Free consultation</a>
+        <a class="btn btn-primary btn-sm header-cta" href="build.html" data-track="builder_open" data-from="header">Build my plan</a>
         <button class="nav-toggle" type="button" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
           <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
           <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
@@ -40,7 +58,7 @@
       <a href="about.html">Our Story</a>
       <a href="index.html#plans">Plans</a>
       <a href="index.html#faq">FAQ</a>
-      <a href="build.html?consult=1">Free consultation</a>
+      <a href="build.html?consult=1" data-track="consult_open" data-from="mobile_nav">Free consultation</a>
     </nav>
   </header>
 
@@ -86,6 +104,6 @@
       <span><a href="privacy.html">Privacy notice</a></span>
     </div>
   </footer>
-  <script src="site.js?v=1"></script>
+  <script src="site.js?v=2"></script>
 </body>
 </html>
